@@ -27,7 +27,9 @@ The Web UI has two stop buttons at the top of the screen. Both are software comm
 ## Unlimit Mode
 
 ::: danger WARNING
-In **Unlimit** mode the Control Manager does not check the joint operating range, so commands can move joints outside their limits. The robot can hit itself or reach poses that cause damage or injury.
+In **Unlimit** mode the Control Manager skips the joint operating range check that it normally runs when you enable it. It enables even when a joint is already outside its limits. Moving a joint that is outside its range can make the robot hit itself or reach poses that cause damage or injury.
+
+Unlimit mode does not change how motion commands handle the limits. Joint position commands with a target outside the limits are still refused, and jog commands still stop at the limits.
 
 Unlimit mode is enabled by any of these:
 - the **Unlimit** button in the **Control Manager** card of the Web UI (also used by the Unpacking wizard),
@@ -57,3 +59,5 @@ The leader arm and the gripper are connected to the user PC (UPC) through a U2D2
 - To control the leader arm and the gripper from an external PC, connect to the UPC remotely and run your program on the UPC.
 - See [User PC (UPC)](../software/upc.md) for how to reach the UPC, and [Leader Arm](../options/leader_arm.md) and [Gripper](../options/gripper.md).
 :::
+
+Verified against: rby1 core dev 670f086 `core/control/control_manager.cpp`, `core/control/control_interface.h`, `core/control/impl/joint_position_control.h`, `core/control/impl/jog.h`.
