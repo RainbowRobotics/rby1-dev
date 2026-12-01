@@ -19,7 +19,27 @@ The **user PC (UPC)** is for your own programs. You can use it, replace it, or l
 | [ROS 2 driver](../ros2/index.md) and your ROS 2 nodes | Run next to the robot; see [UPC Topic Bridge](../ros2/ros2_driver/upc_topic_bridge.md) to use them from another PC. |
 
 The SDK on the UPC has the module `rby1_sdk.upc` for these devices (`LeaderArm`, `initialize_device`, the device names above).
-Install the SDK on the UPC as on any Linux PC: see [SDK Installation](../getting-started/sdk-install-and-state.md).
+
+The factory UPC image (BSP 6.2.2, L4T R36.5.0, July 2026) comes with rby1-sdk 0.10.0 already installed for Python 3.10.
+Check the version that Python loads:
+
+```bash
+python3 -c "import rby1_sdk; print(rby1_sdk.__version__)"
+```
+
+To upgrade to the version this site documents, install it in your user packages.
+The UPC needs internet access for this; see [Network](#network) and [Reach the UPC](#reach-the-upc).
+
+```bash
+pip install --user -U rby1-sdk==0.10.2
+```
+
+::: info Note
+The image has rby1-sdk 0.10.0 twice: once for the whole system and once in the user packages of the default account.
+Python loads the user copy first. Use `--user` as above; a system-wide upgrade (`sudo pip install`) stays hidden behind the old user copy.
+:::
+
+On a UPC with another OS, or on your own PC, install the SDK as on any Linux PC: see [SDK Installation](../getting-started/sdk-install-and-state.md).
 
 ::: warning
 Programs on the UPC move the robot like programs on any other PC. Keep the E-Stop within reach when you start them,
@@ -55,4 +75,4 @@ Verified against: rby1-sdk v0.10.2 `include/rby1-sdk/upc/device.h` (`/dev/rby1_g
 `python/rby1_sdk/upc.py`, `examples/python/*.py` (address `192.168.30.1:50051`); robot core `core/base/system.h` (`192.168.30.1/24`),
 Web UI v0.11.0 `rby1-web/rby1-frontend/src/components/SettingComponents/PortForward.vue` (SSH rule, rate limit, internet sharing, default route),
 `rby1-web/system_files/rby1-portfwd` (reserved ports, default UPC target `192.168.30.2`, 10/min limit per rule on `wlp0s20f3` and `ap0`); manual pages Electrical Part (UPC hardware) and
-UPC Topic Bridge.
+UPC Topic Bridge; rby1-sdk v0.10.2 `python/rby1_sdk/__init__.py`, `python/rby1_sdk.cpp` (`__version__`); factory UPC image EMMC_BSP6.2.2_SDK0.10.0 (preinstalled rby1-sdk 0.10.0, L4T R36.5.0).
