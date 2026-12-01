@@ -35,7 +35,7 @@ Examples:
 ```text
 Hotspot:         Web UI http://192.168.12.1:5173     SDK 192.168.12.1:50051
 Your network:    Web UI http://<RPC IP>:5173         SDK <RPC IP>:50051
-On the UPC:      SDK 192.168.30.1:50051
+On the UPC:      Web UI http://192.168.30.1:5173     SDK 192.168.30.1:50051
 ```
 
 ## Reaching the UPC from your network
@@ -44,9 +44,14 @@ The UPC is only on the internal network. From robot software 0.11.0, the Web UI 
 under **Settings**:
 
 - **Port forwarding**: forwards a port of the RPC Wi‑Fi address to a port on the UPC.
-  The **Add SSH (2222 → 22)** button adds a rule for SSH; then connect with `ssh -p 2222 <user>@<RPC IP>`.
+  Nothing is forwarded until you switch a rule on and click **Apply**. On a robot where this was never set,
+  the list shows an `ssh` rule (2222 → 22) that is switched off.
+  To reach the UPC over SSH, switch on the `ssh` rule and click **Apply**. If the list has no `ssh` rule, click
+  **Add SSH (2222 → 22)** first. This button uses the next free port when 2222 is already in the list, so check the
+  rule's **RPC port**. Then connect with `ssh -p <RPC port> <user>@<RPC IP>`, normally `ssh -p 2222 <user>@<RPC IP>`.
   The ports above (22, 50051, 5173, 8000) and ports 8001 and 8888 are reserved and cannot be forwarded.
 - **Share RPC WiFi internet with UPC**: lets the UPC reach the internet through the RPC Wi‑Fi connection.
+  This switch takes effect at once; it does not need **Apply**.
 
 Alternatively, connect an Ethernet cable to the UPC for internet access ([External Access Point](connect-external-ap.md#wired-upc)).
 
@@ -63,5 +68,7 @@ Wi‑Fi disconnected while the hotspot runs, reconnected after it stops, SSID an
 `core/robots/rby1a/parameters.h` (hotspot SSID); `rby1-web/docker-compose.web.yaml` (Web UI on 5173, back end on
 uvicorn port 8000), `rby1-web/rby1-frontend/src/config/apiConfig.js` (API port 8000),
 `rby1-web/rby1-frontend/src/components/SettingComponents/PortForward.vue`, `Hotspot.vue`, `WiFi.vue`
-(core v0.11.0); `rby1-web/system_files/rby1-portfwd` (reserved ports, default UPC target `192.168.30.2`);
+(core v0.11.0); `rby1-web/system_files/rby1-portfwd` (reserved ports, default UPC target `192.168.30.2`, no forwards without a
+saved configuration), `rby1-web/rby1-backend/rby1_web/operator/routers/network.py` (default `ssh` rule switched off),
+`PortForward.vue` (**Add SSH** takes the next free port, internet sharing applied without **Apply**) (core dev 670f086);
 rby1-sdk v0.10.2 `examples/python/*.py` (usage address `192.168.30.1:50051`).
