@@ -212,7 +212,9 @@ Command flow:
 
 #### RPC to mobile base
 - The RPC is connected to the mobile base over LAN.
-- It receives sensor data such as LiDAR, for example for collision avoidance.
+- If your robot has LiDAR sensors on the mobile base, their data also travels over this LAN link.
+- The robot software on the RPC does not use LiDAR data. It does no LiDAR-based obstacle or collision avoidance.
+- The LiDAR sensors send their data to the UPC. Your program reads it there, for example with the ROS 2 [LiDAR tool](../ros2/ros2_driver/tools.md#lidar).
 
 #### Bypass Connection:
 - A direct hardware link exists between the body and the tool flange (TF).
@@ -220,3 +222,5 @@ Command flow:
 
 #### Peripheral Devices:
 - The user can connect additional devices, such as USB-to-serial converters, for extended functionality.
+
+Verified against: rby1 core 670f086 `README.md`, `core/robots/rby1a/robot_hardware.cpp`, `core/robots/rby1m/robot_hardware.cpp`, `core/robots/rby1ub/robot_hardware.cpp`, rby1-sdk v0.10.2 (no LiDAR handling).
