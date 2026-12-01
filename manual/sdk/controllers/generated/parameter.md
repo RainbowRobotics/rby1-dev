@@ -115,6 +115,10 @@ Soft stop sequence:
 4. Reduce compensation ratio (1.0 → 0.6 over ~0.5 sec)
 5. Turn off 48V power
 
+The sequence runs for every software power-off request that includes the 48V rail while 48V is on,
+for example `power_off("48v")` or `power_off(".*")`. The **ESTOP** and **All Power Off** buttons of the
+[Web UI](../../../software/web-ui.md#layout) turn off all rails (`.*`), so they also run it.
+
 ---
 ### `power_command.timeout`
 Maximum time to wait for the power state to reach the target (ON/OFF).
@@ -475,4 +479,6 @@ Verified against: robot core v0.11.0 `core/robots/rby1a/parameters.h` (names, de
 `core/control/control_manager.cpp` (friction compensation), `core/control/impl/rt.h` (real-time timeout),
 `core/service/srv_robot_command_builder.cpp` (5 mm comment); rby1-sdk v0.10.2 `src/robot.cpp` (`SetParameter` JSON),
 `python/robot.cpp` (parameter calls and the `hotspot.ssid` example), `protos/rb/api/parameter.proto` (type codes),
-`include/rby1-sdk/model.h` (`kControlPeriod = 0.002`), `examples/python/05_parameter.py`.
+`include/rby1-sdk/model.h` (`kControlPeriod = 0.002`), `examples/python/05_parameter.py`;
+robot core dev 670f086 `core/robots/rby1a/robot_hardware.cpp` (soft stop condition; same in `rby1m` and `rby1ub`),
+`rby1-web/rby1-backend/rby1_web/core/routers/power.py` (`estop`, `power`), `rby1-web/rby1-frontend/src/components/NavigatorDrawer.vue` (**All Power Off**).
