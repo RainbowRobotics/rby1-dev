@@ -47,7 +47,7 @@ Use Unlimit mode only when a procedure asks for it, such as unpacking. Afterward
 When your program stops sending commands (crash, network loss), the robot keeps its last command for the **Control Hold Time**. For velocity commands this means the robot **keeps moving** at the last velocity for that time, then stops.
 
 - Keep the Control Hold Time of velocity commands short: a few times your stream period.
-- See [Control Hold Time and Minimum Time](../sdk/controllers/generated/control_hold_time_and_minimum_time.md).
+- See [Motion Timing and Filtering](../sdk/controllers/generated/control_hold_time_and_minimum_time.md).
 :::
 
 ---

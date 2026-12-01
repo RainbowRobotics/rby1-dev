@@ -9,7 +9,7 @@ Free-drive (hand-guiding) mode for the selected joints: position feedback is fad
 Do not use this command to hold a pose. Support the arm before you start it: the joints can move or sag when the actual load (for example, a payload or a tool) differs from the robot model.
 ```
 
-See also: [Control Hold Time and Minimum Time](../../../controllers/generated/control_hold_time_and_minimum_time.md).
+See also: [Motion Timing and Filtering](../../../controllers/generated/control_hold_time_and_minimum_time.md).
 
 
 ## Subtypes

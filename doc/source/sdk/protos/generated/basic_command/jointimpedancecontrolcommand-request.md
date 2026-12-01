@@ -5,7 +5,7 @@
 
 Request part of [JointImpedanceControlCommand](jointimpedancecontrolcommand.md).
 
-See also: [Control Hold Time and Minimum Time](../../../controllers/generated/control_hold_time_and_minimum_time.md).
+See also: [Motion Timing and Filtering](../../../controllers/generated/control_hold_time_and_minimum_time.md).
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |

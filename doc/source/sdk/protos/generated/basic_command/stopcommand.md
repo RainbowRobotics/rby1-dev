@@ -9,7 +9,7 @@ Controlled stop of the whole robot: all joints decelerate to zero velocity withi
 StopCommand is not an emergency stop. It does not cut motor power and does not engage the brakes. In an emergency, press the E-Stop.
 ```
 
-See also: [E-Stop Basics](../../../../getting-started/estop-basics.md), [Control Hold Time and Minimum Time](../../../controllers/generated/control_hold_time_and_minimum_time.md).
+See also: [E-Stop Basics](../../../../getting-started/estop-basics.md), [Motion Timing and Filtering](../../../controllers/generated/control_hold_time_and_minimum_time.md).
 
 
 ## Subtypes

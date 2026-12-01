@@ -5,7 +5,7 @@
 
 Header of every command. The request sets the control hold time; the feedback reports whether the command has finished.
 
-See also: [Control Hold Time and Minimum Time](../../../controllers/generated/control_hold_time_and_minimum_time.md).
+See also: [Motion Timing and Filtering](../../../controllers/generated/control_hold_time_and_minimum_time.md).
 
 
 ## Subtypes

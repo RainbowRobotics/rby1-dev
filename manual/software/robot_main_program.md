@@ -124,34 +124,7 @@ The LED strip on the front of the robot shows the power and Control Manager stat
 white in `Idle` (blinking until all power rails are on), blue in `Enabled`, green while a command runs or waits to start,
 blinking red in `Minor Fault` and solid red in `Major Fault`.
 An SDK LED command (example `12_led`) overrides these colors while it runs.
-
-<div class="media-grid" style="--cols:4">
-
-<div>
-
-<img :src="$withBase('/images/software/robot_main_program/led_white.jpg')" alt="The LED strip on the front of the torso lit white: power is on and the Control Manager is Idle." class="white-bg">
-
-</div>
-
-<div>
-
-<img :src="$withBase('/images/software/robot_main_program/led_blue.jpg')" alt="The LED strip on the front of the torso lit blue: the Control Manager is Enabled." class="white-bg">
-
-</div>
-
-<div>
-
-<img :src="$withBase('/images/software/robot_main_program/led_green.jpg')" alt="The LED strip on the front of the torso lit green: a command runs or waits to start." class="white-bg">
-
-</div>
-
-<div>
-
-<img :src="$withBase('/images/software/robot_main_program/led_red.jpg')" alt="The LED strip on the front of the torso lit red: the Control Manager is in a fault state." class="white-bg">
-
-</div>
-
-</div>
+Photos of each color and the backpack status display are in [Status Display and LED](../getting-started/status-indicators.md#front-led).
 
 For the LED color of each state and what to do after a fault, see [Fault Diagnosis](../sdk/troubleshooting/fault-diagnosis.md#control-manager-states).
 

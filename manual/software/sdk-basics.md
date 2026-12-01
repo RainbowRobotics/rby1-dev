@@ -88,7 +88,7 @@ Before the motors can move, turn on the power rails and then the servos (the mot
 | Joints | the joint names of the model, for example `torso_0`, `right_arm_3`, `head_1` | the same |
 
 The joint names and their order are listed in [Units and Frames](units-and-frames.md#joint-order).
-The display on the backpack shows one dot per rail; the simulator window shows the single rail `main`:
+The display on the backpack shows one dot per rail (see [Status Display and LED](../getting-started/status-indicators.md)); the simulator window shows the single rail `main`:
 
 <div class="media-grid" style="--cols:2">
 

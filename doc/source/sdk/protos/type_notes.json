@@ -9,7 +9,7 @@
       }
     ],
     "see_also": [
-      {"text": "Control Hold Time and Minimum Time", "path": "sdk/controllers/generated/control_hold_time_and_minimum_time.md"}
+      {"text": "Motion Timing and Filtering", "path": "sdk/controllers/generated/control_hold_time_and_minimum_time.md"}
     ]
   },
   "StopCommand": {
@@ -22,7 +22,7 @@
     ],
     "see_also": [
       {"text": "E-Stop Basics", "path": "getting-started/estop-basics.md"},
-      {"text": "Control Hold Time and Minimum Time", "path": "sdk/controllers/generated/control_hold_time_and_minimum_time.md"}
+      {"text": "Motion Timing and Filtering", "path": "sdk/controllers/generated/control_hold_time_and_minimum_time.md"}
     ]
   },
   "RealTimeControlCommand": {
@@ -34,7 +34,7 @@
   },
   "CommandHeader": {
     "see_also": [
-      {"text": "Control Hold Time and Minimum Time", "path": "sdk/controllers/generated/control_hold_time_and_minimum_time.md"}
+      {"text": "Motion Timing and Filtering", "path": "sdk/controllers/generated/control_hold_time_and_minimum_time.md"}
     ]
   },
   "CommandHeader.Request": {
@@ -43,7 +43,7 @@
       "control_hold_time": "How long the robot keeps the target after reaching it, before the command finishes. Default 0 s."
     },
     "see_also": [
-      {"text": "Control Hold Time and Minimum Time", "path": "sdk/controllers/generated/control_hold_time_and_minimum_time.md"}
+      {"text": "Motion Timing and Filtering", "path": "sdk/controllers/generated/control_hold_time_and_minimum_time.md"}
     ]
   },
   "JointImpedanceControlCommand.Request": {
@@ -57,7 +57,7 @@
       "torque_limit": "Limit of the commanded joint torque (Nm), one per joint. Leave empty to use the defaults."
     },
     "see_also": [
-      {"text": "Control Hold Time and Minimum Time", "path": "sdk/controllers/generated/control_hold_time_and_minimum_time.md"}
+      {"text": "Motion Timing and Filtering", "path": "sdk/controllers/generated/control_hold_time_and_minimum_time.md"}
     ]
   },
   "JointState": {
