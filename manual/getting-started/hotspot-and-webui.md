@@ -72,8 +72,18 @@ From the left menu, select **Unpacking** to open the setup wizard.
 - **Step 1. Turn Power On**
 
   Click **Power On** to supply power to the robot.
-  The system bar at the top shows **Power** in blue when the power is on.
-  If it shows **Power** in orange, the E-Stop is pressed: release it and try again.
+  The **Power** lamp in the system bar at the top shows the state of the robot's power rails:
+
+  - **Light blue**: all power rails are on.
+  - **Amber** (orange): some rails are on and some are off. A pressed E-Stop is one cause:
+    it keeps the 48 V rail for the joints off. Release the E-Stop and try again.
+  - **Red**: all power rails are off. Both lamps also stay red until the page has received the robot state,
+    so check the connection if they never change.
+
+  The **Servo** lamp uses the same colors for the joint servos (Step 2): red when none is on,
+  amber when some are on, light blue when all are on.
+  The Servo lamp does not check `head_0` and `head_1`. On Model M it also does not check `left_arm_5` and `left_arm_6`.
+  For these joints, look at the **I** column (actuator not ready) of the joint table on the **Dashboard**.
 
   <img :src="$withBase('/images/getting-started/webui_unpacking_step1.png')" alt="step1" class="center white-bg" style="width:800px">
 
@@ -146,8 +156,11 @@ A full description of every screen is in [Web UI](../software/web-ui.md).
 
 Verified against: robot core `core/robots/rby1a/robot_app.cpp` (hotspot button: on while pressed in, off when released;
 display shows `Please wait ...`, then the QR code; Wi‑Fi disconnected while the hotspot runs),
-`core/robots/rby1a/parameters.h` (`hotspot.ssid` `RBY1`, `hotspot.password` `RBY1@@@@`);
-Web UI (core v0.11.0) `UnpackingStepper.vue`, `NavigatorDrawer.vue`, `SystemBar.vue`,
+`core/robots/rby1a/parameters.h` (`hotspot.ssid` `RBY1`, `hotspot.password` `RBY1@@@@`),
+`core/robots/rby1a/robot_hardware.cpp` and `core/robots/rby1m/robot_hardware.cpp` (power rails; a pressed E-Stop keeps the 48 V rail off);
+Web UI (core v0.11.0) `UnpackingStepper.vue`, `NavigatorDrawer.vue`, `SystemBar.vue` (Power and Servo lamp colors;
+the Servo lamp reads only the first 22 joints), `DashboardComponents/RobotStatusTable.vue` (**I** column),
 `DashboardComponents/RpcStatusCards.vue`, `pages/control-pannel.vue`, `pages/settings.vue`,
 `SettingComponents/Hotspot.vue` (added in v0.11.0), `WiFi.vue`, `PortForward.vue`, `Utilities.vue`;
-rby1-sdk v0.10.2 `python/robot.cpp` (`set_parameter` example for `hotspot.ssid`).
+rby1-sdk v0.10.2 `python/robot.cpp` (`set_parameter` example for `hotspot.ssid`);
+rby1-sdk v0.10.2 `include/rby1-sdk/model.h` (joint order of Model A and Model M).
