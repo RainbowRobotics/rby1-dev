@@ -9,12 +9,13 @@ This page explains the states, the causes of each fault, where to find the reaso
 | --- | --- | --- | --- |
 | `Idle` | Not enabled. This is the state after boot and after a fault reset. | Refused (the SDK shows finish code `InitializationFailed`, see [Command finish codes](#finish-codes)) | White, blinking until all power is on |
 | `Enabled` | Ready. Holds the joints and runs commands. | Accepted | Blue; green while a command runs |
-| `MinorFault` | A command or the hardware readiness failed. All commands were stopped; the power stays on. | Refused (the SDK shows finish code `ControlManagerIdle`) | Red, blinking |
+| `MinorFault` | A command or the hardware readiness failed. All commands were stopped; the Control Manager does not turn the power off. | Refused (the SDK shows finish code `ControlManagerIdle`) | Red, blinking |
 | `MajorFault` | A motor, power or state error. All commands were stopped and the robot software turned the power off. | Refused (the SDK shows finish code `ControlManagerIdle`) | Red |
 
 `Unknown` appears in the SDK only when no state has been received.
 
-The Control Manager also reports a **control state**: `Idle` (no command runs), `Executing` (commands run) or `Switching` (a new command waits to start).
+The Control Manager also reports a **control state**: `Idle` (no command runs), `Executing` (commands run) or `Switching` (at least one accepted command is waiting to start, for example a higher-priority command that waits until the running command on the same joints has stopped).
+See [Control States](../../software/robot_main_program.md#control-states).
 
 Read the states with the SDK:
 
@@ -48,11 +49,17 @@ The Control Manager goes to `MinorFault` while it is `Enabled` when:
 
 | Log message | Cause |
 | --- | --- |
-| `[ControlManager] Hardware is not ready for receiving command` | The hardware stopped accepting commands. |
+| `[ControlManager] Hardware is not ready for receiving command` | The hardware stopped accepting commands, for example because the soft stop sequence started (see the note below). |
 | `[ControlManager] Control state check result: ...` | A running command found an invalid state (the message gives the details). |
-| `[ControlManager] Control execution timeout: Control execution time limit exceeded` | A command took too long to compute in one control cycle. |
+| `[ControlManager] Control execution timeout: Control execution time limit exceeded: <time> ms` | One command took 1.8 ms or more to compute in one control cycle. This is 90 % of the 2 ms control period. The time is measured for each command separately. |
 
-All commands end, and the target of each joint is set to its current position. The power stays on.
+All commands end, and the target of each joint is set to its current position. The Control Manager does not turn the power off (in the soft stop case, the 48 V power goes off because it was requested).
+
+::: info Note
+**Soft stop.** If the parameter [`soft_stop_enabled`](../controllers/generated/parameter.md#soft_stop_enabled) is `1`, a request to turn off the 48 V power (for example `power_off("48v")` or `power_off(".*")`) first runs a soft stop sequence: position lock, brakes engaged, gravity compensation reduced over about 0.5 s, then 48 V off.
+During this sequence the hardware does not accept commands, so an `Enabled` Control Manager goes to `MinorFault` (`Hardware is not ready for receiving command`).
+The default is `0`. Then the 48 V power turns off at once, and an `Enabled` Control Manager goes to `MajorFault` (for example `Power state <i> is changed during enable state`).
+:::
 
 ## Causes of a MajorFault
 
@@ -186,4 +193,4 @@ The table was derived by reading the code. It was not checked on a robot or a si
 | `Unknown` | The Control Manager stopped all commands because of a fault. Check the Control Manager state and the log. |
 | `UnexpectedState` | Not sent by the robot software. |
 
-Verified against: robot core `core/control/control_manager.cpp` (`Enable`, `Disable`, `ResetFault`, `SetControl`, fault checks in the control loop), `core/control/control_manager.h` (states, `kTemperatureErrorThreshold`), `core/robots/robot_app_base.cpp` (major fault reaction and fault CSV format), `core/modules/default_led.cpp` (LED colors); rby1-sdk v0.10.2 `include/rby1-sdk/control_manager_state.h`, `python/robot.cpp` (`get_control_manager_state`, `reset_fault_control_manager`, `get_fault_log_list`, `download_file`, `start_state_update`, `get_last_log`), `python/robot_command_feedback.cpp` (finish codes), `protos/rb/api/robot_command.proto` (`FinishCode`), `src/robot_command_feedback.cpp` (cast of the received code), `examples/python/00_helper.py`, `examples/python/17_fault_log.py`; robot core v0.11.0 `core/control/control_interface.h` (`FinishCode`), `core/service/srv_robot_command.cpp` (cast to the protocol code).
+Verified against: robot core `core/control/control_manager.cpp` (`Enable`, `Disable`, `ResetFault`, `SetControl`, `GetControlState`, fault checks and control execution timeout in the control loop), `core/control/control_manager.h` (states, `kTemperatureErrorThreshold`), `core/robots/robot_app_base.cpp` (major fault reaction and fault CSV format), `core/modules/default_led.cpp` (LED colors), `core/robots/rby1a/robot_hardware.cpp` (soft stop sequence, `ready_for_command`; same in `rby1m` and `rby1ub`), `core/robots/rby1a/parameters.h` (`soft_stop_enabled`); rby1-sdk v0.10.2 `include/rby1-sdk/model.h` (`kControlPeriod`); rby1-sdk v0.10.2 `include/rby1-sdk/control_manager_state.h`, `python/robot.cpp` (`get_control_manager_state`, `reset_fault_control_manager`, `get_fault_log_list`, `download_file`, `start_state_update`, `get_last_log`), `python/robot_command_feedback.cpp` (finish codes), `protos/rb/api/robot_command.proto` (`FinishCode`), `src/robot_command_feedback.cpp` (cast of the received code), `examples/python/00_helper.py`, `examples/python/17_fault_log.py`; robot core v0.11.0 `core/control/control_interface.h` (`FinishCode`), `core/service/srv_robot_command.cpp` (cast to the protocol code).

@@ -45,7 +45,7 @@ For the controllers and the commands that use them, see [Controllers](../sdk/con
 | --- | --- | --- | --- |
 | **Idle** | After boot, after `disable_control_manager()` or after a fault reset | None. No control output is transmitted. | `enable_control_manager()` |
 | **Enabled** | `enable_control_manager()` succeeded | Commands run. If no command runs, the joints hold their position (position lock). Only joints whose servos are on are controlled. | `disable_control_manager()` (refused while a command runs; cancel it first with `cancel_control()`) |
-| **Minor Fault** | A command or the hardware readiness failed | All commands are canceled and each joint target is reset to its current position. The power stays on. | `reset_fault_control_manager()` → `Idle`, then `enable_control_manager()` |
+| **Minor Fault** | A command or the hardware readiness failed | All commands are canceled and each joint target is reset to its current position. The Control Manager does not turn the power off. | `reset_fault_control_manager()` → `Idle`, then `enable_control_manager()` |
 | **Major Fault** | A motor, power or state error | All commands are canceled and the robot software turns the power off. | Wait until the fault reaction ends, `reset_fault_control_manager()`, power and servos on, then `enable_control_manager()` |
 
 The causes of each fault, the log messages and the full recovery steps are in [Fault Diagnosis](../sdk/troubleshooting/fault-diagnosis.md).
@@ -57,7 +57,10 @@ Enabling the Control Manager makes the motors hold the joints. Keep the E-Stop w
 ### Control States
 - **Idle**: No control process is occurring.
 - **Executing**: A control process is currently running.
-- **Switching**: A transition phase when a new control process overrides the active one due to priority.
+- **Switching**: At least one accepted command is waiting to start.
+  After a command is accepted, the control state is `Switching` until the command starts in the next control cycle.
+  If the new command has a higher priority than a running command on the same joints, the control state stays `Switching` until that running command has stopped.
+  The control state is `Switching` whenever a command waits, even while other commands run.
 
 ### LED States (LED Strip State)
 
@@ -98,5 +101,5 @@ The following LED statuses refer to the LED strip located on the front of the ro
 ---
 
 Verified against: robot core `core/control/control_manager.h` (states and their effect), `core/control/control_manager.cpp`
-(`SetControl`: joint-mask overlap and priority check, `Enable`, `Disable`, `ResetFault`); rby1-sdk v0.10.2 `include/rby1-sdk/robot.h`
+(`SetControl`: joint-mask overlap and priority check, `Enable`, `Disable`, `ResetFault`, `GetControlState`: control states); rby1-sdk v0.10.2 `include/rby1-sdk/robot.h`
 (`SendCommand(..., int priority = 1)`, `CreateCommandStream(int priority = 1)`, `EnableControlManager`, `ResetFaultControlManager`, `CancelControl`).
