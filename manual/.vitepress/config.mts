@@ -16,7 +16,7 @@ const SDK_VERSION =
       return execSync('git describe --tags --exact-match', { cwd: join(dirname(fileURLToPath(import.meta.url)), '../../external/rby1-sdk') })
         .toString().trim()
     } catch {
-      return 'v0.10.1'
+      return 'v0.10.2'
     }
   })()
 const SRC = join(dirname(fileURLToPath(import.meta.url)), '..')

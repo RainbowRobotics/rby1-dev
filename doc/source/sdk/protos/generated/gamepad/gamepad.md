@@ -1,7 +1,7 @@
 (rb-api-gamepad)=
 # Gamepad
 
-- Source proto: [`rb/api/gamepad.proto`](https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.1/protos/rb/api/gamepad.proto) (rby1-sdk v0.10.1)
+- Source proto: [`rb/api/gamepad.proto`](https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.2/protos/rb/api/gamepad.proto) (rby1-sdk v0.10.2)
 
 Gamepad button and joystick values. The UploadGamepadData RPC takes a stream of these messages.
 

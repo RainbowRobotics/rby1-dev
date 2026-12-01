@@ -1,7 +1,7 @@
 (rb-api-robotstate)=
 # RobotState
 
-- Source proto: [`rb/api/robot_state.proto`](https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.1/protos/rb/api/robot_state.proto) (rby1-sdk v0.10.1)
+- Source proto: [`rb/api/robot_state.proto`](https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.2/protos/rb/api/robot_state.proto) (rby1-sdk v0.10.2)
 
 Full state of the robot at one time: system, battery, power, EMO, joint and sensor states, odometry, center of mass and collisions. Arrays with one value per joint use the robot joint order (see RobotInfo).
 

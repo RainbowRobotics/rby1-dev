@@ -7,7 +7,7 @@ limited to 1 GB; a VitePress build also hard-codes its base path, so a copy of i
 to /<version>/). Earlier releases are listed on GitHub (see README, "배포와 버전").
 
 Usage:
-    python3 doc/scripts/publish_site.py --build manual/.vitepress/dist --site ../site --version v0.10.1
+    python3 doc/scripts/publish_site.py --build manual/.vitepress/dist --site ../site --version v0.10.2
 """
 from __future__ import annotations
 
@@ -25,7 +25,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--build", type=Path, required=True, help="built site (manual/.vitepress/dist)")
     parser.add_argument("--site", type=Path, required=True, help="checkout of the Pages branch")
-    parser.add_argument("--version", required=True, help="SDK version the site documents, e.g. v0.10.1")
+    parser.add_argument("--version", required=True, help="SDK version the site documents, e.g. v0.10.2")
     args = parser.parse_args()
 
     if not re.fullmatch(r"v\d+\.\d+\.\d+([.-][0-9A-Za-z.]+)?", args.version):

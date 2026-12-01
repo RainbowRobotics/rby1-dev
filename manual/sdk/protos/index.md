@@ -1,8 +1,8 @@
 # Protobuf API Reference
 
 The robot program on the robot PC (RPC) is a gRPC server. Its API is defined in the `.proto` files of
-[rby1-sdk](https://github.com/RainbowRobotics/rby1-sdk/tree/v0.10.1/protos), package `rb.api`.
-These pages are generated from rby1-sdk **v0.10.1**.
+[rby1-sdk](https://github.com/RainbowRobotics/rby1-sdk/tree/v0.10.2/protos), package `rb.api`.
+These pages are generated from rby1-sdk **v0.10.2**.
 
 Use this reference when you write your own gRPC client, for example in a language the SDK does not cover.
 For Python and C++, use the SDK instead: it wraps these calls and adds the robot models, builders and
@@ -19,7 +19,7 @@ real-time control. See the [Python API](../python/index.md) and the [C++ API](..
 Get the protos of the same version as this reference and run `protoc`. For Python:
 
 ```bash
-git clone --branch v0.10.1 https://github.com/RainbowRobotics/rby1-sdk.git
+git clone --branch v0.10.2 https://github.com/RainbowRobotics/rby1-sdk.git
 pip install grpcio-tools
 python -m grpc_tools.protoc -I rby1-sdk/protos --python_out=. --grpc_python_out=. rby1-sdk/protos/rb/api/*.proto
 ```

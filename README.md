@@ -13,7 +13,7 @@ Python·C++ API 레퍼런스는 rby1-sdk에서 **Sphinx**로 생성해 Markdown�
 | `manual/scripts/check_links.py` | 빌드 결과의 페이지 간 링크와 `#앵커`를 검사(CI에서 실행) |
 | `doc/source/` | API 생성 원본: Sphinx 소스(`sdk/python`, `sdk/cpp`의 `.rst`)와 proto 페이지 생성 결과(`sdk/protos/generated`) |
 | `doc/scripts/` | 관절 표 생성기, proto 페이지 생성기, 배포 스크립트(`publish_site.py`) |
-| `external/rby1-sdk` | API를 생성하는 SDK 서브모듈. 태그로 고정(현재 v0.10.1) |
+| `external/rby1-sdk` | API를 생성하는 SDK 서브모듈. 태그로 고정(현재 v0.10.2) |
 | `.github/workflows/docs.yml` | 모든 push/PR에서 빌드와 링크 검사. 라이브 배포는 dev에서 수동 실행할 때만 |
 
 작업 브랜치는 `dev`입니다. 저장소의 옛 `main`(VitePress 소스, 2025)과 `gh-pages`(옛 빌드)는 더 쓰지 않습니다.
@@ -68,7 +68,7 @@ git add external/rby1-sdk && git commit
 직접 쓴 페이지에는 이전 태그로 고정된 SDK 링크가 있습니다. 새 태그에서 내용이 맞는지 확인한 뒤 링크를 바꿉니다.
 
 ```bash
-grep -rln 'blob/v0.10.1\|tree/v0.10.1' manual --include=*.md | grep -v generated
+grep -rln 'blob/v0.10.2\|tree/v0.10.2' manual --include=*.md | grep -v generated
 ```
 
 proto가 바뀐 경우에는 `make -C doc protoc-doc`(Docker, sudo 불필요)으로 proto 페이지를 다시 만들고, `doc/source/sdk/protos/generated`와 `manual/sdk/protos/index.md`를 커밋합니다.

@@ -1,7 +1,7 @@
 (rb-api-collision)=
 # Collision
 
-- Source proto: [`rb/api/robot_state.proto`](https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.1/protos/rb/api/robot_state.proto) (rby1-sdk v0.10.1)
+- Source proto: [`rb/api/robot_state.proto`](https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.2/protos/rb/api/robot_state.proto) (rby1-sdk v0.10.2)
 
 One pair of links that are close to each other or in collision, with the closest points and their distance.
 

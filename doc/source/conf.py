@@ -15,7 +15,7 @@ import subprocess
 
 
 def _submodule_sdk_version() -> str:
-    """Tag of the rby1-sdk submodule the API reference is generated from (e.g. v0.10.1)."""
+    """Tag of the rby1-sdk submodule the API reference is generated from (e.g. v0.10.2)."""
     sdk_dir = pathlib.Path(__file__).resolve().parents[2] / "external" / "rby1-sdk"
     try:
         return subprocess.run(

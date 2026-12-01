@@ -1,7 +1,7 @@
 (rb-api-setsystemtimerequest)=
 # SetSystemTimeRequest
 
-- Source proto: [`rb/api/system.proto`](https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.1/protos/rb/api/system.proto) (rby1-sdk v0.10.1)
+- Source proto: [`rb/api/system.proto`](https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.2/protos/rb/api/system.proto) (rby1-sdk v0.10.2)
 
 Request of the `SetSystemTime` RPC of [SystemService](../system_service/systemservice.md).
 

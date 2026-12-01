@@ -11,7 +11,7 @@ BUILDDIR       = build
 # ------------------------------------------------------------------------------
 # Defaults to the tag the SDK submodule is checked out at, so a rebuild never moves the submodule back.
 # To document another release: make -C doc html SDK_TAG=v0.11.0, then commit external/rby1-sdk.
-SDK_TAG ?= $(shell git -C "$(CURDIR)/../external/rby1-sdk" describe --tags --exact-match 2>/dev/null || echo v0.10.1)
+SDK_TAG ?= $(shell git -C "$(CURDIR)/../external/rby1-sdk" describe --tags --exact-match 2>/dev/null || echo v0.10.2)
 
 REPO_ROOT        := $(abspath $(CURDIR)/..)
 EXTERNAL_SDK_DIR := $(REPO_ROOT)/external/rby1-sdk

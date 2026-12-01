@@ -1,7 +1,7 @@
 (rb-api-gripperinitializationrequest)=
 # GripperInitializationRequest
 
-- Source proto: [`rb/api/gripper_command.proto`](https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.1/protos/rb/api/gripper_command.proto) (rby1-sdk v0.10.1)
+- Source proto: [`rb/api/gripper_command.proto`](https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.2/protos/rb/api/gripper_command.proto) (rby1-sdk v0.10.2)
 
 Initialize a gripper by name and prepare it for motion.
 

@@ -1,7 +1,7 @@
 (rb-api-getfaultloglistresponse)=
 # GetFaultLogListResponse
 
-- Source proto: [`rb/api/log.proto`](https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.1/protos/rb/api/log.proto) (rby1-sdk v0.10.1)
+- Source proto: [`rb/api/log.proto`](https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.2/protos/rb/api/log.proto) (rby1-sdk v0.10.2)
 
 Response of the `GetFaultLogList` RPC of [LogService](../log_service/logservice.md).
 

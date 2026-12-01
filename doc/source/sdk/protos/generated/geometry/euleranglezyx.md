@@ -1,7 +1,7 @@
 (rb-api-euleranglezyx)=
 # EulerAngleZYX
 
-- Source proto: [`rb/api/geometry.proto`](https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.1/protos/rb/api/geometry.proto) (rby1-sdk v0.10.1)
+- Source proto: [`rb/api/geometry.proto`](https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.2/protos/rb/api/geometry.proto) (rby1-sdk v0.10.2)
 
 Rotation as Z-Y-X Euler angles.
 

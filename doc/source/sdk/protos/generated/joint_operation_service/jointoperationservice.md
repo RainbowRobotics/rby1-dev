@@ -1,7 +1,7 @@
 (rb-api-jointoperationservice)=
 # JointOperationService
 
-- Source proto: [`rb/api/joint_operation_service.proto`](https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.1/protos/rb/api/joint_operation_service.proto) (rby1-sdk v0.10.1)
+- Source proto: [`rb/api/joint_operation_service.proto`](https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.2/protos/rb/api/joint_operation_service.proto) (rby1-sdk v0.10.2)
 
 Low-level joint operations: servo on and off, brakes, home offset, position PID gains and preset position. These calls act on the motor drivers directly, not through robot commands.
 

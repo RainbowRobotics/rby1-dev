@@ -1,7 +1,7 @@
 (rb-api-toolflangeservice)=
 # ToolFlangeService
 
-- Source proto: [`rb/api/tool_flange_service.proto`](https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.1/protos/rb/api/tool_flange_service.proto) (rby1-sdk v0.10.1)
+- Source proto: [`rb/api/tool_flange_service.proto`](https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.2/protos/rb/api/tool_flange_service.proto) (rby1-sdk v0.10.2)
 
 Sets the digital outputs of a tool flange.
 
