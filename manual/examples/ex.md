@@ -120,4 +120,52 @@ For the leader arm (20, 35) and recording/replay (21, 22), see also [Teleoperati
 The `main` and `dev` branches of rby1-sdk can contain newer examples that are not in v0.10.2. They may need a newer SDK and robot software than this manual describes.
 :::
 
-Verified against: rby1-sdk v0.10.2 `examples/python/*.py` and `examples/cpp/*.cpp` file headers, `examples/cpp/CMakeLists.txt`, `examples/cpp/dynamics/CMakeLists.txt`, `CMakeLists.txt` (`BUILD_EXAMPLES`), `README.md` (C++ build).
+## Tutorial notebook
+
+The SDK repository also has a Jupyter notebook with ten short examples:
+[`python-tutorial.ipynb`](https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.2/python-tutorial.ipynb) (link to the `v0.10.2` tag).
+It connects to `127.0.0.1:50051`, a simulator on the same PC, until you change `ROBOT_ADDRESS`.
+Run the setup cell for your model (Model A or Model M) and skip the other one.
+
+| Example | What it does | Moves the robot |
+| --- | --- | --- |
+| 1 Move to Zero Position | Moves the torso and both arms to the zero pose. | Yes |
+| 2 Get Robot State | Reads the robot state once. | No |
+| 3 Get Robot State Stream | Prints the joint positions for 2 s. | No |
+| 4 Parameters | Lists the parameters, then repeats a torso and arm motion with a cutoff frequency of 1 Hz and 50 Hz and plots one torso joint. | Yes |
+| 5 Minimum Time | Moves the right arm with minimum times of 0.5, 1, 3 and 5 s and plots `right_arm_3`. | Yes |
+| 6 Create Command Stream | Sends four right arm targets through a command stream. | Yes |
+| 7 Create Command Stream w/ Feedback | Like 6, but sends the next target when the command feedback reports 70 % progress. | Yes |
+| 8 Handling Kinematics and Dynamics | Gets the robot model and computes forward kinematics, a Jacobian, the gravity term and the mass matrix. | No |
+| 9 Cartesian Command with Impedance Control | Moves the right hand by 5 to 10 cm in four steps with Cartesian commands through a command stream; the left hand follows it with impedance control, 0.5 m away along the y axis of the right hand frame. | Yes |
+| 10 Canceling Time | Moves `right_arm_2`, cancels the command after 1.5 s with a canceling time of 0.1 s and 1.0 s, and plots both. | Yes |
+
+::: danger WARNING
+The notebook moves the torso and both arms by large angles. Its setup cells turn on all power rails and all servos,
+and they enable the Control Manager in **Unlimit** mode (`unlimited_mode_enabled=True`), which skips the joint range check.
+Before you run it on a robot, change that line to `robot.enable_control_manager()`
+(see [Unlimit Mode](../precautions/control_and_system.md#unlimit-mode)), clear the space around the robot, keep the E-Stop within reach,
+and run it in the [simulator](../simulators/index.md) first.
+:::
+
+::: warning CAUTION
+Examples 4 and 5 change the parameter `joint_position_command.cutoff_frequency` and do not set it back:
+Example 4 leaves it at 50 Hz and Example 5 at 5 Hz.
+`set_parameter()` saves the value on the robot by default, so the change stays after a reboot and changes how every later joint position command moves the robot, for every program.
+Afterwards, call `robot.factory_reset_parameter("joint_position_command.cutoff_frequency")` to go back to the default 15 Hz.
+For your own tests, set the value with `write_db=False` instead (see [Change the Cutoff Frequency for a Test](../sdk/controllers/generated/control_hold_time_and_minimum_time.md#change-the-cutoff-frequency-for-a-test)).
+Example 10 restores the canceling time it changes.
+What Examples 4, 5 and 10 show is explained in [Motion Timing and Filtering](../sdk/controllers/generated/control_hold_time_and_minimum_time.md#try-it-in-the-tutorial-notebook).
+:::
+
+::: info Note
+The notebook is written for a six-joint torso, so it does not run as it is on Model UB.
+Example 4 plots column 4 of the target positions, which is `torso_2` on Model A but `torso_0` on Model M.
+On Model M, plot `model.torso_idx[2]` instead.
+:::
+
+Verified against: rby1-sdk v0.10.2 `examples/python/*.py` and `examples/cpp/*.cpp` file headers, `examples/cpp/CMakeLists.txt`, `examples/cpp/dynamics/CMakeLists.txt`, `CMakeLists.txt` (`BUILD_EXAMPLES`), `README.md` (C++ build);
+`python-tutorial.ipynb` (setup cells: address, power, servo, `unlimited_mode_enabled=True`; Example 4 `ex4_cutoff_frequency(1)` and `(50)`, plot column 4; Example 5 `set_parameter(..., "5.0")`; Example 10 restores `joint_position_command.canceling_time`; Example 9 `ImpedanceControlCommandBuilder` with reference link `ee_right`, link `ee_left`, 0.5 m offset in y),
+`python/robot.cpp` (`set_parameter(..., write_db=True)`, `factory_reset_parameter`, `enable_control_manager(unlimited_mode_enabled=False)`), `include/rby1-sdk/model.h` (joint order of A and M);
+robot core 670f086 `core/base/parameters.h` (a parameter set with `write_db` is saved), `core/robots/rby1a/parameters.h` (cutoff default 15 Hz).
+The notebook was read, not run.
