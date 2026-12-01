@@ -4,20 +4,71 @@ The simplest way to connect to the robot the first time is its **hotspot**: your
 of the robot PC (RPC) and opens the Web UI in a browser. In the Web UI you check the robot status,
 power it on and move it to the zero pose.
 
-::: warning
+::: info Applies to
+Model A, Model M and Model UB with robot software (core and Web UI) 0.11.x.
+The backpack panel photo and table show Model A and Model M.
+<!-- OWNER-CHECK(Q8): is the backpack panel of Model UB the same (buttons, labels and UPC ports)? -->
+In 0.10.x the hotspot and the steps of the **Unpacking** wizard are the same.
+The **RPC Hotspot** and **UPC Network (NAT)** cards in **Settings** are new in 0.11.0.
+:::
+
+::: warning CAUTION
 The steps below power the robot, enable its servos and move it to the zero pose.
 Read [E‑Stop Basics](estop-basics.md) first, keep the E‑Stop button (EMO) or the Remote E-Stop (wireless remote controller) in your hand,
 and clear the space around the robot.
 :::
 
+## Backpack panel
+
+The buttons and the user PC (UPC) ports are on the top panel of the backpack.
+
+<img :src="$withBase('/images/getting-started/hotspot-and-webui/01-backpack-panel.webp')" alt="Top panel of the backpack with the R-PC ON/OFF, R-PC HOTSPOT and U-PC ON/OFF buttons and the HDMI, USB and Ethernet ports of the UPC, marked 1 to 7." class="center white-bg" style="width:600px">
+
+| No. | Label on the panel | Function |
+| --- | --- | --- |
+| 1 | **R-PC ON/OFF** | Power button of the robot PC (RPC), which runs the robot software and the Web UI |
+| 2 | **R-PC HOTSPOT** | Starts the RPC hotspot (see [Connect to the hotspot](#connect-to-the-hotspot)) |
+| 3 | **U-PC ON/OFF** | Power button of the user PC (UPC), which runs your programs |
+| 4 | HDMI | Monitor output of the UPC |
+| 5 | USB 3.2 (2 ports) | Keyboard, mouse or other USB devices for the UPC |
+| 6, 7 | Ethernet (2 ports) | Network ports of the UPC: one 1 Gbit/s port and one 10 Gbit/s port <!-- OWNER-CHECK(Q8): which of the two Ethernet ports is 1 Gbit/s and which is 10 Gbit/s, and whether both connect to the UPC (hardware/electrical_part.md says only one is a UPC port) --> |
+
+**R-PC ON/OFF** and **R-PC HOTSPOT** are latching push buttons. Press the button once and it stays pressed in: the function is on.
+Press it again and it springs back up: the function is off.
+For **R-PC ON/OFF**, pressed in means the RPC is on and released means it is off.
+To turn on the UPC, press **U-PC ON/OFF**.
+<!-- OWNER-CHECK(Q8): is U-PC ON/OFF latching; does releasing R-PC ON/OFF or U-PC ON/OFF cut power without an OS shutdown? -->
+
+The **U-PC M/ARM** port is for the cable of the optional leader arm
+(see [Hardware Handling](../precautions/hardware_handling.md#connecting-and-disconnecting-the-moco-cable)).
+This page does not describe the other controls on the panel, such as the small unlabelled button in the U-PC frame.
+Do not use them unless support asks you to.
+<!-- OWNER-CHECK(Q8): function of the unlabelled button in the U-PC frame and of U-PC M/ARM -->
+
+<div class="media-grid" style="--cols:2">
+
+<div>
+
+<img :src="$withBase('/images/getting-started/hotspot-and-webui/02-rpc-button-on.webp')" alt="The R-PC ON/OFF button pressed in and level with its ring, which means the RPC is on." class="white-bg">
+
+</div>
+
+<div>
+
+<img :src="$withBase('/images/getting-started/hotspot-and-webui/03-rpc-button-off.webp')" alt="The R-PC ON/OFF button released and standing above its ring, which means the RPC is off." class="white-bg">
+
+</div>
+
+</div>
+
 ## Connect to the hotspot
 
 1. Check that the E-Stop button is released.
 
-2. Turn on the RPC with its power switch on the top of the robot
-   (see [Electrical Part](../hardware/electrical_part.md#robot-pc-rpc)), and wait until it has started.
+2. Turn on the RPC: press **R-PC ON/OFF** (1) so that it stays pressed in
+   (see also [Electrical Part](../hardware/electrical_part.md#robot-pc-rpc)), and wait until it has started.
 
-3. Press the **HOTSPOT** button on top of the backpack. It stays pressed in, and the hotspot runs while it is pressed in.
+3. Press the **R-PC HOTSPOT** button (2). It stays pressed in, and the hotspot runs while it is pressed in.
    If the button is already pressed in, press it once to release it, then press it again.
 
    The display shows `Please wait ...`, then a QR code when the hotspot is ready.
@@ -42,7 +93,14 @@ and clear the space around the robot.
    - SSID: `RBY1`
    - Password: `RBY1@@@@`
 
-   These are the factory defaults. While the hotspot runs, the RPC is disconnected from any other Wi‑Fi network.
+   These are the factory defaults.
+
+   ::: info Note
+   - While the hotspot runs, the RPC is disconnected from any other Wi‑Fi network.
+     When you release the **R-PC HOTSPOT** button, the hotspot stops and the RPC connects to its saved Wi‑Fi network again.
+   - The hotspot gives no internet access. While your laptop is on the hotspot, it is offline
+     unless it has a second connection, for example a network cable.
+   :::
 
 5. Open the Web UI in a browser: `http://192.168.12.1:5173`. The dashboard shows the robot status
    (power, battery, E-Stop, joint angles and logs).
@@ -56,6 +114,17 @@ On older versions, set the parameters `hotspot.ssid` and `hotspot.password`, for
 `robot.set_parameter("hotspot.password", "\"<new password>\"")` in the SDK.
 Use 8 to 63 characters, without spaces. The new values are used the next time the hotspot starts.
 :::
+
+## Alternative: connect through the UPC
+
+The UPC is connected to the RPC over the robot's internal network, so you can open the Web UI on the UPC
+without the hotspot or any network setup.
+
+1. Connect a monitor to the HDMI port (4) and a keyboard and mouse to the USB ports (5).
+2. Make sure that the RPC is on (**R-PC ON/OFF** pressed in), then press **U-PC ON/OFF** (3).
+3. On the UPC desktop, open a web browser and go to `http://192.168.30.1:5173`.
+
+All addresses are listed in [Network and Ports](network-and-ports.md). For more about the UPC, see [User PC (UPC)](../software/upc.md).
 
 ## Unpacking wizard
 
@@ -101,7 +170,7 @@ From the left menu, select **Unpacking** to open the setup wizard.
   Click **Enable(Unlimit)** so that the robot can execute commands. The state changes to **Enabled**.
   If the state shows **Fault**, press **Reset** and try again.
 
-  ::: warning
+  ::: warning CAUTION
   The Unpacking wizard enables the Control Manager only in **Unlimit** mode.
   Unlimit skips the joint operating range check, so the robot can move outside its joint limits.
   Use it only for unpacking, and switch to the standard mode in the last step.
@@ -115,9 +184,10 @@ From the left menu, select **Unpacking** to open the setup wizard.
   The robot moves slowly to a standing position.
   Keep the Remote E-Stop in your hand and make sure the path is clear.
   To cut the 48 V power to the joints immediately, press button 1 on the Remote E-Stop or the E-Stop button (EMO).
+  <!-- OWNER-CHECK(Q23): confirm that button 1 is the E-Stop button of the Remote E-Stop on every shipped remote -->
   **CANCEL CONTROL** at the top of the screen cancels the motion without cutting the power; the motion does not resume.
 
-  ::: info
+  ::: info Note
   The wizard text calls this button **SOFT STOP**. The button at the top of the screen is labelled **CANCEL CONTROL**.
   :::
 
@@ -131,6 +201,26 @@ From the left menu, select **Unpacking** to open the setup wizard.
   Do this before you use the SDK, teleoperation or ROS 2.
 
   <img :src="$withBase('/images/getting-started/webui_unpacking_step5.png')" alt="finish" class="center white-bg" style="width:800px">
+
+### Move to the Ready pose
+
+The wizard does not move the robot after **Finish**: it stays in the zero pose.
+To start work from a lower, ready posture, you can move it to the **Ready** pose. In this pose both elbows are bent,
+and on Model A and Model M the torso is also lowered:
+
+1. Check that the Control Manager is **Enabled** in the standard mode (see **Finish** above) and that the path is clear.
+   Keep the Remote E-Stop in your hand.
+2. Open the **Control Panel** and press **READY** on the **Samples** card.
+
+The move takes at least the time set with the **Minimum Time (Sec)** slider on the **Send Position** card
+of the **Control Panel** (10 s by default).
+The pose depends on the robot model and version. Only the joint groups whose servos are on and ready move.
+**ZERO** on the same card moves the robot back to the zero pose; **PACKING** folds it into the shipping pose.
+
+If nothing moves and no message appears, check that the **Dashboard** receives the robot state.
+The buttons also do nothing if the Web UI has no preset for your robot model and version; in that case, contact support.
+
+<img :src="$withBase('/images/getting-started/hotspot-and-webui/04-ready-pose.webp')" alt="The robot in the Ready pose, with the torso lowered and both elbows bent." class="center white-bg" style="width:400px">
 
 ## Web UI at a glance
 
@@ -154,13 +244,22 @@ A full description of every screen is in [Web UI](../software/web-ui.md).
 
 ---
 
-Verified against: robot core `core/robots/rby1a/robot_app.cpp` (hotspot button: on while pressed in, off when released;
-display shows `Please wait ...`, then the QR code; Wi‑Fi disconnected while the hotspot runs),
+Verified against: robot core v0.11.0 and v0.10.7 `core/robots/rby1a/robot_app.cpp`, `core/robots/rby1m/robot_app.cpp`
+and `core/robots/rby1ub/robot_app.cpp` (hotspot button: on while pressed in, off when released;
+display shows `Please wait ...`, then the QR code; station Wi‑Fi disconnected when the hotspot starts and reconnected when it stops),
+`core/base/hotspot.h` (`create_ap -n`: no internet sharing), `core/base/system.h` (internal network `192.168.30.1/24`),
 `core/robots/rby1a/parameters.h` (`hotspot.ssid` `RBY1`, `hotspot.password` `RBY1@@@@`),
 `core/robots/rby1a/robot_hardware.cpp` and `core/robots/rby1m/robot_hardware.cpp` (power rails; a pressed E-Stop keeps the 48 V rail off);
-Web UI (core v0.11.0) `UnpackingStepper.vue`, `NavigatorDrawer.vue`, `SystemBar.vue` (Power and Servo lamp colors;
+Web UI (core v0.11.0) `UnpackingStepper.vue` (no motion after **Finish**), `ControlComponents/TemplatePosture.vue`
+(**Samples** ZERO / READY / PACKING presets for Model A v1.0 to v1.2, Model M v1.0 to v1.3 and Model UB v1.0, only servo-ready groups;
+without a preset or robot state the button only logs a console warning),
+`composable/state.js` (Minimum Time default 10 s), `SendPosition.vue` (**Minimum Time (Sec)** slider on the **Send Position** card), `NavigatorDrawer.vue`, `SystemBar.vue` (Power and Servo lamp colors;
 the Servo lamp reads only the first 22 joints), `DashboardComponents/RobotStatusTable.vue` (**I** column),
-`DashboardComponents/RpcStatusCards.vue`, `pages/control-pannel.vue`, `pages/settings.vue`,
-`SettingComponents/Hotspot.vue` (added in v0.11.0), `WiFi.vue`, `PortForward.vue`, `Utilities.vue`;
+`DashboardComponents/RpcStatusCards.vue`, `pages/control-pannel.vue`, `pages/settings.vue` (v0.10.7: WiFi, Utilities and parameters only; v0.11.0 adds Hotspot and PortForward),
+`SettingComponents/Hotspot.vue`, `WiFi.vue`, `PortForward.vue`, `Utilities.vue`;
+`rby1-web/docker-compose.web.yaml` (Web UI on port 5173);
 rby1-sdk v0.10.2 `python/robot.cpp` (`set_parameter` example for `hotspot.ssid`);
 rby1-sdk v0.10.2 `include/rby1-sdk/model.h` (joint order of Model A and Model M).
+Not checkable in code, from the RB-Y1 Quick Start Guide (260720): backpack panel labels and ports (slides 16, 21),
+latching R-PC power button (slide 17), UPC connection steps (slide 21), Ready pose photo (slide 25, middle photo).
+The **U-PC M/ARM** leader arm port is from [Hardware Handling](../precautions/hardware_handling.md).
