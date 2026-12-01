@@ -49,8 +49,12 @@
         "minimum": 16,
         "maximum": 1600
       },
+      "rotate": {
+        "description": "Clockwise rotation in degrees, applied first; crop, blur and markers use the rotated image's pixels.",
+        "enum": [0, 90, 180, 270]
+      },
       "crop": {
-        "description": "[x0, y0, x1, y1] in source pixels.",
+        "description": "[x0, y0, x1, y1] in source pixels (after rotate).",
         "$ref": "#/$defs/box"
       },
       "blur": {
@@ -102,7 +106,7 @@
             "out": { "pattern": "^manual/public/videos/.*\\.mp4$" },
             "media": { "pattern": "\\.([mM][pP]4|[mM]4[vV]|[mM][oO][vV]|[aA][vV][iI]|[wW][mM][vV]|[mM][kK][vV]|[wW][eE][bB][mM]|[mM][pP][gG]|[mM][pP][eE][gG])$" }
           },
-          "not": { "anyOf": [{ "required": ["crop"] }, { "required": ["blur"] }, { "required": ["markers"] }] }
+          "not": { "anyOf": [{ "required": ["rotate"] }, { "required": ["crop"] }, { "required": ["blur"] }, { "required": ["markers"] }] }
         },
         "else": {
           "properties": { "media": { "pattern": "\\.([pP][nN][gG]|[jJ][pP][gG]|[jJ][pP][eE][gG]|[gG][iI][fF]|[bB][mM][pP]|[wW][eE][bB][pP]|[tT][iI][fF]|[tT][iI][fF][fF])$" } },

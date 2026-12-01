@@ -4,7 +4,7 @@
 The decks are not in the repository (hundreds of MB, internal content), so the repository keeps
 only the selection (deck name + SHA256, slide, media, edits) and the small published outputs. This
 tool makes those outputs reproducible: it reads each media file straight from the deck ZIP, applies
-crop -> blur -> numbered markers -> resize, removes all metadata (EXIF/GPS, XMP, ICC after converting
+rotate -> crop -> blur -> numbered markers -> resize, removes all metadata (EXIF/GPS, XMP, ICC after converting
 to sRGB) and writes size-capped files:
 
     photo                WebP q78 (stepped down to fit), <= 1600 px, <= 250 KB
@@ -66,8 +66,10 @@ LOCAL_SHARE = 0.0005
 VIDEO_SIZE_TOLERANCE = 0.15
 OUT_PATTERN = re.compile(
     r"^manual/public/(images|videos)/[a-z0-9][a-z0-9_-]*/[a-z0-9][a-z0-9_-]*/[0-9]{2}-[a-z0-9][a-z0-9-]*\.(webp|png|mp4)$")
-KEYS = {"id", "deck", "deck_sha256", "slide", "media", "kind", "out", "width", "crop", "blur", "markers",
+KEYS = {"id", "deck", "deck_sha256", "slide", "media", "kind", "out", "width", "rotate", "crop", "blur", "markers",
         "alt", "trim", "tier", "notes"}
+# Clockwise rotation applied right after decoding; crop, blur and markers then use the rotated pixels.
+ROTATIONS = {0: None, 90: Image.Transpose.ROTATE_270, 180: Image.Transpose.ROTATE_180, 270: Image.Transpose.ROTATE_90}
 REQUIRED = {"id", "deck", "deck_sha256", "slide", "media", "kind", "out", "alt", "tier"}
 PILLOW_FORMATS = ["PNG", "JPEG", "GIF", "BMP", "WEBP", "TIFF"]
 # Read only local files, only through these demuxers (the mov demuxer covers .mp4/.m4v/.mov).
@@ -104,6 +106,7 @@ class Entry:
     alt: str
     tier: str
     width: int | None = None
+    rotate: int = 0
     crop: tuple[int, int, int, int] | None = None
     blur: tuple[tuple[int, int, int, int], ...] = ()
     markers: tuple[tuple[int, int, int], ...] = ()
@@ -184,6 +187,9 @@ def parse_entry(raw: Any, index: int) -> Entry:
     width = raw.get("width")
     if width is not None and (not isinstance(width, int) or not 16 <= width <= MAX_WIDTH["photo"]):
         raise AssetError(f"{where}: width must be an integer from 16 to {MAX_WIDTH['photo']}")
+    rotate = raw.get("rotate", 0)
+    if rotate not in ROTATIONS or isinstance(rotate, bool):
+        raise AssetError(f"{where}: rotate must be 0, 90, 180 or 270 (degrees clockwise)")
     markers = []
     for marker in raw.get("markers") or []:
         if not (isinstance(marker, dict) and set(marker) == {"n", "x", "y"}
@@ -199,11 +205,11 @@ def parse_entry(raw: Any, index: int) -> Entry:
             raise AssetError(f"{where}: trim is [start, end] seconds, for videos only")
         if trim[1] - trim[0] > MAX_CLIP_SECONDS:
             raise AssetError(f"{where}: trim gives more than {MAX_CLIP_SECONDS:.0f} s")
-    if raw["kind"] == "video" and (raw.get("crop") or raw.get("blur") or raw.get("markers")):
-        raise AssetError(f"{where}: crop, blur and markers are for images only")
+    if raw["kind"] == "video" and (raw.get("crop") or raw.get("blur") or raw.get("markers") or rotate):
+        raise AssetError(f"{where}: rotate, crop, blur and markers are for images only")
     return Entry(
         id=raw["id"], deck=raw["deck"], deck_sha256=raw["deck_sha256"], slide=raw["slide"], media=raw["media"],
-        kind=raw["kind"], out=raw["out"], alt=raw["alt"].strip(), tier=raw["tier"], width=width,
+        kind=raw["kind"], out=raw["out"], alt=raw["alt"].strip(), tier=raw["tier"], width=width, rotate=rotate,
         crop=_box(raw["crop"], f"{where}: crop") if raw.get("crop") is not None else None,
         blur=tuple(_box(box, f"{where}: blur") for box in raw.get("blur") or []),
         markers=tuple(markers), trim=(float(trim[0]), float(trim[1])) if trim else None,
@@ -287,6 +293,8 @@ def decode_image(data: bytes, entry: Entry) -> Image.Image:
         raise AssetError(f"{entry.id}: cannot decode {entry.media} as {'/'.join(PILLOW_FORMATS)} ({error}); "
                          "export it as PNG/JPEG first") from error
     image = ImageOps.exif_transpose(image)
+    if ROTATIONS[entry.rotate] is not None:
+        image = image.transpose(ROTATIONS[entry.rotate])
     icc = image.info.get("icc_profile")
     if icc:
         try:  # keep the colours when the photo is not sRGB; the profile itself is not published
