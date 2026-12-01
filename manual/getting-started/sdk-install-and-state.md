@@ -18,7 +18,7 @@ and the [C++ build guide](../sdk/cpp/build-and-link.md) for the C++ SDK.
 
 ## Install (Python)
 
-Linux and macOS:
+Linux and macOS (on Ubuntu, install the venv module first with `sudo apt install python3-venv`):
 
 ```bash
 python3 -m venv .venv
@@ -46,8 +46,10 @@ The last command prints the installed SDK version. This site documents rby1-sdk 
 Build the Python SDK from source when there is no wheel for your platform (see [Requirements](#requirements)),
 or when you want to change the SDK. The commands below are for Linux.
 
-You need Python 3.10 or later, `git`, a C++ compiler (for example `sudo apt install build-essential` on Ubuntu)
-and internet access. `pip` installs CMake, Conan and Ninja for the build by itself.
+You need Python 3.10 or later with its development headers and the venv module, `git`, a C++ compiler
+and internet access. On Ubuntu, install them with `sudo apt install build-essential git python3-dev python3-venv`.
+`pip` installs CMake, Conan and Ninja for the build by itself.
+The build downloads packages from PyPI, Conan Center and GitHub (pybind11).
 Conan builds a C++ dependency (for example gRPC) from source when it has no prebuilt package for your platform,
 so the first build can take a long time.
 

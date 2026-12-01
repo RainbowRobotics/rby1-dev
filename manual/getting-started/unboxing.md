@@ -208,7 +208,7 @@ Disconnect the charger before you drive the mobile base. See [Power & Battery](.
 
 If your robot has the optional grippers, fit the two gripper short bars before you power on.
 A short bar connects the gripper's RS485 communication lines, which run through the arm bypass, to the UPC.
-The pins it joins are listed in [Gripper wiring](../options/gripper.md#wiring) (UPC DP to BP0, UPC DN to BP1).
+The pins it joins are listed in [Gripper wiring](../options/gripper.md#wiring).
 
 1. Find the **L-ARM BYPASS** (**1**) and **R-ARM BYPASS** (**2**) terminal blocks on the top panel of the backpack.
    For the panel drawing with all pin labels, see [Backpack](../hardware/electrical_part.md#backpack).

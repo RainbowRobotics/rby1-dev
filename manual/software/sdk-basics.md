@@ -35,11 +35,20 @@ Motion commands are put together with command builders first.
 
 ```mermaid
 flowchart TD
-    A["Your program<br/>robot.power_on('48v')<br/>robot.send_command(builder)"] --> B["rby1-sdk (Python or C++)<br/>fills the protobuf request<br/>(motion commands: builder.Build())"]
-    B --> C["Protobuf message<br/>PowerCommandRequest { name: '48v', command: COMMAND_POWER_ON }<br/>RobotCommandRequest { robot_command, priority }"]
-    C --> D["gRPC client<br/>PowerService.PowerCommand<br/>RobotCommandService.RobotCommand / RobotCommandStream"]
-    D -->|"TCP port 50051"| E["Robot software on the RPC<br/>gRPC server, hardware, Control Manager"]
+    A["Your program"] --> B["rby1-sdk (Python or C++)"]
+    B --> C["Protobuf message"]
+    C --> D["gRPC client"]
+    D -->|"TCP port 50051"| E["Robot software on the RPC"]
 ```
+
+Two examples, a power command and a motion command, take these steps:
+
+| Step | Power command | Motion command |
+| --- | --- | --- |
+| Your program calls | `robot.power_on("48v")` | `robot.send_command(builder)`, or `stream.send_command(builder)` on a stream from `robot.create_command_stream()` |
+| rby1-sdk fills the request | `PowerCommandRequest { name: "48v", command: COMMAND_POWER_ON }` | `RobotCommandRequest { robot_command: builder.Build(), priority }` |
+| gRPC client calls | `PowerService.PowerCommand` | `RobotCommandService.RobotCommand` (once) or `RobotCommandService.RobotCommandStream` (stream) |
+| Robot software on the RPC | switches the power rail | passes the command to the Control Manager |
 
 The message and service definitions are in the [Protobuf (gRPC) API](../sdk/protos/index.md) reference.
 Programs in other languages can use them directly.

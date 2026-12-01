@@ -116,7 +116,17 @@ The tripod set consists of a Leofoto LM-404C tripod, a Leofoto GC-404C geared ce
 
    You should see `/dev/rby1_leader_arm` or the older name `/dev/rby1_master_arm`. rby1-sdk 0.10.2 finds either; for the older name it prints a warning. This check shows that the USB-to-RS485 converter is present. It does not show that the leader arm itself answers.
 3. If neither link exists, or you get a permission error, set the serial numbers of the USB-to-RS485 converters in the udev rule as described in the [FAQ](../sdk/troubleshooting/faq.md#q-the-leader-arm-teleoperation-example-35_leader_arm_teleop_with_monitor-does-not-run-what-could-be-the-cause-and-how-can-i-resolve-it). In the factory UPC image the rule has placeholder serial numbers, so no link exists until you set them.
-4. Run the state check example. It turns on the robot's 12 V power, which also powers the leader arm, controls the leader arm motors and shows the leader arm joint states. It sends no motion command to the robot. Keep people and objects clear of the leader arm while it runs.
+4. Run the state check example. It turns on the robot's 12 V power, which also powers the leader arm, controls the leader arm motors and shows the leader arm joint states. Keep people and objects clear of the leader arm while it runs.
+
+   The example sends no motion command to the robot, but it changes the robot's power and control state:
+
+   - At start-up, if the Control Manager is enabled and 12 V is off, it disables the Control Manager, turns on 12 V and enables the Control Manager again.
+   - When it exits (Ctrl+C, normal exit or a leader arm fault), it cancels any running robot control, disables the Control Manager and turns off the robot's `12v` power rail. This rail also feeds the backpack 12 V EXT POWER output (see [Supply Voltages](../hardware/electrical_part.md#supply-voltages)).
+   - If you set `USE_SOFT_STOP = False` in the script, a leader arm fault turns off every power rail instead, including the `48v` rail that powers the joints.
+
+   ::: warning CAUTION
+   Stop other programs on the robot first. Do not run this example while the robot is performing a task: the example can disable the Control Manager at start-up, and when it exits, robot control stops and devices on the `12v` power rail lose power.
+   :::
 
    ```bash
    # In an rby1-sdk checkout; the example loads ../../models/leader_arm/model.urdf

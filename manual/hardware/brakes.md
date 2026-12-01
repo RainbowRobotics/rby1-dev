@@ -174,6 +174,7 @@ Release a brake in software only with the power on and the servo of the joint of
 3. In the **Brake** card, select the joints and press **RELEASE**.
 4. The **Release brakes?** dialog lists the joints. Press **RELEASE** to confirm.
 5. Move the joints by hand, then select them again and press **ENGAGE**.
+6. Check that each joint is held before you let go of the links. The Web UI does not report a refused command, so if a joint still moves, press **ENGAGE** again for that joint.
 
 The **Brake** card refuses both **RELEASE** and **ENGAGE** if the servo of any selected joint is on. It then shows `Servo is on for: ...`.
 The joint list also contains joints that have no brake to release (see the [table](#joints-with-a-brake)). See also [Web UI](../software/web-ui.md#control-panel).

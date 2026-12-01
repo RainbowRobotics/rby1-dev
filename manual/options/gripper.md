@@ -79,11 +79,26 @@ The device name `/dev/rby1_gripper` comes from a udev rule on the UPC (see the u
 
 ## Control from the SDK
 
-With the default settings above, you can use the gripper code in the leader arm teleoperation example without changes:
+The leader arm teleoperation example contains gripper control code that works with the default settings above:
 <a href="https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.2/examples/python/35_leader_arm_teleop_with_monitor.py" target="_blank" rel="noopener noreferrer">examples/python/35_leader_arm_teleop_with_monitor.py</a> (class `Gripper`) and
 <a href="https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.2/examples/cpp/35_leader_arm_teleop_with_monitor.cpp" target="_blank" rel="noopener noreferrer">examples/cpp/35_leader_arm_teleop_with_monitor.cpp</a>.
+You can copy the gripper code into your own program without changes.
 
-The example turns on the 12 V power, sets the tool flange output to 12 V, opens `/dev/rby1_gripper` at 2 Mbps, and finds the open and closed limits of both grippers (homing) before it moves them.
+The example itself is a full teleoperation program, not a gripper test. With its default arguments, the Python example:
+
+1. powers on all power rails and sets the tool flange output of both arms to 12 V,
+2. turns on the servos of the torso and both arms,
+3. enables the Control Manager,
+4. checks that the leader arm is connected,
+5. moves the torso and both arms to a ready pose (about 5 s),
+6. opens `/dev/rby1_gripper` at 2 Mbps and finds the open and closed limits of both grippers (homing),
+7. moves the leader arm to the ready pose and starts leader arm teleoperation.
+
+The C++ example follows similar steps, but by default it turns on all servos and starts the grippers before it moves the robot to the ready pose. To run the examples, see [Leader arm teleoperation (SDK example)](teleoperation.md#leader-arm-teleoperation-sdk-example).
+
+::: danger WARNING
+The robot moves when the example starts. Before you run it, clear the area around the robot of people and objects, and keep the E-Stop within reach.
+:::
 
 ::: warning CAUTION
 Homing moves both grippers to their open and closed limits. Keep your fingers and objects out of the grippers when you start the example.

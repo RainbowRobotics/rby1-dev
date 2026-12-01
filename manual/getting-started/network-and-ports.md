@@ -50,8 +50,10 @@ under **Settings**:
   **Add SSH (2222 → 22)** first. This button uses the next free port when 2222 is already in the list, so check the
   rule's **RPC port**. Then connect with `ssh -p <RPC port> <user>@<RPC IP>`, normally `ssh -p 2222 <user>@<RPC IP>`.
   The ports above (22, 50051, 5173, 8000) and ports 8001 and 8888 are reserved and cannot be forwarded.
-- **Share RPC WiFi internet with UPC**: lets the UPC reach the internet through the RPC Wi‑Fi connection.
-  This switch takes effect at once; it does not need **Apply**.
+- **Share RPC WiFi internet with UPC**: lets the UPC reach the internet through the RPC's Wi‑Fi connection to your
+  network. Sharing does not work in hotspot mode. On the UPC, also set the default route and a DNS server, for example
+  `sudo ip route add default via 192.168.30.1`.
+  The switch takes effect at once. It also applies any port-forwarding changes you have not applied yet.
 
 Alternatively, connect an Ethernet cable to the UPC for internet access ([External Access Point](connect-external-ap.md#wired-upc)).
 
@@ -70,5 +72,6 @@ uvicorn port 8000), `rby1-web/rby1-frontend/src/config/apiConfig.js` (API port 8
 `rby1-web/rby1-frontend/src/components/SettingComponents/PortForward.vue`, `Hotspot.vue`, `WiFi.vue`
 (core v0.11.0); `rby1-web/system_files/rby1-portfwd` (reserved ports, default UPC target `192.168.30.2`, no forwards without a
 saved configuration), `rby1-web/rby1-backend/rby1_web/operator/routers/network.py` (default `ssh` rule switched off),
-`PortForward.vue` (**Add SSH** takes the next free port, internet sharing applied without **Apply**) (core dev 670f086);
+`PortForward.vue` (**Add SSH** takes the next free port, the sharing switch submits the whole form, UPC default route
+and DNS), `rby1-portfwd` (sharing goes out only through the Wi‑Fi station interface) (core dev 670f086);
 rby1-sdk v0.10.2 `examples/python/*.py` (usage address `192.168.30.1:50051`).

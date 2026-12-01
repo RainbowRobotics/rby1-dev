@@ -21,14 +21,16 @@ In all three modes the Control Manager on the robot PC (RPC) computes every runn
 once every 2 ms (500 Hz). The mode only changes how targets reach that loop.
 
 ```mermaid
+%%{init: {"htmlLabels": false, "flowchart": {"htmlLabels": false}}}%%
+%% SVG text labels: the site's paragraph line height clips multi-line HTML labels.
 flowchart LR
-    P["Your program<br/>(UPC, your PC or a simulator host)"]
-    CM["Control Manager on the RPC<br/>computes all running commands every 2 ms"]
+    P["Your program<br/>(UPC, your PC<br/>or a simulator host)"]
+    CM["Control Manager<br/>on the RPC computes<br/>all running commands<br/>every 2 ms"]
     D["Motor drivers"]
     P -->|"Send once: one command<br/>gRPC, TCP 50051"| CM
-    P -->|"Stream: new targets, about 100 Hz<br/>gRPC, TCP 50051"| CM
-    CM -->|"Real-time: robot state every 2 ms<br/>UDP"| P
-    P -->|"Real-time: ControlInput every 2 ms<br/>UDP"| CM
+    P -->|"Stream: new targets<br/>about 100 Hz<br/>gRPC, TCP 50051"| CM
+    CM -->|"Real-time: robot state<br/>every 2 ms, UDP"| P
+    P -->|"Real-time: ControlInput<br/>every 2 ms, UDP"| CM
     CM --> D
 ```
 

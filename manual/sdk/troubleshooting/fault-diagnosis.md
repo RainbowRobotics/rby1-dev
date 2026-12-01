@@ -38,7 +38,7 @@ The **Logs** panel of the Web UI does not show this prefix: there, the message f
 | Log message (shortened) | Cause | What to do |
 | --- | --- | --- |
 | `The current state is in fault mode (Minor or Major Fault). Expected state is Idle` | A fault was not reset. | Reset the fault first (see [Recover](#recover)). |
-| `Not ready for send command, check hardware state` | The hardware is not ready for commands, for example the power or the servos are off. | Turn the power and the servos on, then try again. |
+| `Not ready for send command, check hardware state` | The hardware is busy: a servo on, servo off or preset position command (`servo_on()`, `servo_off()`, `set_preset_position()`) is still running, or the soft stop sequence is running (see the Soft stop note under [Causes of a MinorFault](#causes-of-a-minorfault)). | Wait until the servo, preset or power command has finished, then enable again. |
 | `Robot state check exceeded the timeout limit of 500ms` | The robot software did not receive a recent robot state. | Check the power, then restart the robot if it repeats. |
 | `Joint <index> (<name>) position <value> is below the lower limit` or `exceeds the upper limit` | A joint is outside its position limit. | Move the joint back into its range. See [Enable fails: a joint is outside its range](#joint-out-of-range). |
 
@@ -128,7 +128,7 @@ The Control Manager goes to `MinorFault` while it is `Enabled` when:
 
 | Log message | Cause |
 | --- | --- |
-| `[ControlManager] Hardware is not ready for receiving command` | The hardware stopped accepting commands, for example because the soft stop sequence started (see the note below). |
+| `[ControlManager] Hardware is not ready for receiving command` | The hardware stopped accepting commands, for example because the soft stop sequence started (see the note below), or because a servo on, servo off or preset position command ran while the Control Manager was `Enabled`. |
 | `[ControlManager] Control state check result: ...` | A running command found an invalid state (the message gives the details). |
 | `[ControlManager] Control execution timeout: Control execution time limit exceeded: <time> ms` | One command took 1.8 ms or more to compute in one control cycle. This is 90 % of the 2 ms control period. The time is measured for each command separately. |
 

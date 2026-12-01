@@ -267,14 +267,15 @@ Command flow:
 - The RPC processes the commands and drives the joints over CAN.
 
 ```mermaid
+%%{init: {"htmlLabels": false, "flowchart": {"htmlLabels": false}}}%%
 graph LR
-    UPC["User PC (UPC)"] -->|"Ethernet"| RPC["Robot PC (RPC)<br/>M.2 CAN module, 4 channels"]
+    UPC["User PC (UPC)"] -->|"Ethernet"| RPC["Robot PC (RPC)<br/>M.2 CAN module<br/>4 channels"]
     RPC --> PDU["PDU"]
     PDU --> TB["Terminal board"]
-    TB -->|"can0"| RA["Right arm joints<br/>right tool flange, right F/T sensor"]
-    TB -->|"can1"| LA["Left arm joints<br/>left tool flange, left F/T sensor"]
+    TB -->|"can0"| RA["Right arm joints<br/>right tool flange<br/>right F/T sensor"]
+    TB -->|"can1"| LA["Left arm joints<br/>left tool flange<br/>left F/T sensor"]
     TB -->|"can2"| TO["Torso joints"]
-    TB -->|"can3"| WH["Wheels<br/>head joints (v1.2 and later)"]
+    TB -->|"can3"| WH["Wheels<br/>head joints<br/>(v1.2 and later)"]
 ```
 
 The four CAN channels run from the RPC through the PDU and the terminal board to the joint groups. The PDU and the SCB are nodes on `can3`.

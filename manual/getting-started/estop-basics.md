@@ -80,8 +80,11 @@ See also [Safety](../precautions/index.md) and [Shutdown Methods](../hardware/el
 
 1. Make sure the cause of the stop is removed and the area around the robot is clear.
 2. Release the E‑Stop button: turn it clockwise until it springs up.
-   <!-- OWNER-CHECK(Q23): how to reset after a Remote E-Stop stop (latching or momentary?) -->
-3. In the Web UI, turn the power on again.
+   If you stopped the robot with the Remote E‑Stop, also reset the Remote E‑Stop.
+   <!-- OWNER-CHECK(Q23): how to reset after a Remote E-Stop stop (latching or momentary?); replace the line above with the exact reset action -->
+3. In the Web UI, turn the power on again. If power on fails with `EMO Error: Please check EMO Switch` in the log,
+   or the `48v` power rail does not turn on, an E‑Stop is still active: check both the E‑Stop button and the
+   Remote E‑Stop. If the stop does not clear, contact support.
 4. Enable the servos again.
 5. Enable the Control Manager. If its state shows **Fault**, press **Control Reset** first, then **Control Enable**.
 

@@ -77,8 +77,6 @@ See [Simulation](../simulators/index.md) for the images, tags and requirements.
 
 ## Actuator List and Robot State Data
 
-<img :src="$withBase('/images/software/architecture/hardware-overview.png')" alt="RB-Y1 Model A with its joint groups marked: a 2-joint head, two 7-joint arms, a 6-joint torso and a 2-wheel mobile base." class="center white-bg" style="width:600px">
-
 `RobotState.position` (and the other per-joint arrays of the robot state) has one value per joint, in the joint order of the model.
 For Model A this is 24 joints:
 
@@ -97,7 +95,8 @@ The **torso actuators (torso_0 to torso_5)** are listed from bottom to top, whil
 For all fields of the robot state, see the [RobotState proto](../sdk/protos/generated/robot_state/robotstate.md) and the
 SDK example `03_robot_state.py`.
 
-<img :src="$withBase('/images/software/architecture/actuator-list.png')" alt="Model A joint layout: right_wheel and left_wheel (mobility), torso_0 at the bottom to torso_5 at the top, right_arm_0 to right_arm_6 and left_arm_0 to left_arm_6 (body), and head_0 and head_1 (head)." class="center white-bg" style="width:600px">
+The rotation axis of each joint, and the names older training material uses for the same joints, are in
+[Joint Names in Older Documents](../hardware/overview.md#joint-names-in-older-documents).
 
 ---
 

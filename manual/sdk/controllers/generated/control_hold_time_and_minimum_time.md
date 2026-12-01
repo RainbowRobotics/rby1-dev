@@ -241,7 +241,7 @@ A command is canceled in these cases:
 - You call `cancel()` on the handler that `send_command()` returned, or on a stream.
 - A command with a higher priority takes over the same joints. The new command waits until the old one has stopped.
 
-A command with the same or a lower priority on the same joints does not cancel the running command: it waits until the running command has finished.
+A command with the same or a lower priority on the same joints is refused: it ends at once with finish code `Preempted`, and the running command continues. With robot software up to 0.11.0, SDK 0.10.2 shows this finish code as `Canceled`; see [Command finish codes](../../troubleshooting/fault-diagnosis.md#finish-codes).
 
 | Parameter | Default | Range |
 | --- | --- | --- |

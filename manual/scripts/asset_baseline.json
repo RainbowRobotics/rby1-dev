@@ -49,8 +49,6 @@
   {"rule": "image-size", "path": "public/images/safety_and_precautions/hardware_handling/tf_connect2.jpg", "subject": "sha256:7b3a21d701f5e479"},
   {"rule": "image-size", "path": "public/images/safety_and_precautions/operations_safety/leader_arm.png", "subject": "sha256:2cd7554db1c4885b"},
   {"rule": "image-size", "path": "public/images/simulator/isaac_sim/isaac_sim.png", "subject": "sha256:0137dd2a42d3fbc9"},
-  {"rule": "image-size", "path": "public/images/software/architecture/actuator-list.png", "subject": "sha256:cea0000851d0cbbb"},
-  {"rule": "image-size", "path": "public/images/software/architecture/hardware-overview.png", "subject": "sha256:4a96e5a47b13a590"},
   {"rule": "image-size", "path": "public/images/software/architecture/rby-software-stack-white.png", "subject": "sha256:82427587a2faaa91"},
   {"rule": "image-size", "path": "public/images/software/robot_main_program/led_blue.jpg", "subject": "sha256:2b1802e74c82896a"},
   {"rule": "image-size", "path": "public/images/software/robot_main_program/led_green.jpg", "subject": "sha256:b6326b3be5b982f6"},

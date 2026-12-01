@@ -83,8 +83,10 @@ These are typical values. The real times depend on the battery age, the temperat
 | --- | --- |
 | Full charge, Model A | About 2.5 h |
 | Full charge, Model M | About 5 h |
-| Standby on a full charge (powered on, not moving) | Up to about 9 h |
-| Operation on a full charge (during demo motion) | Up to about 4 h |
+| Standby on a full charge (powered on, not moving) | Up to about 9 h (model not stated) |
+| Operation on a full charge (during demo motion) | Up to about 4 h (model not stated) |
+
+Rainbow Robotics gives the standby and operation times without stating for which model. Model M has twice the battery capacity of Model A. Ask the support team for the values of your robot.
 
 <!-- OWNER-CHECK(Q6): confirm the charge times (A 2.5 h, M 5 h), the standby and operation times with their test conditions, and for which model(s) the 9 h / 4 h figures hold -->
 

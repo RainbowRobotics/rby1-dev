@@ -122,12 +122,12 @@ This example runs on the user PC (UPC) and does not run in simulation. Check the
 
 - The leader arm is connected to the UPC with its cable, as in [Connect the leader arm](../../options/leader_arm.md#connect-the-leader-arm).
 - The wiring on the UPC bypass port matches your leader arm kit. This manual does not document the jumper position for that port. Ask [support](../../support.md) for it.
-- The program can open the USB serial devices. Run it with `sudo`, or set the udev rule below.
+- The device links `/dev/rby1_leader_arm` (or `/dev/rby1_master_arm`) and `/dev/rby1_gripper` exist. On the factory UPC image the udev rule has placeholder serial numbers, so you must set them first (steps below). Running the program with `sudo` does not create the links. It only solves a permission problem once the links exist.
 
 The SDK opens the leader arm at `/dev/rby1_leader_arm`. If that device does not exist, it uses the older name `/dev/rby1_master_arm`. The gripper is at `/dev/rby1_gripper`.
 These names are symbolic links that a udev rule creates for the U2D2 USB-serial adapters.
 
-If you don't want to use `sudo` every time you run the program, follow the steps below.
+Follow the steps below to create the device links and to allow access without `sudo`.
 
 ::: warning
 You change the udev rules for the U2D2 adapters at your own risk.
@@ -161,7 +161,27 @@ Back up the rules file before you change it.
    udevadm info -a /dev/ttyUSB1 | grep '{serial}'
    ```
 
-   The first `ATTRS{serial}` line of each command is the serial number of that adapter. Usually, `/dev/ttyUSB0` is the gripper.
+   The first `ATTRS{serial}` line of each command is the serial number of that adapter. You can also see which serial number belongs to which `/dev/ttyUSB*` with `ls -l /dev/serial/by-id/`.
+
+   The `ttyUSB` numbers follow the order in which the adapters are detected, so they do not tell you which adapter is the gripper. Identify the adapters by the motors that answer on each bus instead. The gripper bus has only Dynamixel IDs 0 and 1, and the leader arm motors use IDs 0 to 13. With the leader arm connected and the robot's 12 V power on, ping ID 2 on each adapter. A ping does not turn on torque or move a motor.
+
+   ```python
+   import rby1_sdk as rby
+
+   for dev in ["/dev/ttyUSB0", "/dev/ttyUSB1"]:
+       bus = rby.DynamixelBus(dev)
+       if not bus.open_port():
+           print(dev, "cannot be opened (check the permissions)")
+           continue
+       bus.set_baud_rate(2_000_000)
+       print(dev, "leader arm" if bus.ping(2) else "not the leader arm (gripper)")
+   ```
+
+   The adapter on which ID 2 answers is the leader arm. If ID 2 answers on neither adapter, check that the leader arm is connected and that the robot's 12 V power is on. Before the udev rule allows access, run the script with `sudo "$(which python3)"`.
+
+   ::: warning CAUTION
+   If you swap the two serial numbers, `/dev/rby1_gripper` points to the leader arm bus. A gripper program then turns on torque on the leader arm motors with IDs 0 and 1 and drives them. For example, the gripper homing in `35_leader_arm_teleop_with_monitor` drives them in current control to both ends of their travel, which moves the first leader arm joints while someone may be holding the arm. Check the serial numbers before you run gripper code with the leader arm connected.
+   :::
 
 4. **Set the serial numbers, and check that each line has `MODE` and `RUN`** to allow access without `sudo`. The factory image already has them. Add them if they are missing. Replace `your_serial_number` with the serial number of each adapter. You can keep the link name `rby1_master_arm` or change it to `rby1_leader_arm`. The SDK finds either name, but it prints a warning when it uses `rby1_master_arm`.
 
@@ -193,4 +213,4 @@ Back up the rules file before you change it.
    sudo udevadm trigger
    ```
 
-Verified against: rby1-sdk v0.10.2 `protos/rb/api/whole_body_command.proto`, `python/robot_command_builder.cpp`, `python/robot.cpp` (`send_command`, `create_command_stream`, `start_state_update`), `include/rby1-sdk/upc/device.h`, `examples/python/31_multi_controls.py`, `37_mobile_test.py`, `35_leader_arm_teleop_with_monitor.py`; rby1-sdk v0.10.2 `src/upc/device.cpp` (`ResolveLeaderArmDeviceName`); robot core `core/control/control_manager.cpp` (`SetControl`, priority clamp and joint mask check), `core/control/control_manager.h` (`kDummyControlPriority`).
+Verified against: rby1-sdk v0.10.2 `protos/rb/api/whole_body_command.proto`, `python/robot_command_builder.cpp`, `python/robot.cpp` (`send_command`, `create_command_stream`, `start_state_update`), `include/rby1-sdk/upc/device.h`, `include/rby1-sdk/upc/leader_arm.h` (`kDOF`), `include/rby1-sdk/base/dynamixel_bus.h` (`kDefaultBaudrate`), `python/upc.cpp` (`resolve_leader_arm_device_name`), `examples/python/31_multi_controls.py`, `37_mobile_test.py`, `35_leader_arm_teleop_with_monitor.py`; rby1-sdk v0.10.2 `src/upc/device.cpp` (`ResolveLeaderArmDeviceName`); robot core `core/control/control_manager.cpp` (`SetControl`, priority clamp and joint mask check), `core/control/control_manager.h` (`kDummyControlPriority`).

@@ -36,7 +36,7 @@ The home page of the Web UI.
 
 - **Status cards**: uptime, CPU, memory and disk of the RPC, battery load current, battery level and the E-Stop (**EMO**) state.
   **UPTIME** is how long the robot software has been running since it last started (hours:minutes:seconds), not how long the RPC has been on.
-  The card turns orange at 12 hours and red at 24 hours.
+  From robot software 0.12.0 the card turns orange at 12 hours and red at 24 hours; in 0.11.x it stays grey.
 - **Joints** table: for every joint its index and name, error flags, position (°), velocity (°/s), temperature (°C), current (A),
   torque (N·m) and the reference position (°). Hover over a flag letter to see its meaning:
 
@@ -75,13 +75,16 @@ The **Options** panel has two toggles:
 | **Brake** | **ENGAGE** or **RELEASE** the brakes of selected joints. Release asks for confirmation. |
 | **Send Position** | Per-joint table with the measured position, the reference and jog buttons. See [Send Position](#send-position). |
 
-::: warning
-- **Unlimit** only skips the joint range check at enable, so the Control Manager is enabled even when a joint is outside its limits.
-  It does not change how commands treat the limits: a joint position command with a target outside the limits is refused,
-  and a jog target is clamped to the limits. Use it only to bring a joint back into its range
-  (for example during unpacking), then **Disable** and **Enable** again in the standard mode.
+::: danger WARNING
 - **RELEASE** on the **Brake** card can let the selected joints fall under gravity. Support the robot first.
 - **Navigation**, **Samples** and **Send Position** move the robot. Keep the area clear and the E-Stop within reach.
+:::
+
+::: info Unlimit
+**Unlimit** only skips the joint range check at enable, so the Control Manager is enabled even when a joint is outside its limits.
+It does not change how commands treat the limits: a joint position command with a target outside the limits is refused,
+and a jog target is clamped to the limits. Use it only to bring a joint back into its range
+(for example during unpacking), then **Disable** and **Enable** again in the standard mode.
 :::
 
 ### Send Position
@@ -145,7 +148,7 @@ Notes on **Import**:
 - If a parameter or model fails to import, the parameters and models already applied are restored.
   The port-forwarding rules are applied last and are reported separately; they are not restored.
 
-::: warning
+::: warning Hotspot password
 The exported file contains the hotspot password. Store and share it like a password.
 :::
 
@@ -171,7 +174,7 @@ Verified against: robot core v0.11.0 Web UI `rby1-web/rby1-frontend/src/componen
 (identity, robot-specific and restart-required parameters; `apply`: parameters and models restored on failure, port forward written last),
 `rby1_web/core/routers/joystick.py` (normal and turbo scales, turbo forces smoothing); `rby1-web/docker-compose.web.yaml` (ports 5173, 8000, 8001);
 `CHANGELOG.md` (v0.10.7: JupyterLab disabled); robot core `core/control/control_manager.cpp` (`Enable`: unlimited mode skips the joint range check at enable).
-Robot core dev 670f086: Web UI `DashboardComponents/RpcStatusCards.vue`, `composable/rpcUptime.mjs` (UPTIME and its colours), `RobotStatusTable.vue`, `RobotStatusRow.vue` (I lamp),
+Robot core dev 670f086: Web UI `DashboardComponents/RpcStatusCards.vue`, `composable/rpcUptime.mjs` (UPTIME; the orange and red colours work from v0.12.0, in v0.11.0 `RpcStatusCards.vue` passes the formatted time string and the card stays grey), `RobotStatusTable.vue`, `RobotStatusRow.vue` (I lamp),
 `RobotViewer.vue`, `composable/useRobotModelCache.js` (viewer toggles), `Joystick.vue`, back end `rby1_web/core/routers/joystick.py` (Nav, Smoothing, hold time, cancel when the socket closes),
 `SendPosition.vue`, `SendPositionRow.vue`, `composable/state.js`, `composable/useHoldJog.js`, `composable/deviceFreshness.mjs` (`readyBodyGroups`), `TemplatePosture.vue`,
 back end `rby1_web/core/routers/control.py`, `rby1_web/core/jog.py` (jog enables the Control Manager), `rby1_web/core/routers/info.py` (time scale), `rby1_web/core/routers/power.py`;

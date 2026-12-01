@@ -221,7 +221,16 @@ While the button control runs (from the first press until shortly after you rele
 ::: warning CAUTION
 The robot computes the gravity torque from its robot model. If your tool is heavier or lighter than the model, the arm can sink or rise while you hold the button.
 When you press one button, hold the arm firmly with your other hand before you press it, and keep the area around the arm clear.
-When you press both buttons, the torso is also free, and the upper body can lean if the model does not match. Your hands are on the buttons, so keep the area clear and have a second person ready to support the robot.
+:::
+
+::: danger WARNING
+When you press both buttons, the torso is also released. If the model does not match the robot and its tool, the upper body can lean or sink and hit or trap you.
+
+- Press both buttons only when you intend to move the torso. Do not press both buttons with a tool whose mass is not in the robot model.
+- Keep your body out of the space under and beside the arms and torso while the buttons are pressed.
+- To stop the motion, release the buttons (the position gains come back) or press the E-Stop.
+
+See [Operation precautions](../precautions/operation.md#direct-teaching-buttons).
 :::
 
 To read the button in a program, use `switch_A` in the tool flange state (`True` while pressed).

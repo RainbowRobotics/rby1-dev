@@ -10,6 +10,7 @@ The backpack panel photo and table show Model A and Model M.
 <!-- OWNER-CHECK(Q8): is the backpack panel of Model UB the same (buttons, labels and UPC ports)? -->
 In 0.10.x the hotspot and the steps of the **Unpacking** wizard are the same.
 The **RPC Hotspot** and **UPC Network (NAT)** cards in **Settings** are new in 0.11.0.
+Model UB: see the note in Step 4 of the Unpacking wizard.
 :::
 
 ::: warning CAUTION
@@ -172,8 +173,11 @@ From the left menu, select **Unpacking** to open the setup wizard.
 
   ::: warning CAUTION
   The Unpacking wizard enables the Control Manager only in **Unlimit** mode.
-  Unlimit skips the joint operating range check, so the robot can move outside its joint limits.
-  Use it only for unpacking, and switch to the standard mode in the last step.
+  Unlimit skips the joint operating range check at enable time, so the Control Manager enables even when a joint
+  is outside its range, as it is in the packing pose. Moving a joint that is already outside its range can still
+  make the robot hit itself.
+  Use it only for unpacking, and switch to the standard mode in the last step
+  (see [Unlimit Mode](../precautions/control_and_system.md#unlimit-mode)).
   :::
 
   <img :src="$withBase('/images/getting-started/webui_unpacking_step3.png')" alt="step3" class="center white-bg" style="width:800px">
@@ -189,6 +193,12 @@ From the left menu, select **Unpacking** to open the setup wizard.
 
   ::: info Note
   The wizard text calls this button **SOFT STOP**. The button at the top of the screen is labelled **CANCEL CONTROL**.
+  :::
+
+  ::: info Model UB
+  On Model UB, **Zero** in the wizard does not move the robot in robot software 0.11.x.
+  Skip it and complete **Finish** (Disable, then Enable). Then move the robot to the zero pose with **ZERO**
+  on the **Samples** card of the **Control Panel** (see [Move to the Ready pose](#move-to-the-ready-pose)).
   :::
 
   <img :src="$withBase('/images/getting-started/webui_unpacking_step4.png')" alt="step4" class="center white-bg" style="width:800px">
