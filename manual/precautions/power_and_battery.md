@@ -68,22 +68,8 @@ If you turn off one power line (5V, 12V, 24V or 48V) while the Control Manager i
 
 </div>
 
-You can check the Control Manager state in two places:
-- The front LED (see the table below).
-- The **Control Manager** status at the top of the Web UI.
-
-| Control Manager state | Front LED |
-| --- | --- |
-| Idle, all power lines on | Solid white |
-| Idle, one or more power lines off | Blinking white |
-| Enabled, no command running | Solid blue |
-| Enabled, a command is running or about to start | Solid green |
-| Minor Fault | Blinking red |
-| Major Fault | Solid red |
-
-A blinking LED fades on and off about every 0.5 s.
-
-A program can also set the LED color with the SDK (`set_led_color`). That color replaces the state color for the requested duration (1 s by default), and then the LED shows the state color again. While an SDK color is shown, the LED does not show the Control Manager state, faults included.
+On the front LED, white means Idle, blue or green means Enabled and red means a fault. The Web UI shows the state as text in the **Control Manager** status at the top of the page.
+All LED colors and patterns, the backpack display and what to do for each are in [Status Display and LED](../getting-started/status-indicators.md).
 
 <img :src="$withBase('/images/safety_and_precautions/power_and_battery/control_manager.png')" alt="Control Manager states and front LED colors: Enabled (blue), Idle (white), Major Fault (red)" class="white-bg" style="width:100%">
 
