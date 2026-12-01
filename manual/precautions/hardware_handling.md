@@ -107,6 +107,8 @@ Forcing the tool flange connector in at the wrong angle can damage it.
 - Do not force the connection.
 :::
 
+For the connector pinout, see [Connectors](../hardware/tool-flange.md#connectors).
+
 <div class="media-grid" style="--cols:2">
 
 <div>
@@ -135,12 +137,6 @@ The standard RB gripper runs on **12V**. If the tool flange outputs 24V while th
 - Check the output voltage after each power-on, before you connect or use the gripper.
 :::
 
-The tool flange output can be off, 12V or 24V. It can be set only while the 48V power is on. Set it in one of these ways:
-
-- **Web UI:** in the **Control Panel**, open the **Tool Flange Power** card. Select **Right** and/or **Left**, select **12V**, and press **ON**. The chips above the buttons show the current output voltage of each arm (for example `Right: 12V`). In older Web UI versions, the card has a **12V ON** button instead (shown below).
-- **Python SDK:** `robot.set_tool_flange_output_voltage("right", 12)` (use `"left"` for the left arm, `0` turns the output off). It returns `False` if the command fails. Read the current value from the robot state: `state.tool_flange_right.output_voltage`.
-- **ROS 2:** the `tool_flange_power` service (see [Services](../ros2/ros2_driver/services.md)).
-
-<img :src="$withBase('/images/safety_and_precautions/hardware_handling/toolflange_power.png')" alt="Tool Flange Power card in an older Web UI with the 24V ON, 12V ON and OFF buttons; 12V ON is highlighted" class="white-bg" style="width:100%">
+To set and check the output voltage (Web UI, Python SDK or ROS 2), see [Tool Output Voltage](../hardware/tool-flange.md#tool-output-voltage).
 
 See also [Gripper](../options/gripper.md).
