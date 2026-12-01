@@ -473,6 +473,6 @@ Verified against: robot core v0.11.0 `core/robots/rby1a/parameters.h` (names, de
 `core/robots/rby1a/robot_app.cpp` (`robot_model_name` check at boot, `model_name`, `boot.power_on_target`,
 `major_fault_power_off_target` read at boot), `core/robots/robot_app_base.cpp` (`SetupDynamicsModel`),
 `core/control/control_manager.cpp` (friction compensation), `core/control/impl/rt.h` (real-time timeout),
-`core/service/srv_robot_command_builder.cpp` (5 mm comment); rby1-sdk v0.10.1 `src/robot.cpp` (`SetParameter` JSON),
+`core/service/srv_robot_command_builder.cpp` (5 mm comment); rby1-sdk v0.10.2 `src/robot.cpp` (`SetParameter` JSON),
 `python/robot.cpp` (parameter calls and the `hotspot.ssid` example), `protos/rb/api/parameter.proto` (type codes),
 `include/rby1-sdk/model.h` (`kControlPeriod = 0.002`), `examples/python/05_parameter.py`.

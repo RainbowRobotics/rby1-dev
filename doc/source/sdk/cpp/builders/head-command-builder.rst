@@ -55,6 +55,6 @@ control.
 
 .. rubric:: Examples
 
-No C++ example in rby1-sdk v0.10.1 sends a head command.
+No C++ example in rby1-sdk v0.10.2 sends a head command.
 
-All files are in ``examples/cpp`` of rby1-sdk v0.10.1. See :doc:`../cpp-examples` for the full list.
+All files are in ``examples/cpp`` of rby1-sdk v0.10.2. See :doc:`../cpp-examples` for the full list.

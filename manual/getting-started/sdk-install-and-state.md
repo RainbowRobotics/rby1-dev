@@ -5,12 +5,12 @@ This page does not move the robot.
 
 ## Requirements
 
-| Item | Supported (rby1-sdk 0.10.1 wheels on PyPI) |
+| Item | Supported (rby1-sdk 0.10.2 wheels on PyPI) |
 | --- | --- |
 | Python | 3.10, 3.11, 3.12, 3.13 |
 | Linux | x86_64 and aarch64 with glibc 2.35 or later (for example Ubuntu 22.04 or 24.04) |
 | Windows | 64-bit (x64) |
-| macOS | Apple Silicon (arm64), macOS 14 or later |
+| macOS | Apple Silicon (arm64), macOS 15 or later |
 
 On other platforms (for example Ubuntu 20.04, Intel Macs or Python 3.9), `pip` downloads the source package
 and tries to build it, which needs a full C++ tool chain. See [Supported Platforms](supported-platforms.md) for details,
@@ -24,7 +24,7 @@ Linux and macOS:
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -U pip
-pip install rby1-sdk==0.10.1
+pip install rby1-sdk==0.10.2
 python -c "import rby1_sdk; print(rby1_sdk.__version__)"
 ```
 
@@ -34,11 +34,11 @@ Windows (PowerShell):
 py -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -U pip
-pip install rby1-sdk==0.10.1
+pip install rby1-sdk==0.10.2
 python -c "import rby1_sdk; print(rby1_sdk.__version__)"
 ```
 
-The last command prints the installed SDK version. This site documents rby1-sdk 0.10.1.
+The last command prints the installed SDK version. This site documents rby1-sdk 0.10.2.
 `numpy` 2.x is installed with the SDK.
 
 ## Connect and read the state

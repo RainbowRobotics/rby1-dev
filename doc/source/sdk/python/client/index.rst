@@ -106,7 +106,7 @@ target, so the robot holds its current pose.
 
 .. warning::
 
-   The example in the ``control()`` docstring of v0.10.1 does not run as
+   The example in the ``control()`` docstring of v0.10.2 does not run as
    written: ``ControlInput`` and ``rby.ControlMode`` do not exist (use
    ``rby.Robot_A_ControlInput`` and so on). It also sets ``target`` to zeros,
    which moves every joint to the zero pose from the first cycle instead of

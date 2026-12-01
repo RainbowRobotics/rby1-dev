@@ -22,7 +22,7 @@ Between steps 2 and 3 you test the E-Stop.
 Install the SDK as in [SDK Installation](sdk-install-and-state.md), then get the examples of the same version:
 
 ```bash
-git clone --branch v0.10.1 https://github.com/RainbowRobotics/rby1-sdk.git
+git clone --branch v0.10.2 https://github.com/RainbowRobotics/rby1-sdk.git
 cd rby1-sdk/examples/python
 ```
 
@@ -167,7 +167,7 @@ See [Power & Battery](../precautions/power_and_battery.md) for the full shut-dow
 
 ---
 
-Verified against: rby1-sdk v0.10.1 `examples/python/00_helper.py`, `01_hello_rby1.py`, `23_zero_pose.py`,
+Verified against: rby1-sdk v0.10.2 `examples/python/00_helper.py`, `01_hello_rby1.py`, `23_zero_pose.py`,
 `24_demo_motion.py`, `26_cancel_control.py`, `python/robot.cpp` (`set_parameter` writes to the robot database by default,
 `factory_reset_parameter`), `python/robot_state.cpp`, `python/control_manager_state.cpp`;
 robot software (core) v0.11.0 parameter defaults, Control Manager faults and E-Stop brake behavior;

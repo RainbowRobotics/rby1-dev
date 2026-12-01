@@ -4,7 +4,7 @@ Model UB is the upper-body configuration of RB-Y1: a two-joint torso, two 7-DoF 
 
 ::: info Note
 The most accurate information about the model is in the
-<a href="https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.1/models/rby1ub/urdf/model.urdf"
+<a href="https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.2/models/rby1ub/urdf/model.urdf"
 target="_blank" rel="noopener noreferrer">URDF file (`models/rby1ub/urdf/model.urdf`)</a>
 and in `rb::y1_model::UB` (`include/rby1-sdk/model.h`) of the rby1-sdk repository.
 :::
@@ -49,4 +49,4 @@ Read the parameters and their current values from your robot with `robot.get_par
 
 ---
 
-Verified against: rby1-sdk v0.10.1 `include/rby1-sdk/model.h` (`UB`), `python/rby1_sdk/__init__.py` (`create_robot`), `python/model.cpp` (`Model_UB`), `models/rby1ub/urdf/model.urdf`; robot core `core/robots/rby1ub/parameters.h` (`robot_model_name`).
+Verified against: rby1-sdk v0.10.2 `include/rby1-sdk/model.h` (`UB`), `python/rby1_sdk/__init__.py` (`create_robot`), `python/model.cpp` (`Model_UB`), `models/rby1ub/urdf/model.urdf`; robot core `core/robots/rby1ub/parameters.h` (`robot_model_name`).

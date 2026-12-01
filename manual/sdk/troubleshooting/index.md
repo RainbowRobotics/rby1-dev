@@ -65,4 +65,4 @@ If a function of the SDK fails although the connection works, a version differen
 
 For the full checklist, see [Cannot open the Web UI](../../getting-started/connection-troubleshooting.md#cannot-open-the-web-ui) in Connection Troubleshooting.
 
-Verified against: robot core `core/main.cpp` (gRPC server on `0.0.0.0:50051`); rby1-sdk v0.10.1 `python/robot.cpp` (`connect`, `get_robot_info`), `python/robot_info.cpp`, `python/rby1_sdk/__init__.py` (`create_robot` models `a`, `m`, `ub`, `__version__`), `examples/python/00_helper.py`; `rby1-web/docker-compose.web.yaml` (Web UI on 5173), `rby1-web/rby1-frontend/src/config/apiConfig.js` (API port 8000).
+Verified against: robot core `core/main.cpp` (gRPC server on `0.0.0.0:50051`); rby1-sdk v0.10.2 `python/robot.cpp` (`connect`, `get_robot_info`), `python/robot_info.cpp`, `python/rby1_sdk/__init__.py` (`create_robot` models `a`, `m`, `ub`, `__version__`), `examples/python/00_helper.py`; `rby1-web/docker-compose.web.yaml` (Web UI on 5173), `rby1-web/rby1-frontend/src/config/apiConfig.js` (API port 8000).

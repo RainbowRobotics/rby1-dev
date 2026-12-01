@@ -95,5 +95,5 @@ Typical use, from ``examples/python/19_dynamics_robot.py``:
    tau = dyn_state.get_tau()  # joint torques [Nm]
 
 The generated ``dynamics`` page lists ``base``, ``link_names`` and
-``joint_names`` as attributes of the ``Robot`` classes. In v0.10.1 they are
+``joint_names`` as attributes of the ``Robot`` classes. In v0.10.2 they are
 methods: use ``get_base()``, ``get_link_names()`` and ``get_joint_names()``.

@@ -17,6 +17,6 @@ Use the browser's back button to return here.
 .. rubric:: What You Will Find There
 
 - Every public symbol in
-  `include/rby1-sdk <https://github.com/RainbowRobotics/rby1-sdk/tree/v0.10.1/include/rby1-sdk>`__,
+  `include/rby1-sdk <https://github.com/RainbowRobotics/rby1-sdk/tree/v0.10.2/include/rby1-sdk>`__,
   including lower-level helper types that have no page of their own here.
 - File pages and full member lists.

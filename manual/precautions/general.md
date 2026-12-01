@@ -10,7 +10,7 @@ The robot does not detect collisions with people or objects around it. A moving 
 - Keep the E-Stop within reach (see [Control & System](control_and_system.md#e-stop-within-reach)).
 :::
 
-Self-collision (between the robot's own links) is **reported, not prevented**. The robot state reports the closest link distances (`collisions`), but the robot does **not** stop by itself. To stop on a close distance, your application must watch this value and send a stop command. See [`27_collisions.py`](https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.1/examples/python/27_collisions.py).
+Self-collision (between the robot's own links) is **reported, not prevented**. The robot state reports the closest link distances (`collisions`), but the robot does **not** stop by itself. To stop on a close distance, your application must watch this value and send a stop command. See [`27_collisions.py`](https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.2/examples/python/27_collisions.py).
 
 ---
 ## Weight, Payload and Transport

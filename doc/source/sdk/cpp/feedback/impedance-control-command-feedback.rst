@@ -83,6 +83,6 @@ task-space impedance command path.
 
 .. rubric:: Examples
 
-Examples in rby1-sdk v0.10.1 read only the top-level ``finish_code()`` of ``RobotCommandFeedback``; none reads this feedback type directly. The matching command is sent in `28_cartesian_impedance_control.cpp <https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.1/examples/cpp/28_cartesian_impedance_control.cpp>`__.
+Examples in rby1-sdk v0.10.2 read only the top-level ``finish_code()`` of ``RobotCommandFeedback``; none reads this feedback type directly. The matching command is sent in `28_cartesian_impedance_control.cpp <https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.2/examples/cpp/28_cartesian_impedance_control.cpp>`__.
 
-All files are in ``examples/cpp`` of rby1-sdk v0.10.1. See :doc:`../cpp-examples` for the full list.
+All files are in ``examples/cpp`` of rby1-sdk v0.10.2. See :doc:`../cpp-examples` for the full list.

@@ -2,21 +2,21 @@
 
 Where the RB-Y1 software runs, and which versions this site documents.
 
-## Python SDK (rby1-sdk 0.10.1)
+## Python SDK (rby1-sdk 0.10.2)
 
-`pip install rby1-sdk==0.10.1` installs a prebuilt wheel on these platforms:
+`pip install rby1-sdk==0.10.2` installs a prebuilt wheel on these platforms:
 
 | OS | CPU | Requirement | Python |
 | --- | --- | --- | --- |
 | Linux | x86_64 | glibc 2.35 or later (Ubuntu 22.04, 24.04 or newer) | 3.10 – 3.13 |
 | Linux | aarch64 (ARM64), for example the UPC | glibc 2.35 or later (for example JetPack 6, based on Ubuntu 22.04) | 3.10 – 3.13 |
 | Windows | x64 | 64-bit Python | 3.10 – 3.13 |
-| macOS | Apple Silicon (arm64) | macOS 14 or later | 3.10 – 3.13 |
+| macOS | Apple Silicon (arm64) | macOS 15 or later | 3.10 – 3.13 |
 
 - Python 3.10 or later is required (`requires_python >=3.10, <4.0`).
 - The SDK depends on `numpy` 2.x (`>=2.0.1, <3.0.0`).
 - There is no wheel for Linux with glibc older than 2.35 (for example Ubuntu 20.04 or JetPack 5),
-  Intel Macs, 32-bit systems or Python 3.14. On these, `pip` falls back to the source package, which needs
+  Intel Macs, macOS 14 or older, 32-bit systems or Python 3.14. On these, `pip` falls back to the source package, which needs
   CMake, Conan and a C++ compiler, and may fail. Use a supported platform, or build the SDK from source
   ([C++ build guide](../sdk/cpp/build-and-link.md)).
 
@@ -62,9 +62,9 @@ and update the robot software with the [RPC Updater](../rpc_management_tools/rpc
 
 ---
 
-Verified against: PyPI `rby1-sdk` 0.10.1 JSON (wheel files `cp310`–`cp313` × `manylinux_2_35_x86_64`,
-`manylinux_2_35_aarch64`, `win_amd64`, `macosx_14_0_arm64`/`15_0`/`26_0`; `requires_python <4.0,>=3.10`;
-`numpy<3.0.0,>=2.0.1`), checked 2026-11-26; rby1-sdk v0.10.1 `pyproject.toml`, `python/rby1_sdk/__init__.py`
+Verified against: PyPI `rby1-sdk` 0.10.2 JSON (wheel files `cp310`–`cp313` × `manylinux_2_35_x86_64`,
+`manylinux_2_35_aarch64`, `win_amd64`, `macosx_15_0_arm64`/`26_0_arm64`; `requires_python <4.0,>=3.10`;
+`numpy<3.0.0,>=2.0.1`), checked 2026-12-01; rby1-sdk v0.10.2 `pyproject.toml`, `python/rby1_sdk/__init__.py`
 (`__version__`), `python/robot_info.cpp` (`version`, `robot_version` deprecated, `robot_model_name`, `robot_model_version`);
 rby1-ros2 v1.0.0 `README.md`; Docker Hub `rainbowroboticsofficial/rby1-sim` tags (amd64 and arm64, newest 0.10.6),
 checked 2026-11-26.

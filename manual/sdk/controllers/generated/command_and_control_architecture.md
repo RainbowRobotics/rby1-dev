@@ -173,7 +173,7 @@ with `q` of length `len(model.body_idx)` (20 for Model A and M, 16 for Model UB)
 
 ---
 
-Verified against: rby1-sdk v0.10.1 `protos/rb/api/robot_command.proto`, `whole_body_command.proto` (only `stop_command` and `real_time_control_command`),
+Verified against: rby1-sdk v0.10.2 `protos/rb/api/robot_command.proto`, `whole_body_command.proto` (only `stop_command` and `real_time_control_command`),
 `component_based_command.proto`, `body_command.proto`, `body_component_based_command.proto`, `torso_command.proto`, `arm_command.proto`,
 `head_command.proto`, `mobility_command.proto` (controllers per component), `include/rby1-sdk/model.h` (DOF and indexes),
 `include/rby1-sdk/math/optimal_control.h` (cost terms), `include/rby1-sdk/robot_command_builder.h` (`OptimalControlCommandBuilder`),

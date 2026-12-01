@@ -74,7 +74,7 @@ by ``GetLastLog()`` and the callback passed into ``StartLogStream()``.
 
 .. rubric:: Examples
 
-- `15_log.cpp <https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.1/examples/cpp/15_log.cpp>`__: ``GetLastLog()``.
-- `16_log_stream.cpp <https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.1/examples/cpp/16_log_stream.cpp>`__: ``StartLogStream()`` and ``StopLogStream()``.
+- `15_log.cpp <https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.2/examples/cpp/15_log.cpp>`__: ``GetLastLog()``.
+- `16_log_stream.cpp <https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.2/examples/cpp/16_log_stream.cpp>`__: ``StartLogStream()`` and ``StopLogStream()``.
 
-All files are in ``examples/cpp`` of rby1-sdk v0.10.1. See :doc:`../cpp-examples` for the full list.
+All files are in ``examples/cpp`` of rby1-sdk v0.10.2. See :doc:`../cpp-examples` for the full list.

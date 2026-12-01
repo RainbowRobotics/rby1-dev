@@ -98,5 +98,5 @@ The following LED statuses refer to the LED strip located on the front of the ro
 ---
 
 Verified against: robot core `core/control/control_manager.h` (states and their effect), `core/control/control_manager.cpp`
-(`SetControl`: joint-mask overlap and priority check, `Enable`, `Disable`, `ResetFault`); rby1-sdk v0.10.1 `include/rby1-sdk/robot.h`
+(`SetControl`: joint-mask overlap and priority check, `Enable`, `Disable`, `ResetFault`); rby1-sdk v0.10.2 `include/rby1-sdk/robot.h`
 (`SendCommand(..., int priority = 1)`, `CreateCommandStream(int priority = 1)`, `EnableControlManager`, `ResetFaultControlManager`, `CancelControl`).

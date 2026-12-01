@@ -37,7 +37,7 @@ does not specify a version.
 | [NumPy](https://numpy.org/) | RPC: 2.0.1; SDK: ≥2.0.1 | [BSD-3-Clause][bsd3] | NumPy developers |
 | [python-crontab](https://pypi.org/project/python-crontab/) | 3.2.0 | [LGPL-3.0-or-later][lgpl3] | Martin Owens and contributors |
 | [Pydantic](https://github.com/pydantic/pydantic) | 2.10.6 | [MIT][mit] | Samuel Colvin and contributors |
-| [Python](https://www.python.org/) | Inventory: ≥3.10, &lt;3.13; rby1-sdk 0.10.1 wheels: CPython 3.10–3.13 | [PSF License and included notices][python] | Python Software Foundation and contributors |
+| [Python](https://www.python.org/) | Inventory: ≥3.10, &lt;3.13; rby1-sdk 0.10.2 wheels: CPython 3.10–3.13 | [PSF License and included notices][python] | Python Software Foundation and contributors |
 | [Dynamixel SDK](https://github.com/ROBOTIS-GIT/DynamixelSDK) | RPC: —; SDK: 3.7.51 | [Apache-2.0][apache] | ROBOTIS |
 | [MuJoCo](https://github.com/google-deepmind/mujoco) | — | [Apache-2.0][apache] | Google DeepMind and contributors |
 | [CImg](https://cimg.eu/) | — | [CeCILL-C][cecillc] OR [CeCILL-2.1][cecill] | David Tschumperlé and contributors |
@@ -46,7 +46,7 @@ does not specify a version.
 
 ## Additional components in the rby1-sdk Python wheels
 
-The rby1-sdk 0.10.1 wheels on PyPI (Linux manylinux_2_35 x86_64 and aarch64, macOS arm64, Windows x64; CPython 3.10–3.13) contain one binary module (`rby1_sdk/_bindings`). Besides gRPC, Dynamixel SDK, Eigen3 and nlohmann_json from the table above, this module includes the components below. NumPy is installed as a separate dependency. The wheels also contain the rby1-sdk `LICENSE` (Apache-2.0) and `NOTICE` files.
+The rby1-sdk 0.10.2 wheels on PyPI (Linux manylinux_2_35 x86_64 and aarch64, macOS arm64, Windows x64; CPython 3.10–3.13) contain one binary module (`rby1_sdk/_bindings`). Besides gRPC, Dynamixel SDK, Eigen3 and nlohmann_json from the table above, this module includes the components below. NumPy is installed as a separate dependency. The wheels also contain the rby1-sdk `LICENSE` (Apache-2.0) and `NOTICE` files.
 The versions were read from the Linux x86_64 wheel for CPython 3.12. A dash (`—`) means that the version was not identified.
 
 | Component | Version | License | Project and contributors |

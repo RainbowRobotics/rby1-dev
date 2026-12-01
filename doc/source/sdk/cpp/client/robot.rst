@@ -240,12 +240,12 @@ a command, and wait for its feedback.
 
 .. rubric:: Examples
 
-- `01_hello_rby1.cpp <https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.1/examples/cpp/01_hello_rby1.cpp>`__: connect and read ``RobotInfo``.
-- `03_robot_state.cpp <https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.1/examples/cpp/03_robot_state.cpp>`__: power on and read one state snapshot.
-- `05_robot_state_stream.cpp <https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.1/examples/cpp/05_robot_state_stream.cpp>`__: state updates with ``StartStateUpdate()``.
-- `07_power.cpp <https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.1/examples/cpp/07_power.cpp>`__: ``PowerOn()`` and ``PowerOff()``.
-- `24_demo_motion.cpp <https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.1/examples/cpp/24_demo_motion.cpp>`__: full power, servo, control manager and command cycle.
-- `34_real_time_control.cpp <https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.1/examples/cpp/34_real_time_control.cpp>`__: the ``Control()`` real-time path.
-- `36_brake_test.cpp <https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.1/examples/cpp/36_brake_test.cpp>`__: ``BrakeRelease()`` and ``BrakeEngage()`` on one joint.
+- `01_hello_rby1.cpp <https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.2/examples/cpp/01_hello_rby1.cpp>`__: connect and read ``RobotInfo``.
+- `03_robot_state.cpp <https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.2/examples/cpp/03_robot_state.cpp>`__: power on and read one state snapshot.
+- `05_robot_state_stream.cpp <https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.2/examples/cpp/05_robot_state_stream.cpp>`__: state updates with ``StartStateUpdate()``.
+- `07_power.cpp <https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.2/examples/cpp/07_power.cpp>`__: ``PowerOn()`` and ``PowerOff()``.
+- `24_demo_motion.cpp <https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.2/examples/cpp/24_demo_motion.cpp>`__: full power, servo, control manager and command cycle.
+- `34_real_time_control.cpp <https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.2/examples/cpp/34_real_time_control.cpp>`__: the ``Control()`` real-time path.
+- `36_brake_test.cpp <https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.2/examples/cpp/36_brake_test.cpp>`__: ``BrakeRelease()`` and ``BrakeEngage()`` on one joint.
 
-All files are in ``examples/cpp`` of rby1-sdk v0.10.1. See :doc:`../cpp-examples` for the full list.
+All files are in ``examples/cpp`` of rby1-sdk v0.10.2. See :doc:`../cpp-examples` for the full list.

@@ -49,5 +49,5 @@ Terms used across this manual, in alphabetical order.
 
 ---
 
-Verified against: the pages linked above; rby1-sdk v0.10.1 `include/rby1-sdk/model.h`, `include/rby1-sdk/robot.h`;
+Verified against: the pages linked above; rby1-sdk v0.10.2 `include/rby1-sdk/model.h`, `include/rby1-sdk/robot.h`;
 robot core `core/robots/rby1a/robot_hardware.cpp` (power rail names), `core/control/control_manager.h` (states).

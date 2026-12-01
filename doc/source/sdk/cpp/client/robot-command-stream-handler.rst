@@ -113,8 +113,8 @@ carries a control hold time (see :doc:`../builders/command-header-builder`).
 
 .. rubric:: Examples
 
-- `32_command_stream.cpp <https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.1/examples/cpp/32_command_stream.cpp>`__: opens a stream and sends joint position commands in a loop.
-- `33_cartesian_command_stream.cpp <https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.1/examples/cpp/33_cartesian_command_stream.cpp>`__: streams Cartesian targets and calls ``RequestFeedback()``.
-- `22_replay.cpp <https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.1/examples/cpp/22_replay.cpp>`__: replays recorded positions through a stream.
+- `32_command_stream.cpp <https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.2/examples/cpp/32_command_stream.cpp>`__: opens a stream and sends joint position commands in a loop.
+- `33_cartesian_command_stream.cpp <https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.2/examples/cpp/33_cartesian_command_stream.cpp>`__: streams Cartesian targets and calls ``RequestFeedback()``.
+- `22_replay.cpp <https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.2/examples/cpp/22_replay.cpp>`__: replays recorded positions through a stream.
 
-All files are in ``examples/cpp`` of rby1-sdk v0.10.1. See :doc:`../cpp-examples` for the full list.
+All files are in ``examples/cpp`` of rby1-sdk v0.10.2. See :doc:`../cpp-examples` for the full list.

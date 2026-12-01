@@ -102,4 +102,4 @@ ros2 launch rby1_driver rby1_ros2_driver.launch.py robot_ip:=localhost:50051 mod
 
 See [Install & Build](../ros2/ros2_driver/install_and_build.md) for the ROS 2 driver.
 
-Verified against: Docker Hub tags of `rainbowroboticsofficial/rby1-sim` (2026-11-26), rby1-sdk v0.10.1 `examples/python/01_hello_rby1.py` and `python/rby1_sdk/__init__.py` (`create_robot`), rby1-ros2 v1.0.0 `README.md` (simulator, port 50051) and `rby1_driver/src/main.cpp` (models a, m).
+Verified against: Docker Hub tags of `rainbowroboticsofficial/rby1-sim` (2026-11-26), rby1-sdk v0.10.2 `examples/python/01_hello_rby1.py` and `python/rby1_sdk/__init__.py` (`create_robot`), rby1-ros2 v1.0.0 `README.md` (simulator, port 50051) and `rby1_driver/src/main.cpp` (models a, m).

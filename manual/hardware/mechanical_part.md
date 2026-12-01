@@ -55,8 +55,8 @@ The gear ratios, the arm_6 encoder resolution and the torque constants are the v
 See [General Specifications](overview.md#general-specifications) for the size and weight of each model.
 
 ::: info Note
-Physical limits and control limits can differ. The control limits are in the URDF files of each model in rby1-sdk v0.10.1:
-<a href="https://github.com/RainbowRobotics/rby1-sdk/tree/v0.10.1/models/rby1a/urdf" target="_blank" rel="noopener noreferrer">Model A</a>,
-<a href="https://github.com/RainbowRobotics/rby1-sdk/tree/v0.10.1/models/rby1m/urdf" target="_blank" rel="noopener noreferrer">Model M</a>,
-<a href="https://github.com/RainbowRobotics/rby1-sdk/tree/v0.10.1/models/rby1ub/urdf" target="_blank" rel="noopener noreferrer">Model UB</a>.
+Physical limits and control limits can differ. The control limits are in the URDF files of each model in rby1-sdk v0.10.2:
+<a href="https://github.com/RainbowRobotics/rby1-sdk/tree/v0.10.2/models/rby1a/urdf" target="_blank" rel="noopener noreferrer">Model A</a>,
+<a href="https://github.com/RainbowRobotics/rby1-sdk/tree/v0.10.2/models/rby1m/urdf" target="_blank" rel="noopener noreferrer">Model M</a>,
+<a href="https://github.com/RainbowRobotics/rby1-sdk/tree/v0.10.2/models/rby1ub/urdf" target="_blank" rel="noopener noreferrer">Model UB</a>.
 :::

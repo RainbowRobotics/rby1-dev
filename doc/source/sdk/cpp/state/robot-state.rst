@@ -182,8 +182,8 @@ smaller state records that appear inside the top-level snapshot.
 
 .. rubric:: Examples
 
-- `03_robot_state.cpp <https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.1/examples/cpp/03_robot_state.cpp>`__: one ``GetState()`` snapshot.
-- `05_robot_state_stream.cpp <https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.1/examples/cpp/05_robot_state_stream.cpp>`__: state updates with ``StartStateUpdate()``.
-- `06_state_tool_flange.cpp <https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.1/examples/cpp/06_state_tool_flange.cpp>`__: tool flange state from the state stream.
+- `03_robot_state.cpp <https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.2/examples/cpp/03_robot_state.cpp>`__: one ``GetState()`` snapshot.
+- `05_robot_state_stream.cpp <https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.2/examples/cpp/05_robot_state_stream.cpp>`__: state updates with ``StartStateUpdate()``.
+- `06_state_tool_flange.cpp <https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.2/examples/cpp/06_state_tool_flange.cpp>`__: tool flange state from the state stream.
 
-All files are in ``examples/cpp`` of rby1-sdk v0.10.1. See :doc:`../cpp-examples` for the full list.
+All files are in ``examples/cpp`` of rby1-sdk v0.10.2. See :doc:`../cpp-examples` for the full list.

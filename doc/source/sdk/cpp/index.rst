@@ -4,7 +4,7 @@ C++ API Reference
 =================
 
 This reference is generated from the public headers in
-`include/rby1-sdk <https://github.com/RainbowRobotics/rby1-sdk/tree/v0.10.1/include/rby1-sdk>`__
+`include/rby1-sdk <https://github.com/RainbowRobotics/rby1-sdk/tree/v0.10.2/include/rby1-sdk>`__
 of **rby1-sdk** |sdk_version|. Names that changed in v0.10.0 are listed under
 their current names: ``Robot::BreakEngage()`` / ``BreakRelease()`` became
 ``BrakeEngage()`` / ``BrakeRelease()``, and ``rb::upc::MasterArm`` became

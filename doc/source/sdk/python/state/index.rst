@@ -65,6 +65,6 @@ Network and serial devices
    SerialDevice
    SerialStream
 
-Verified against: rby1-sdk v0.10.1 Python package (``dir(rby1_sdk)``),
+Verified against: rby1-sdk v0.10.2 Python package (``dir(rby1_sdk)``),
 ``python/robot.cpp``, ``python/robot_info.cpp``, ``python/robot_state.cpp``,
 ``python/control_manager_state.cpp`` and ``python/log.cpp`` bindings.

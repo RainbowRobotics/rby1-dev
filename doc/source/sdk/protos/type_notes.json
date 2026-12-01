@@ -26,7 +26,7 @@
     ]
   },
   "RealTimeControlCommand": {
-    "_source": "rby1-sdk v0.10.1 protos/rb/api/basic_command.proto (Request: command_header, port; Feedback: reserved), include/rby1-sdk/robot.h Robot::Control",
+    "_source": "rby1-sdk v0.10.2 protos/rb/api/basic_command.proto (Request: command_header, port; Feedback: reserved), include/rby1-sdk/robot.h Robot::Control",
     "see_also": [
       {"text": "ControlInput & ControlState (C++)", "path": "sdk/cpp/client/control-loop-types.md"},
       {"text": "RealTimeControlCommandBuilder (C++)", "path": "sdk/cpp/builders/real-time-control-command-builder.md"}
@@ -61,7 +61,7 @@
     ]
   },
   "JointState": {
-    "_source": "rby1-sdk v0.10.1 include/rby1-sdk/robot_state.h JointState",
+    "_source": "rby1-sdk v0.10.2 include/rby1-sdk/robot_state.h JointState",
     "fields": {
       "motor_type": "",
       "position": "Joint position (rad).",
@@ -76,7 +76,7 @@
     }
   },
   "RobotState": {
-    "_source": "rby1-sdk v0.10.1 include/rby1-sdk/robot_state.h RobotState and JointState",
+    "_source": "rby1-sdk v0.10.2 include/rby1-sdk/robot_state.h RobotState and JointState",
     "fields": {
       "position": "Joint positions (rad), one per joint.",
       "velocity": "Joint velocities (rad/s), one per joint.",
@@ -91,7 +91,7 @@
     }
   },
   "JointOperationService": {
-    "_source": "core service/service.cpp JointOperationServiceImpl, robots/*/robot_hardware.cpp ExecuteJointCommand and SetJointPositionPIDGain; rby1-sdk v0.10.1 include/rby1-sdk/robot.h",
+    "_source": "core service/service.cpp JointOperationServiceImpl, robots/*/robot_hardware.cpp ExecuteJointCommand and SetJointPositionPIDGain; rby1-sdk v0.10.2 include/rby1-sdk/robot.h",
     "methods": {
       "ServoOn": "Turns on the servo (motor control) of the named joints. Rejected while the Control Manager is enabled.",
       "ServoOff": "Turns off the servo of the named joints. Rejected while the Control Manager is enabled.",
@@ -173,13 +173,13 @@
     }
   },
   "PowerCommandRequest": {
-    "_source": "core service/service.cpp PowerServiceImpl::PowerCommand, robots/rby1a/robot_hardware.cpp ExecutePowerCommand (std::regex_match over 5v, 12v, 24v, 48v); rby1-sdk v0.10.1 src/robot.cpp PowerOn sets name",
+    "_source": "core service/service.cpp PowerServiceImpl::PowerCommand, robots/rby1a/robot_hardware.cpp ExecutePowerCommand (std::regex_match over 5v, 12v, 24v, 48v); rby1-sdk v0.10.2 src/robot.cpp PowerOn sets name",
     "fields": {
       "name": "Required. Regex for the power outputs: `5v`, `12v`, `24v` and `48v`. The whole name must match. Use `.*` for all outputs, as the SDK examples do. An empty name matches no output, so nothing changes, and the call still returns STATUS_SUCCESS."
     }
   },
   "JointCommandRequest": {
-    "_source": "core service/service.cpp PowerServiceImpl::JointCommand, robots/rby1a/robot_hardware.cpp ServoOn (std::regex_match over the joint names); rby1-sdk v0.10.1 src/robot.cpp ServoOn sets name",
+    "_source": "core service/service.cpp PowerServiceImpl::JointCommand, robots/rby1a/robot_hardware.cpp ServoOn (std::regex_match over the joint names); rby1-sdk v0.10.2 src/robot.cpp ServoOn sets name",
     "fields": {
       "name": "Required. Regex for the joint names, for example `right_arm_2`, `right_arm_.*` or `.*` for all joints. The whole name must match. An empty name matches no joint."
     },
@@ -208,7 +208,7 @@
     ]
   },
   "OptimalControlCommand.Request": {
-    "_source": "rby1-sdk v0.10.1 protos/rb/api/basic_command.proto velocity_tracking_gain comment",
+    "_source": "rby1-sdk v0.10.2 protos/rb/api/basic_command.proto velocity_tracking_gain comment",
     "fields": {
       "velocity_tracking_gain": "**Deprecated since 0.4.3.** The robot sets this value to 0 to avoid unintended behavior. (Velocity tracking gain, range (0, 1].)"
     }

@@ -85,7 +85,7 @@ arguments (for example ``Eigen::Vector<double, rb::y1_model::A::kRobotDOF>``).
 
 .. rubric:: Examples
 
-- `01_hello_rby1.cpp <https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.1/examples/cpp/01_hello_rby1.cpp>`__: selects ``y1_model::A`` or ``y1_model::M`` from the ``--model`` argument.
-- `00_helper.cpp <https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.1/examples/cpp/00_helper.cpp>`__: helper templates that take the model descriptor as ``ModelT``.
+- `01_hello_rby1.cpp <https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.2/examples/cpp/01_hello_rby1.cpp>`__: selects ``y1_model::A`` or ``y1_model::M`` from the ``--model`` argument.
+- `00_helper.cpp <https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.2/examples/cpp/00_helper.cpp>`__: helper templates that take the model descriptor as ``ModelT``.
 
-All files are in ``examples/cpp`` of rby1-sdk v0.10.1. See :doc:`../cpp-examples` for the full list.
+All files are in ``examples/cpp`` of rby1-sdk v0.10.2. See :doc:`../cpp-examples` for the full list.

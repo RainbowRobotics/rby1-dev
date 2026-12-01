@@ -16,13 +16,13 @@ Install the version this reference documents:
 
 .. code-block:: bash
 
-   pip install rby1-sdk==0.10.1
+   pip install rby1-sdk==0.10.2
 
 For the full setup and a first state check with the robot, see
 `SDK Installation and Read State <../../getting-started/sdk-install-and-state.md>`_.
 Runnable programs are in
-`examples/python <https://github.com/RainbowRobotics/rby1-sdk/tree/v0.10.1/examples/python>`__
-of rby1-sdk v0.10.1.
+`examples/python <https://github.com/RainbowRobotics/rby1-sdk/tree/v0.10.2/examples/python>`__
+of rby1-sdk v0.10.2.
 
 .. rubric:: Typical Flow
 

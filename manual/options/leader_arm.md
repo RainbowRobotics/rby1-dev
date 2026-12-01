@@ -79,8 +79,8 @@ For teleoperation with the leader arm, see [Teleoperation & Data Collection](tel
 ## SDK
 
 - Python: `rby1_sdk.upc.LeaderArm`; C++: `rb::upc::LeaderArm` (`include/rby1-sdk/upc/leader_arm.h`). `MasterArm` is a deprecated alias.
-- Examples in rby1-sdk v0.10.1: <a href="https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.1/examples/python/20_leader_arm_state_check.py" target="_blank" rel="noopener noreferrer">20_leader_arm_state_check.py</a>,
-  <a href="https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.1/examples/python/35_leader_arm_teleop_with_monitor.py" target="_blank" rel="noopener noreferrer">35_leader_arm_teleop_with_monitor.py</a>
+- Examples in rby1-sdk v0.10.2: <a href="https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.2/examples/python/20_leader_arm_state_check.py" target="_blank" rel="noopener noreferrer">20_leader_arm_state_check.py</a>,
+  <a href="https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.2/examples/python/35_leader_arm_teleop_with_monitor.py" target="_blank" rel="noopener noreferrer">35_leader_arm_teleop_with_monitor.py</a>
   (C++ versions with the same numbers are in `examples/cpp/`).
 
-Verified against: rby1-sdk v0.10.1 `include/rby1-sdk/upc/leader_arm.h`, `include/rby1-sdk/upc/device.h`, `src/upc/device.cpp`, `include/rby1-sdk/base/dynamixel_bus.h`, `examples/python/20_leader_arm_state_check.py`, `examples/python/35_leader_arm_teleop_with_monitor.py`.
+Verified against: rby1-sdk v0.10.2 `include/rby1-sdk/upc/leader_arm.h`, `include/rby1-sdk/upc/device.h`, `src/upc/device.cpp`, `include/rby1-sdk/base/dynamixel_bus.h`, `examples/python/20_leader_arm_state_check.py`, `examples/python/35_leader_arm_teleop_with_monitor.py`.

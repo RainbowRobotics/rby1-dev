@@ -62,7 +62,7 @@ up the robot structure.
 
 .. rubric:: Examples
 
-- `18_dynamics_modeling.cpp <https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.1/examples/cpp/18_dynamics_modeling.cpp>`__: creates and connects links.
-- `dynamics/load_urdf.cpp <https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.1/examples/cpp/dynamics/load_urdf.cpp>`__: the link tree of a model loaded from URDF.
+- `18_dynamics_modeling.cpp <https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.2/examples/cpp/18_dynamics_modeling.cpp>`__: creates and connects links.
+- `dynamics/load_urdf.cpp <https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.2/examples/cpp/dynamics/load_urdf.cpp>`__: the link tree of a model loaded from URDF.
 
-All files are in ``examples/cpp`` of rby1-sdk v0.10.1. See :doc:`../cpp-examples` for the full list.
+All files are in ``examples/cpp`` of rby1-sdk v0.10.2. See :doc:`../cpp-examples` for the full list.

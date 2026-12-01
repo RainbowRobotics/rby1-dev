@@ -24,5 +24,5 @@ print(robot.model().robot_joint_names)               # joint names in index orde
 
 ---
 
-Verified against: rby1-sdk v0.10.1 `include/rby1-sdk/model.h` (`A`, `M`, `UB`), `python/rby1_sdk/__init__.py` (`create_robot`),
+Verified against: rby1-sdk v0.10.2 `include/rby1-sdk/model.h` (`A`, `M`, `UB`), `python/rby1_sdk/__init__.py` (`create_robot`),
 `python/robot.cpp` (`model`, `get_robot_info`); robot core `core/robots/rby1{a,m,ub}/parameters.h` (`robot_model_name`).

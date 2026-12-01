@@ -83,4 +83,4 @@ A well-configured Control Hold Time ensures the robot holds its target state as 
 
 ---
 
-Verified against: rby1-sdk v0.10.1 `protos/rb/api/robot_command.proto` (`Status`, `FinishCode`), `python/robot_command_feedback.cpp` (Python names).
+Verified against: rby1-sdk v0.10.2 `protos/rb/api/robot_command.proto` (`Status`, `FinishCode`), `python/robot_command_feedback.cpp` (Python names).

@@ -48,8 +48,8 @@ The device name `/dev/rby1_gripper` comes from a udev rule on the UPC (see the u
 ## Control from the SDK
 
 With the default settings above, you can use the gripper code in the leader arm teleoperation example without changes:
-<a href="https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.1/examples/python/35_leader_arm_teleop_with_monitor.py" target="_blank" rel="noopener noreferrer">examples/python/35_leader_arm_teleop_with_monitor.py</a> (class `Gripper`) and
-<a href="https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.1/examples/cpp/35_leader_arm_teleop_with_monitor.cpp" target="_blank" rel="noopener noreferrer">examples/cpp/35_leader_arm_teleop_with_monitor.cpp</a>.
+<a href="https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.2/examples/python/35_leader_arm_teleop_with_monitor.py" target="_blank" rel="noopener noreferrer">examples/python/35_leader_arm_teleop_with_monitor.py</a> (class `Gripper`) and
+<a href="https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.2/examples/cpp/35_leader_arm_teleop_with_monitor.cpp" target="_blank" rel="noopener noreferrer">examples/cpp/35_leader_arm_teleop_with_monitor.cpp</a>.
 
 The example turns on the 12 V power, sets the tool flange output to 12 V, opens `/dev/rby1_gripper` at 2 Mbps, and finds the open and closed limits of both grippers (homing) before it moves them.
 

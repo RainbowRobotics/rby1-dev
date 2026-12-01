@@ -4,7 +4,7 @@ Model M is RB-Y1 with a mecanum-wheel mobile base (four wheels), a six-joint tor
 
 ::: info Note
 The most accurate information about the model is in the URDF file of your hardware version in the rby1-sdk repository
-(for example <a href="https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.1/models/rby1m/urdf/model_v1.3.urdf"
+(for example <a href="https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.2/models/rby1m/urdf/model_v1.3.urdf"
 target="_blank" rel="noopener noreferrer">`models/rby1m/urdf/model_v1.3.urdf`</a>) and in `rb::y1_model::M` (`include/rby1-sdk/model.h`).
 See [Hardware Versions](../hardware-versions.md) for the file of each version.
 :::
@@ -88,6 +88,6 @@ Read the parameters and their current values from your robot with `robot.get_par
 
 ---
 
-Verified against: rby1-sdk v0.10.1 `include/rby1-sdk/model.h` (`M`: joint names, indexes), `python/rby1_sdk/__init__.py` (`create_robot`),
+Verified against: rby1-sdk v0.10.2 `include/rby1-sdk/model.h` (`M`: joint names, indexes), `python/rby1_sdk/__init__.py` (`create_robot`),
 `python/model.cpp` (`Model_M`), `models/rby1m/urdf/model_v1.0.urdf` … `model_v1.3.urdf` (wheel positions front/rear, right/left);
 robot core `core/robots/rby1m/parameters.h` (`robot_model_name`), `core/robots/rby1m/robot_hardware.cpp` (head brakes for `ROBOT_MODEL_V1_2`/`V1_3`).

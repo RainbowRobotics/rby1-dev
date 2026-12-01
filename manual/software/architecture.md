@@ -32,7 +32,7 @@ This architecture is composed as follows:
     - SE2 Velocity Control
 
     The full list, and which part of the robot accepts which controller, is in [Command and Control Architecture](../sdk/controllers/generated/command_and_control_architecture.md#controllers).
-    The builders are defined in [`robot_command_builder.h`](https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.1/include/rby1-sdk/robot_command_builder.h).
+    The builders are defined in [`robot_command_builder.h`](https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.2/include/rby1-sdk/robot_command_builder.h).
 
 - **Realtime command channels**: Focused on low-level, time-sensitive commands with responses at 500Hz (2 ms) using UDP. Users can implement their own position or torque controllers for real-time operations.
   See [`real_time_control.max_timeout_count`](../sdk/controllers/generated/parameter.md#real_time_controlmax_timeout_count) for what happens when packets are late.
@@ -91,6 +91,6 @@ SDK example `03_robot_state.py`.
 
 ---
 
-Verified against: rby1-sdk v0.10.1 `include/rby1-sdk/model.h` (joint order of A, M, UB), `include/rby1-sdk/robot_state.h`,
+Verified against: rby1-sdk v0.10.2 `include/rby1-sdk/model.h` (joint order of A, M, UB), `include/rby1-sdk/robot_state.h`,
 `models/` (URDF and MuJoCo files per version), `examples/python/03_robot_state.py`; robot core `core/main.cpp` (gRPC port 50051),
 `core/control/impl/rt.h` (real-time control).

@@ -150,4 +150,4 @@ display shows `Please wait ...`, then the QR code; Wi‑Fi disconnected while th
 Web UI (core v0.11.0) `UnpackingStepper.vue`, `NavigatorDrawer.vue`, `SystemBar.vue`,
 `DashboardComponents/RpcStatusCards.vue`, `pages/control-pannel.vue`, `pages/settings.vue`,
 `SettingComponents/Hotspot.vue` (added in v0.11.0), `WiFi.vue`, `PortForward.vue`, `Utilities.vue`;
-rby1-sdk v0.10.1 `python/robot.cpp` (`set_parameter` example for `hotspot.ssid`).
+rby1-sdk v0.10.2 `python/robot.cpp` (`set_parameter` example for `hotspot.ssid`).

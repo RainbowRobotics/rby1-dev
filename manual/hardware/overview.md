@@ -96,7 +96,7 @@ The joint names and indexes in the SDK are listed on the model pages: [Model A](
 ### Joint Range and Speed Limits
 
 The controller enforces the joint range and speed limits of the robot model (URDF).
-The tables below are generated from the URDF files in rby1-sdk v0.10.1 (<a href="https://github.com/RainbowRobotics/rby1-sdk/tree/v0.10.1/models" target="_blank" rel="noopener noreferrer">`models/`</a>); use them, not the actuator ratings, when you plan trajectories.
+The tables below are generated from the URDF files in rby1-sdk v0.10.2 (<a href="https://github.com/RainbowRobotics/rby1-sdk/tree/v0.10.2/models" target="_blank" rel="noopener noreferrer">`models/`</a>); use them, not the actuator ratings, when you plan trajectories.
 
 <!--@include: generated/joint_limits_a.md-->
 

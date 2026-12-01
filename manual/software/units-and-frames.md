@@ -109,7 +109,7 @@ See the [Python API](../sdk/python/index.md) and the SDK example `19_dynamics_ro
 
 ---
 
-Verified against: rby1-sdk v0.10.1 `include/rby1-sdk/model.h` (joint order, indexes, `kControlPeriod`), `include/rby1-sdk/robot_state.h`
+Verified against: rby1-sdk v0.10.2 `include/rby1-sdk/model.h` (joint order, indexes, `kControlPeriod`), `include/rby1-sdk/robot_state.h`
 (unit comments), `python/robot_command_builder.cpp` (units in the builder docs: `add_target`, `set_velocity`, stiffness, torque limit),
 `python/model.cpp`, `include/rby1-sdk/robot.h` (`ResetOdometry`, `GetDynamics`), `models/rby1a/urdf/model_v1.2.urdf`,
 `models/rby1m/urdf/model_v1.3.urdf`, `models/rby1ub/urdf/model.urdf` (link names; wheel and arm positions give the axis directions),

@@ -18,7 +18,7 @@ On a PC that also has ROS, OpenCV or another protobuf installation (for example 
 
 ### Cause
 
-The SDK build gets protobuf and gRPC from Conan (rby1-sdk v0.10.1 requires `grpc/1.72.0` in `conanfile.py`). CMake generates the protobuf code with the `protoc` and the headers of that Conan package.
+The SDK build gets protobuf and gRPC from Conan (rby1-sdk v0.10.2 requires `grpc/1.72.0` in `conanfile.py`). CMake generates the protobuf code with the `protoc` and the headers of that Conan package.
 The error means that a different protobuf installation was mixed into the build: a `protoc` or protobuf headers from the system (`apt`) or from a ROS workspace.
 
 ### Solution
@@ -30,7 +30,7 @@ The error means that a different protobuf installation was mixed into the build:
    rm -rf build
    ```
 
-3. Run the Conan and CMake steps of the SDK [README](https://github.com/RainbowRobotics/rby1-sdk/tree/v0.10.1#c) again:
+3. Run the Conan and CMake steps of the SDK [README](https://github.com/RainbowRobotics/rby1-sdk/tree/v0.10.2#c) again:
 
    ```bash
    conan install . -s build_type=Release -b missing -of build
@@ -87,6 +87,6 @@ Use one of these:
 ### References
 
 - Conan documentation: [Building projects using CMake presets](https://docs.conan.io/2/examples/tools/cmake/cmake_toolchain/build_project_cmake_presets.html)
-- SDK build steps: [rby1-sdk README (v0.10.1)](https://github.com/RainbowRobotics/rby1-sdk/tree/v0.10.1#c)
+- SDK build steps: [rby1-sdk README (v0.10.2)](https://github.com/RainbowRobotics/rby1-sdk/tree/v0.10.2#c)
 
-Verified against: rby1-sdk v0.10.1 `README.md` (C++ build, Option 1 and Option 2), `conanfile.py` (`grpc/1.72.0`), `CMakeLists.txt` (`protobuf_generate` with Conan `protobuf::libprotobuf` and `gRPC::grpc_cpp_plugin`), `pyproject.toml` (source build uses Conan).
+Verified against: rby1-sdk v0.10.2 `README.md` (C++ build, Option 1 and Option 2), `conanfile.py` (`grpc/1.72.0`), `CMakeLists.txt` (`protobuf_generate` with Conan `protobuf::libprotobuf` and `gRPC::grpc_cpp_plugin`), `pyproject.toml` (source build uses Conan).

@@ -55,7 +55,7 @@ handler = robot.send_command(rc)
 ```
 
 You can also send the body command and the mobility command as two separate commands, with `send_command()` or with two command streams.
-For working mobility code, see [37_mobile_test.py](https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.1/examples/python/37_mobile_test.py).
+For working mobility code, see [37_mobile_test.py](https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.2/examples/python/37_mobile_test.py).
 
 ::: warning
 This moves the right arm and drives the mobile base. Clear the floor and the space around the robot and keep the E-Stop within reach.
@@ -63,7 +63,7 @@ On Model A the Y component of an SE(2) velocity command is ignored.
 :::
 
 ::: info `WholeBodyCommandBuilder` is not for this
-In SDK v0.10.1 a whole-body command can only hold a stop command or a real-time control command. It cannot hold arm or mobility commands.
+In SDK v0.10.2 a whole-body command can only hold a stop command or a real-time control command. It cannot hold arm or mobility commands.
 :::
 
 ---
@@ -76,11 +76,11 @@ The Control Manager compares the joints of the new command with the joints of th
 - **Shared joints, higher priority:** the new command is accepted. The running command that uses those joints is asked to stop and is preempted. Then the new command starts.
 - **Shared joints, same or lower priority:** the new command is refused and is preempted.
 
-In SDK v0.10.1 a preempted command shows the finish code `Canceled`, not `Preempted`. See [Command finish codes](./fault-diagnosis.md#finish-codes).
+In SDK v0.10.2 a preempted command shows the finish code `Canceled`, not `Preempted`. See [Command finish codes](./fault-diagnosis.md#finish-codes).
 
 The priority is an integer from 0 to 999; values outside this range are clamped. A higher number is a higher priority.
 The default priority of `send_command()` and `create_command_stream()` is 1.
-For an example with overlapping commands and priorities, see [31_multi_controls.py](https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.1/examples/python/31_multi_controls.py).
+For an example with overlapping commands and priorities, see [31_multi_controls.py](https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.2/examples/python/31_multi_controls.py).
 
 ---
 ### Q: What is the difference between `send_command` and `create_command_stream`?
@@ -90,7 +90,7 @@ For an example with overlapping commands and priorities, see [31_multi_controls.
 - `robot.send_command(builder, priority=1)` sends one command. It returns a handler that you can wait on (`get()`, `wait()`) or cancel. Use it for single motions, for example a move to a waypoint.
 - `robot.create_command_stream(priority=1)` opens a command stream. You then call `stream.send_command(builder)` as often as you need, and each new command updates the running one. Use it when you send new targets continuously, for example in teleoperation or when you follow a trajectory in your own loop.
 
-Examples: [32_command_stream.py](https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.1/examples/python/32_command_stream.py) and [33_cartesian_command_stream.py](https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.1/examples/python/33_cartesian_command_stream.py).
+Examples: [32_command_stream.py](https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.2/examples/python/32_command_stream.py) and [33_cartesian_command_stream.py](https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.2/examples/python/33_cartesian_command_stream.py).
 
 ---
 ### Q: What is the meaning of `send_command().get()`?
@@ -112,7 +112,7 @@ The command of the stream finishes. While no other command uses those joints, th
 To read the robot state once, use `get_state()`. To receive the robot state continuously, use `start_state_update(callback, rate)`; the SDK then calls your callback with each new state.
 Reading the state does not interfere with a command stream.
 
-For examples, see [03_robot_state.py](https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.1/examples/python/03_robot_state.py) and [04_robot_state_stream.py](https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.1/examples/python/04_robot_state_stream.py).
+For examples, see [03_robot_state.py](https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.2/examples/python/03_robot_state.py) and [04_robot_state_stream.py](https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.2/examples/python/04_robot_state_stream.py).
 
 ---
 ### Q: The leader arm teleoperation example (`35_leader_arm_teleop_with_monitor`) does not run. What could be the cause, and how can I resolve it?
@@ -184,4 +184,4 @@ Back up the rules file before you change it.
    sudo udevadm trigger
    ```
 
-Verified against: rby1-sdk v0.10.1 `protos/rb/api/whole_body_command.proto`, `python/robot_command_builder.cpp`, `python/robot.cpp` (`send_command`, `create_command_stream`, `start_state_update`), `include/rby1-sdk/upc/device.h`, `examples/python/31_multi_controls.py`, `37_mobile_test.py`, `35_leader_arm_teleop_with_monitor.py`; robot core `core/control/control_manager.cpp` (`SetControl`, priority clamp and joint mask check), `core/control/control_manager.h` (`kDummyControlPriority`).
+Verified against: rby1-sdk v0.10.2 `protos/rb/api/whole_body_command.proto`, `python/robot_command_builder.cpp`, `python/robot.cpp` (`send_command`, `create_command_stream`, `start_state_update`), `include/rby1-sdk/upc/device.h`, `examples/python/31_multi_controls.py`, `37_mobile_test.py`, `35_leader_arm_teleop_with_monitor.py`; robot core `core/control/control_manager.cpp` (`SetControl`, priority clamp and joint mask check), `core/control/control_manager.h` (`kDummyControlPriority`).

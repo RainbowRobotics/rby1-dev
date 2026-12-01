@@ -52,7 +52,7 @@ Joints without a brake (Model A and Model M):
 - `right_arm_6` and `left_arm_6`,
 - `head_0` and `head_1` on robot model versions 1.0 and 1.1.
 
-To check your robot, read `has_brake` for each joint from `robot.get_robot_info().joint_infos`, or run the SDK example [`08_check_firmware_version.py`](https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.1/examples/python/08_check_firmware_version.py).
+To check your robot, read `has_brake` for each joint from `robot.get_robot_info().joint_infos`, or run the SDK example [`08_check_firmware_version.py`](https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.2/examples/python/08_check_firmware_version.py).
 :::
 
 ---

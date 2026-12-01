@@ -51,7 +51,7 @@ The UPC is not on the robot hotspot or on your Wi‑Fi network by itself. Check 
 
 ---
 
-Verified against: rby1-sdk v0.10.1 `include/rby1-sdk/upc/device.h` (`/dev/rby1_gripper`, `/dev/rby1_leader_arm`), `python/upc.cpp`,
+Verified against: rby1-sdk v0.10.2 `include/rby1-sdk/upc/device.h` (`/dev/rby1_gripper`, `/dev/rby1_leader_arm`), `python/upc.cpp`,
 `python/rby1_sdk/upc.py`, `examples/python/*.py` (address `192.168.30.1:50051`); robot core `core/base/system.h` (`192.168.30.1/24`),
 Web UI v0.11.0 `rby1-web/rby1-frontend/src/components/SettingComponents/PortForward.vue` (SSH rule, rate limit, internet sharing, default route),
 `rby1-web/system_files/rby1-portfwd` (reserved ports, default UPC target `192.168.30.2`, 10/min limit per rule on `wlp0s20f3` and `ap0`); manual pages Electrical Part (UPC hardware) and

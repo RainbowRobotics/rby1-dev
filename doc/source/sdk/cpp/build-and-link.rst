@@ -14,11 +14,11 @@ README and ``CMakeLists.txt``.
 .. code-block:: bash
 
    pip install conan
-   git clone --recurse-submodules --branch v0.10.1 https://github.com/RainbowRobotics/rby1-sdk.git
+   git clone --recurse-submodules --branch v0.10.2 https://github.com/RainbowRobotics/rby1-sdk.git
    cd rby1-sdk
    conan install . -s build_type=Release -b missing -of build
 
-``--branch v0.10.1`` checks out the release this reference documents. Without
+``--branch v0.10.2`` checks out the release this reference documents. Without
 it you get the default branch, which can be newer than this reference.
 
 On ``aarch64`` (for example the UPC), set the compiler first:

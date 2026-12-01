@@ -124,6 +124,6 @@ read or write grouped or per-device values.
 
 .. rubric:: Examples
 
-- `20_leader_arm_state_check.cpp <https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.1/examples/cpp/20_leader_arm_state_check.cpp>`__: uses ``DynamixelBus::kCurrentControlMode`` for the leader arm.
+- `20_leader_arm_state_check.cpp <https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.2/examples/cpp/20_leader_arm_state_check.cpp>`__: uses ``DynamixelBus::kCurrentControlMode`` for the leader arm.
 
-All files are in ``examples/cpp`` of rby1-sdk v0.10.1. See :doc:`../cpp-examples` for the full list.
+All files are in ``examples/cpp`` of rby1-sdk v0.10.2. See :doc:`../cpp-examples` for the full list.

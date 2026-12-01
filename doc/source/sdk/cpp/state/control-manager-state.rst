@@ -109,7 +109,7 @@ check it again whenever a fault or execution transition is suspected.
 
 .. rubric:: Examples
 
-- `00_helper.cpp <https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.1/examples/cpp/00_helper.cpp>`__: reads the state and resets a fault before ``EnableControlManager()``.
-- `20_leader_arm_state_check.cpp <https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.1/examples/cpp/20_leader_arm_state_check.cpp>`__: disables the control manager before leader arm control.
+- `00_helper.cpp <https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.2/examples/cpp/00_helper.cpp>`__: reads the state and resets a fault before ``EnableControlManager()``.
+- `20_leader_arm_state_check.cpp <https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.2/examples/cpp/20_leader_arm_state_check.cpp>`__: disables the control manager before leader arm control.
 
-All files are in ``examples/cpp`` of rby1-sdk v0.10.1. See :doc:`../cpp-examples` for the full list.
+All files are in ``examples/cpp`` of rby1-sdk v0.10.2. See :doc:`../cpp-examples` for the full list.

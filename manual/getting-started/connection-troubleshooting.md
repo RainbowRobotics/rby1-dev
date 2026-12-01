@@ -110,6 +110,6 @@ Read it with `robot.get_system_time()` and set it with `robot.set_system_time(..
 Verified against: robot software (core) v0.11.0 Control Manager fault behavior (`MinorFault` / `MajorFault`,
 Major Fault power off and fault log, `major_fault_power_off_target`), hotspot defaults and backpack display messages;
 Web UI v0.11.0 system bar, **Unpacking** steps, Control Manager menu, status cards and ports 5173 / 8000;
-[rby1-sdk v0.10.1](https://github.com/RainbowRobotics/rby1-sdk/tree/v0.10.1) examples `00_helper.py`, `03_robot_state.py`,
+[rby1-sdk v0.10.2](https://github.com/RainbowRobotics/rby1-sdk/tree/v0.10.2) examples `00_helper.py`, `03_robot_state.py`,
 `04_robot_state_stream.py`, `13_set_system_time.py`, `15_log.py`, `16_log_stream.py`, `17_fault_log.py` and the Python
 bindings `python/robot.cpp`, `python/robot_info.cpp`.

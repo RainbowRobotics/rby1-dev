@@ -64,4 +64,4 @@ Wi‑Fi disconnected while the hotspot runs, reconnected after it stops, SSID an
 uvicorn port 8000), `rby1-web/rby1-frontend/src/config/apiConfig.js` (API port 8000),
 `rby1-web/rby1-frontend/src/components/SettingComponents/PortForward.vue`, `Hotspot.vue`, `WiFi.vue`
 (core v0.11.0); `rby1-web/system_files/rby1-portfwd` (reserved ports, default UPC target `192.168.30.2`);
-rby1-sdk v0.10.1 `examples/python/*.py` (usage address `192.168.30.1:50051`).
+rby1-sdk v0.10.2 `examples/python/*.py` (usage address `192.168.30.1:50051`).

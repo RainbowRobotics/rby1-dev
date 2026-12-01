@@ -150,4 +150,4 @@ On the real robot the gripper fingers move. Keep fingers and objects out of the 
 
 See the [repository](https://github.com/RainbowRobotics/rby1-sim-isaac) for its license terms.
 
-Verified against: rby1-sim-isaac main `README.md` (pushed 2026-11-05), `docker/run_sdk.sh`, `examples/gripper_example.py`; Docker Hub tags of `rainbowroboticsofficial/rby1-sim-isaac` (2026-11-26); rby1-sdk v0.10.1 `examples/python/01_hello_rby1.py`.
+Verified against: rby1-sim-isaac main `README.md` (pushed 2026-11-05), `docker/run_sdk.sh`, `examples/gripper_example.py`; Docker Hub tags of `rainbowroboticsofficial/rby1-sim-isaac` (2026-11-26); rby1-sdk v0.10.2 `examples/python/01_hello_rby1.py`.

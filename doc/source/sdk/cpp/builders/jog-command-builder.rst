@@ -103,6 +103,6 @@ joint by name and one jog mode at a time.
 
 .. rubric:: Examples
 
-No C++ example in rby1-sdk v0.10.1 sends a jog command.
+No C++ example in rby1-sdk v0.10.2 sends a jog command.
 
-All files are in ``examples/cpp`` of rby1-sdk v0.10.1. See :doc:`../cpp-examples` for the full list.
+All files are in ``examples/cpp`` of rby1-sdk v0.10.2. See :doc:`../cpp-examples` for the full list.

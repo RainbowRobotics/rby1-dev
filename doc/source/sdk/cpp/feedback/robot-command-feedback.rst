@@ -78,8 +78,8 @@ for whole-body, component-based, or jog feedback.
 
 .. rubric:: Examples
 
-- `00_helper.cpp <https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.1/examples/cpp/00_helper.cpp>`__: compares ``finish_code()`` with ``FinishCode::kOk``.
-- `31_multi_controls.cpp <https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.1/examples/cpp/31_multi_controls.cpp>`__: prints the finish code of overlapping commands with different priorities.
-- `33_cartesian_command_stream.cpp <https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.1/examples/cpp/33_cartesian_command_stream.cpp>`__: calls ``RequestFeedback()`` on a stream.
+- `00_helper.cpp <https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.2/examples/cpp/00_helper.cpp>`__: compares ``finish_code()`` with ``FinishCode::kOk``.
+- `31_multi_controls.cpp <https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.2/examples/cpp/31_multi_controls.cpp>`__: prints the finish code of overlapping commands with different priorities.
+- `33_cartesian_command_stream.cpp <https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.2/examples/cpp/33_cartesian_command_stream.cpp>`__: calls ``RequestFeedback()`` on a stream.
 
-All files are in ``examples/cpp`` of rby1-sdk v0.10.1. See :doc:`../cpp-examples` for the full list.
+All files are in ``examples/cpp`` of rby1-sdk v0.10.2. See :doc:`../cpp-examples` for the full list.

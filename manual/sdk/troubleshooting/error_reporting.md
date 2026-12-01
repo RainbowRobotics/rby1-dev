@@ -37,4 +37,4 @@ Collect this information. It lets us reproduce the problem without asking you ag
 Your reports help us improve the SDK and the robot software. Thank you.
 :::
 
-Verified against: rby1-sdk v0.10.1 `python/rby1_sdk/__init__.py` (`__version__`), `python/robot_info.cpp` (`version`, `sdk_version`, `robot_model_name`, `robot_model_version`), `examples/python/17_fault_log.py`; robot core `core/robots/robot_app_base.cpp` (fault log file name).
+Verified against: rby1-sdk v0.10.2 `python/rby1_sdk/__init__.py` (`__version__`), `python/robot_info.cpp` (`version`, `sdk_version`, `robot_model_name`, `robot_model_version`), `examples/python/17_fault_log.py`; robot core `core/robots/robot_app_base.cpp` (fault log file name).

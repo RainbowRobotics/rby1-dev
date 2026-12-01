@@ -108,7 +108,7 @@ user PC (UPC) udev rules create these device links.
 
 .. rubric:: Examples
 
-- `20_leader_arm_state_check.cpp <https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.1/examples/cpp/20_leader_arm_state_check.cpp>`__: initializes the leader arm and runs its control loop. Not supported in simulation.
-- `35_leader_arm_teleop_with_monitor.cpp <https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.1/examples/cpp/35_leader_arm_teleop_with_monitor.cpp>`__: teleoperation with the leader arm and the grippers. Not supported in simulation.
+- `20_leader_arm_state_check.cpp <https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.2/examples/cpp/20_leader_arm_state_check.cpp>`__: initializes the leader arm and runs its control loop. Not supported in simulation.
+- `35_leader_arm_teleop_with_monitor.cpp <https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.2/examples/cpp/35_leader_arm_teleop_with_monitor.cpp>`__: teleoperation with the leader arm and the grippers. Not supported in simulation.
 
-All files are in ``examples/cpp`` of rby1-sdk v0.10.1. See :doc:`../cpp-examples` for the full list.
+All files are in ``examples/cpp`` of rby1-sdk v0.10.2. See :doc:`../cpp-examples` for the full list.

@@ -92,4 +92,4 @@ At the time of writing (rby1-lerobot v0.3.1):
 
 Check the README of the release you use for the current requirements.
 
-Verified against: rby1-sdk v0.10.1 `examples/python/21_record.py`, `examples/python/22_replay.py`, `examples/python/35_leader_arm_teleop_with_monitor.py`, `include/rby1-sdk/upc/device.h`; rby1-lerobot v0.3.1 `README.md`.
+Verified against: rby1-sdk v0.10.2 `examples/python/21_record.py`, `examples/python/22_replay.py`, `examples/python/35_leader_arm_teleop_with_monitor.py`, `include/rby1-sdk/upc/device.h`; rby1-lerobot v0.3.1 `README.md`.
