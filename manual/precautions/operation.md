@@ -30,6 +30,8 @@ There are three ways to release a brake. Of the two software paths, only the Web
 - **Web UI.** In the **Control Panel**, select the joints in the **Brake** card and press **RELEASE** or **ENGAGE**. Use it with the power on and the servos of those joints off. In robot software 0.11.x, the Web UI asks you to confirm **RELEASE** and refuses both commands if the servo of any selected joint is on. The 0.10.x Web UI has neither check.
 - **SDK.** `robot.brake_release(name)` and `robot.brake_engage(name)` send the command straight to the joints. `name` is a regular expression that must match the whole joint name: `"torso_.*"` matches all six torso joints, `".*"` matches every joint, and `"torso"` matches none.
 
+For the button locations, how the brake works and step-by-step release procedures, see [Brakes and Manual Brake Release](../hardware/brakes.md).
+
 <div class="media-grid" style="--cols:2">
 
 <div>
