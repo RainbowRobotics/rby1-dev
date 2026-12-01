@@ -60,10 +60,29 @@ jobs:
           git diff --exit-code -- doc/source/sdk/protos manual/sdk/protos/index.md
 
       - name: Build the site (API reference + VitePress)
+        id: build
         run: make -C doc html SDK_TAG=${{ steps.version.outputs.sdk_version }} PYTHON=python
 
       - name: Check links and anchors inside the site
         run: python manual/scripts/check_links.py manual/.vitepress/dist /rby1-dev/
+
+      # Page wording (Hangul, bare joint names, banned deck phrases), image/clip size, metadata, alt
+      # text, unreferenced files and the size budget of public/ and the build. Violations that already
+      # exist on dev are in manual/scripts/*_baseline.json; only new ones fail, and a fixed one must be
+      # removed from the baseline in the same change (--strict-baseline).
+      # They run even when an earlier check failed, so one push shows every problem.
+      # Pillow and PyYAML come from the "checks" dependency group (no ffmpeg needed here).
+      - name: Check page wording (English only, joint names, glossary)
+        if: ${{ !cancelled() }}
+        run: uv run --locked --group checks python manual/scripts/check_content.py --strict-baseline
+
+      - name: Published images and clips exist for every entry of doc/assets/selection.yml
+        if: ${{ !cancelled() }}
+        run: uv run --locked --group checks python -I doc/scripts/build_assets.py --check
+
+      - name: Check images, clips and site size
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: uv run --locked --group checks python manual/scripts/check_assets.py --strict-baseline --dist manual/.vitepress/dist
 
       - uses: actions/upload-artifact@v4
         with:

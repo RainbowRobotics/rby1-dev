@@ -1,0 +1,72 @@
+# Terminology for pages translated from the Korean training and service decks.
+#
+# terms:  how a source term is written in the manual (translators and reviewers use this list).
+# banned: phrases from the decks that must not reach the manual; manual/scripts/check_content.py
+#         fails on them (case-insensitive, anywhere in a page, code included).
+# Hangul anywhere in a page and the joint names are checked by check_content.py as separate rules.
+
+terms:
+  - source: 툴플랜지
+    english: tool flange
+    notes: The interface plate at the end of each arm (connectors A/B, gripper mount).
+  - source: 렌치볼트
+    english: socket head cap screw
+    notes: Give the size as M3 × 8 etc. Hex key size in parentheses when the step needs it.
+  - source: 사라
+    english: countersunk
+    notes: "사라볼트 = countersunk screw (flat head). Never transliterate (\"sara\")."
+  - source: 샘스볼트
+    english: SEMS screw
+    notes: Screw with a captive washer.
+  - source: 흑착색
+    english: black-oxide
+    notes: Surface finish of screws, e.g. "black-oxide socket head cap screw".
+  - source: 수축튜브
+    english: heat-shrink tube
+  - source: 분해
+    english: detach
+    notes: For a part (detach the arm). "remove" for a screw or cover. Page titles use "Detaching".
+  - source: 조립
+    english: attach
+    notes: For a part (attach the arm). "install" for a screw, board or cover.
+  - source: master arm
+    english: leader arm
+    notes: >-
+      Old name of the teleoperation option. Only in a sentence that explains the old name, in code
+      (`MasterArm`, `/dev/rby1_master_arm`) and in old file names. Enforced by check_content.py
+      (rule master-arm).
+  - source: Samples tab
+    english: Samples card
+    notes: The Web UI shows samples as a card on the dashboard, not a tab.
+  - source: blue/red buttons
+    english: joysticks
+    notes: The leader arm and VR controller inputs are joysticks; name the button only by its label.
+  - source: EMO
+    english: E-Stop button / Remote E-Stop
+    notes: >-
+      "E-Stop button" for the backpack switch, "Remote E-Stop" for the wireless one. EMO only as a
+      printed label or in code names. The Web UI ESTOP is a software stop.
+
+banned:
+  - phrase: equivalent to EMO
+    use: The Web UI ESTOP is a software stop that needs the network; it is not the hardware E-Stop.
+  - phrase: Samples tab
+    use: Samples card
+  - phrase: blue/red button
+    use: joysticks (or the button label)
+  - phrase: blue and red button
+    use: joysticks (or the button label)
+  - phrase: ImpedanceCommandBuilder
+    use: The real SDK class names (ImpedanceControlCommandBuilder, JointImpedanceControlCommandBuilder, CartesianImpedanceControlCommandBuilder).
+  - phrase: AR solenoid
+    use: Not used in the manual; the SP brake is service-only.
+  - phrase: software-based switch
+    use: The E-Stop button cuts the 48 V power in hardware.
+  - phrase: rainbow_AS@
+    use: rby.support@rainbow-robotics.com
+  - phrase: RBY1_SKIP_CONTROL_TIMEOUT
+    use: Internal setting; not published.
+  - phrase: /root/exe
+    use: Internal robot PC path; not published.
+  - phrase: sched_rt
+    use: Internal robot PC setting; not published.

@@ -279,7 +279,8 @@ export default withMermaid({
   cleanUrls: false,
   // Generated fragments pulled in with <!--@include-->, not pages of their own.
   // Also the old single-page proto reference and type list (duplicates of the per-type pages).
-  srcExclude: ['hardware/generated/**', 'sdk/protos/generated/protos.md', 'sdk/protos/generated/proto_types.md'],
+  // _parts/ folders: hand-written partials that several pages include the same way.
+  srcExclude: ['hardware/generated/**', 'sdk/protos/generated/protos.md', 'sdk/protos/generated/proto_types.md', '**/_parts/**'],
   lastUpdated: true,
   // The Doxygen HTML is a static folder in public/, not a VitePress page.
   ignoreDeadLinks: [/raw-api\//, /^https?:\/\/localhost/],

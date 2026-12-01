@@ -43,3 +43,8 @@ build/
 __pycache__/
 *.pyc
 .venv/
+
+# Source decks and clips for doc/assets (doc/scripts/build_assets.py reads them from outside the repo)
+doc/assets/**/*.pptx
+doc/assets/**/*.pdf
+doc/assets/**/*.mp4

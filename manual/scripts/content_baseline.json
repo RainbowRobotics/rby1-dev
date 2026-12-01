@@ -1,0 +1,8 @@
+{
+ "about": "Hits of check_content.py accepted on dev (exact line text); new lines must pass.",
+ "violations": [
+  {"rule": "joint-name", "path": "hardware/mechanical_part.md", "subject": "- On Model A and on Model M v1.0 – v1.2, arm_6 has a 200:1 reduction (twice the ratio of the other wrist joints) and a 12-bit motor encoder. On Model M v1.3, arm_6 has a 100:1 reduction and a 14-bit motor encoder. Its controller speed limit is 120°/s (see [Joint Range and Speed Limits](overview.md#joint-range-and-speed-limits))."},
+  {"rule": "joint-name", "path": "hardware/mechanical_part.md", "subject": "The gear ratios, the arm_6 encoder resolution and the torque constants are the values that the robot PC uses for each joint. The other WY2 values are the ratings published for the wrist actuators."},
+  {"rule": "joint-name", "path": "hardware/mechanical_part.md", "subject": "The wheel actuators use a planetary gear. All other joints use a harmonic gear; arm_6 adds a pulley stage."}
+ ]
+}

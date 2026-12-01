@@ -12,3 +12,17 @@ dependencies = [
     "sphinx<=8.3.0",
     "sphinx-markdown-builder>=0.6.11",
 ]
+
+[dependency-groups]
+# Asset and content checks (manual/scripts/check_assets.py, check_content.py, and
+# doc/scripts/build_assets.py --check without the decks). CI: uv run --group checks ...
+checks = [
+    "pillow>=11.0.0",
+    "pyyaml>=6.0.2",
+]
+# Building the images and clips from the decks adds the bundled ffmpeg (a large download):
+# uv run --group assets python -I doc/scripts/build_assets.py --src ...
+assets = [
+    { include-group = "checks" },
+    "imageio-ffmpeg>=0.6.0",
+]

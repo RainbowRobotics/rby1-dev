@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=./selection.schema.json
+#
+# Images and clips taken from the source decks (training and service decks; they are not in this
+# repository). One entry = one published file. doc/scripts/build_assets.py turns the entries into
+# manual/public/images|videos/...; CI only checks that the outputs exist. See README "문서 자산 추가".
+#
+# Coordinates (crop, blur, markers) are pixels of the source media as shown in contact.html from
+# doc/scripts/extract_deck_media.py. Steps are applied as crop -> blur -> markers -> resize.
+#
+# Example entry (copy it below the list and remove the leading "# "):
+#
+# - id: tool-flange-remove-bolts
+#   deck: RB-Y1_tool_flange_service.pptx
+#   deck_sha256: "0f3c...64 hex digits from manifest.json..."  # quoted: an all-digit hash would load as a number
+#   slide: 12
+#   media: image34.jpeg
+#   kind: photo                     # photo | screenshot | lineart | video
+#   out: manual/public/images/maintenance/tool-flange-replacement/07-remove-flange-bolts.webp
+#   width: 1200                     # max px, never upscaled
+#   crop: [120, 80, 1880, 1240]     # x0, y0, x1, y1
+#   blur: [[1500, 900, 1700, 1000]] # serial-number label
+#   markers:                        # numbered circles, explained in the numbered steps of the page
+#     - {n: 1, x: 640, y: 420}
+#     - {n: 2, x: 980, y: 455}
+#   alt: The tool flange with the four socket head cap screws to remove marked 1 and 2.
+#   tier: S                         # U (user) | S (support-guided)
+#   notes: Korean callouts on the slide replaced by markers 1-2.
+#
+# A clip also takes trim: [start, end] in seconds (20 s at most) and gets a poster
+# <name>.poster.webp next to it.
+[]

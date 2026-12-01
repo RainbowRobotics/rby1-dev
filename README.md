@@ -11,8 +11,10 @@ Python·C++ API 레퍼런스는 rby1-sdk에서 **Sphinx**로 생성해 Markdown�
 | `manual/` | VitePress 사이트. 매뉴얼 페이지(`*.md`), 설정(`.vitepress/config.mts`), 테마, 이미지(`public/`) |
 | `manual/scripts/generate_reference.py` | 빌드 때 생성되는 페이지: Python/C++ API, proto 페이지, 관절 범위·속도 표, Doxygen HTML |
 | `manual/scripts/check_links.py` | 빌드 결과의 페이지 간 링크와 `#앵커`를 검사(CI에서 실행) |
+| `manual/scripts/check_assets.py`, `check_content.py` | 이미지·영상 크기와 메타데이터, alt, 사이트 크기 / 한글, 관절 이름, 금지 문구 검사(CI에서 실행) |
+| `doc/assets/` | 원본 deck에서 가져온 이미지·영상 목록(`selection.yml`)과 번역 용어집(`terms.yml`) |
 | `doc/source/` | API 생성 원본: Sphinx 소스(`sdk/python`, `sdk/cpp`의 `.rst`)와 proto 페이지 생성 결과(`sdk/protos/generated`) |
-| `doc/scripts/` | 관절 표 생성기, proto 페이지 생성기, 배포 스크립트(`publish_site.py`) |
+| `doc/scripts/` | 관절 표 생성기, proto 페이지 생성기, 배포 스크립트(`publish_site.py`), deck 미디어 추출·변환(`extract_deck_media.py`, `build_assets.py`) |
 | `external/rby1-sdk` | API를 생성하는 SDK 서브모듈. 태그로 고정(현재 v0.10.2) |
 | `.github/workflows/docs.yml` | 모든 push/PR에서 빌드와 링크 검사. 라이브 배포는 dev에서 수동 실행할 때만 |
 
@@ -55,6 +57,44 @@ cd manual && npm ci && npx vitepress dev       # http://localhost:5173/rby1-dev/
 | `manual/hardware/generated/*` | rby1-sdk의 URDF (`models/*/urdf`) |
 
 이 폴더들은 git에 없고 빌드할 때마다 다시 만들어집니다.
+
+## 문서 자산 추가
+
+교육·정비 deck(.pptx, .pdf)의 사진과 영상은 원본을 저장소에 넣지 않고, 고른 결과물만 작게 변환해 `manual/public/`에 넣습니다.
+원본 deck은 외부에서 받은 파일이므로 아래 도구는 `python -I`로 실행하고, 추출 결과는 저장소 밖에 둡니다.
+
+1. **추출**: deck의 슬라이드별 미디어를 작업 폴더로 꺼냅니다. 폴더마다 `contact.html`(슬라이드 문구와 썸네일)과 `manifest.json`(SHA256, 슬라이드별 미디어 크기·해상도)이 생깁니다.
+
+   ```bash
+   export RBY1_ASSET_WORK=~/rby1-manual-assets   # 저장소 밖(git 작업 트리 안이면 거부)
+   python -I doc/scripts/extract_deck_media.py "<deck 폴더>/RBY1_Quick_Start_Guide.pptx" "<deck 폴더>/교육자료.pdf"
+   ```
+
+   deck마다 `<파일 이름>-pptx`, `<파일 이름>-pdf` 폴더가 생깁니다. PDF 페이지 렌더링에는 poppler-utils(`pdftoppm`, `pdfinfo`)가 필요합니다.
+
+2. **선택**: `contact.html`을 보고 쓸 미디어를 `doc/assets/selection.yml`에 적습니다(deck 이름과 SHA256, 슬라이드, 미디어 이름, 종류, 출력 경로, crop·blur·번호 마커, 영어 alt 문장). 형식은 `doc/assets/selection.schema.json`과 파일 안의 예시를 봅니다.
+   - 한국어 callout이 있는 사진은 번호 마커로 다시 표시하고 설명은 본문 단계에 씁니다. 얼굴, 사원증, 시리얼 라벨은 blur나 crop으로 지웁니다.
+   - 출력 경로: `manual/public/images|videos/<섹션>/<페이지>/NN-<내용>.webp|.png|.mp4`
+   - 번역 용어는 `doc/assets/terms.yml`을 따릅니다.
+
+3. **변환**: 사진은 WebP(250 KB 이하), 스크린샷·선화는 8비트 PNG 또는 무손실 WebP(200 KB 이하), 영상은 720p H.264 MP4(20초, 4 MB 이하)와 poster로 만듭니다. 메타데이터(EXIF·GPS·XMP)는 지웁니다.
+
+   ```bash
+   uv run --group assets python -I doc/scripts/build_assets.py --src "<deck 폴더>"
+   uv run --group assets python -I doc/scripts/build_assets.py --src "<deck 폴더>" --check   # 커밋된 결과와 비교
+   ```
+
+   `--src`(또는 `RBY1_DOCS_SRC`) 아래를 하위 폴더까지 찾아 이름과 SHA256이 맞는 deck을 씁니다.
+
+4. **검사**: CI와 같은 검사를 실행합니다. 기존 위반은 `manual/scripts/asset_baseline.json`, `content_baseline.json`에 있고 새 위반만 실패합니다.
+
+   ```bash
+   uv run --group checks python manual/scripts/check_assets.py --strict-baseline [--dist manual/.vitepress/dist]
+   uv run --group checks python manual/scripts/check_content.py --strict-baseline
+   uv run --group checks python -I doc/scripts/build_assets.py --check   # deck 없이: 출력 파일이 있는지만 확인
+   ```
+
+   기존 위반을 고쳤거나 일부러 허용할 때만 `--write-baseline`으로 baseline을 다시 만들고, 그 diff를 함께 커밋합니다. CI는 `--strict-baseline`으로 실행하므로 고친 위반이 baseline에 남아 있어도 실패합니다. baseline에 있는 이미지·영상 파일을 바꾸면(SHA256이 달라지면) 새 위반으로 봅니다.
 
 ## SDK 버전 올리기
 

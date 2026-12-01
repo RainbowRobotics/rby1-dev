@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/RainbowRobotics/rby1-dev/blob/dev/doc/assets/selection.schema.json",
+  "title": "Manual assets selected from source decks",
+  "description": "doc/assets/selection.yml: each entry turns one slide media of a source deck into one published image or clip (doc/scripts/build_assets.py). Coordinates (crop, blur, markers) are pixels of the source media as shown in the contact sheet of doc/scripts/extract_deck_media.py. This schema gives editor hints; build_assets.py (parse_entry) is the authority and also checks what a schema cannot: x1 > x0 and y1 > y0 in boxes, unique marker numbers, blur boxes inside the source and the crop, and the trimmed length.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["id", "deck", "deck_sha256", "slide", "media", "kind", "out", "alt", "tier"],
+    "properties": {
+      "id": {
+        "description": "Unique, stable name of the entry (lower-case kebab-case).",
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9-]*$"
+      },
+      "deck": {
+        "description": "File name of the source deck (found under --src / $RBY1_DOCS_SRC).",
+        "type": "string",
+        "pattern": "^[^/\\\\]+\\.(pptx|pdf)$"
+      },
+      "deck_sha256": {
+        "description": "SHA256 of the source deck (manifest.json of extract_deck_media.py).",
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      },
+      "slide": {
+        "description": "Slide number (1-based, slide-show order) that shows the media.",
+        "type": "integer",
+        "minimum": 1
+      },
+      "media": {
+        "description": "Media file name inside the deck, e.g. image12.png (the part after sNN_ in the work folder). For a PDF: pageN.png. Images: png/jpg/jpeg/gif/bmp/webp/tif/tiff (no SVG/EMF); videos: mp4/m4v/mov/avi/wmv/mkv/webm/mpg/mpeg.",
+        "type": "string",
+        "pattern": "^[A-Za-z0-9._-]+$"
+      },
+      "kind": {
+        "description": "photo: WebP q78; screenshot/lineart: 8-bit PNG or lossless WebP; video: H.264 MP4 + WebP poster.",
+        "enum": ["photo", "screenshot", "lineart", "video"]
+      },
+      "out": {
+        "description": "Output path: manual/public/images|videos/<section>/<page-stem>/NN-<what>.webp|.png|.mp4",
+        "type": "string",
+        "pattern": "^manual/public/(images|videos)/[a-z0-9][a-z0-9_-]*/[a-z0-9][a-z0-9_-]*/[0-9]{2}-[a-z0-9][a-z0-9-]*\\.(webp|png|mp4)$"
+      },
+      "width": {
+        "description": "Maximum output width in px (never upscaled). Photos and screenshots are capped at 1600, clips at 1280 (720p).",
+        "type": "integer",
+        "minimum": 16,
+        "maximum": 1600
+      },
+      "crop": {
+        "description": "[x0, y0, x1, y1] in source pixels.",
+        "$ref": "#/$defs/box"
+      },
+      "blur": {
+        "description": "Regions to blur strongly (faces, badges, serial labels), [x0, y0, x1, y1] in source pixels.",
+        "type": "array",
+        "items": { "$ref": "#/$defs/box" }
+      },
+      "markers": {
+        "description": "Numbered circles (brand colour #e74236, white number) centred at x, y in source pixels. Numbers must be unique.",
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["n", "x", "y"],
+          "properties": {
+            "n": { "type": "integer", "minimum": 1, "maximum": 99 },
+            "x": { "type": "integer", "minimum": 0 },
+            "y": { "type": "integer", "minimum": 0 }
+          }
+        }
+      },
+      "alt": {
+        "description": "Alt text: one full English sentence (at least 4 words, ends with a full stop).",
+        "type": "string",
+        "minLength": 16,
+        "pattern": "\\S+\\s+\\S+\\s+\\S+\\s+\\S+.*\\.\\s*$"
+      },
+      "trim": {
+        "description": "Clip start and end in seconds (video only, end > start). The result must be 20 s or shorter.",
+        "type": "array",
+        "prefixItems": [{ "type": "number", "minimum": 0 }, { "type": "number", "exclusiveMinimum": 0 }],
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "tier": {
+        "description": "U: user page; S: support-guided page.",
+        "enum": ["U", "S"]
+      },
+      "notes": {
+        "description": "Free text for reviewers (Korean callouts removed, what was blurred, ...).",
+        "type": "string"
+      }
+    },
+    "allOf": [
+      {
+        "if": { "properties": { "kind": { "const": "video" } }, "required": ["kind"] },
+        "then": {
+          "properties": {
+            "out": { "pattern": "^manual/public/videos/.*\\.mp4$" },
+            "media": { "pattern": "\\.([mM][pP]4|[mM]4[vV]|[mM][oO][vV]|[aA][vV][iI]|[wW][mM][vV]|[mM][kK][vV]|[wW][eE][bB][mM]|[mM][pP][gG]|[mM][pP][eE][gG])$" }
+          },
+          "not": { "anyOf": [{ "required": ["crop"] }, { "required": ["blur"] }, { "required": ["markers"] }] }
+        },
+        "else": {
+          "properties": { "media": { "pattern": "\\.([pP][nN][gG]|[jJ][pP][gG]|[jJ][pP][eE][gG]|[gG][iI][fF]|[bB][mM][pP]|[wW][eE][bB][pP]|[tT][iI][fF]|[tT][iI][fF][fF])$" } },
+          "not": { "required": ["trim"] }
+        }
+      },
+      {
+        "if": { "properties": { "kind": { "const": "photo" } }, "required": ["kind"] },
+        "then": { "properties": { "out": { "pattern": "^manual/public/images/.*\\.webp$" } } }
+      },
+      {
+        "if": { "properties": { "kind": { "enum": ["screenshot", "lineart"] } }, "required": ["kind"] },
+        "then": { "properties": { "out": { "pattern": "^manual/public/images/.*\\.(png|webp)$" } } }
+      }
+    ]
+  },
+  "$defs": {
+    "box": {
+      "type": "array",
+      "items": { "type": "integer", "minimum": 0 },
+      "minItems": 4,
+      "maxItems": 4
+    }
+  }
+}
