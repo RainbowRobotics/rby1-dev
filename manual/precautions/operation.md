@@ -15,15 +15,20 @@ When the Control Manager is enabled and the control state is idle (solid blue st
 ## Releasing the Torso Brakes
 
 ::: danger WARNING
-When you release the torso brakes with the brake button on the torso or in the Web UI, the torso is no longer held. Depending on the posture, it can move under gravity, and the robot can lose balance or tip over. This can cause serious injury.
+When you release the torso brakes, the torso is no longer held. Depending on the posture, it can move under gravity, and the robot can lose balance or tip over. This can cause serious injury.
 
-Before you release a torso brake:
+Before you release a torso brake, whichever way you release it:
 - Move the robot to a posture with the upper body above the mobile base, such as the zero pose.
 - Support the torso so that it cannot fall, and keep your body out of its path.
-- Release only the joints you need. In the Web UI **Control Panel**, select them in the **Brake** card and press **RELEASE** (newer Web UI versions ask you to confirm).
-- Operate brakes with the power on and the servos of those joints off. Newer Web UI versions refuse brake commands while those servos are on.
-- When you are done, press **ENGAGE** before you turn the servos on again.
+- Release only the joints you need.
+- When you are done, engage the brakes again before you turn the servos on.
 :::
+
+There are three ways to release a brake. Of the two software paths, only the Web UI checks the servo state before it sends the command.
+
+- **Brake button on the robot.** A physical button on the joint, such as the one on the torso in the photo below. It does not go through the Web UI, so the Web UI checks do not apply.
+- **Web UI.** In the **Control Panel**, select the joints in the **Brake** card and press **RELEASE** or **ENGAGE**. Use it with the power on and the servos of those joints off. In robot software 0.11.x, the Web UI asks you to confirm **RELEASE** and refuses both commands if the servo of any selected joint is on. The 0.10.x Web UI has neither check.
+- **SDK.** `robot.brake_release(name)` and `robot.brake_engage(name)` send the command straight to the joints. `name` is a regular expression that must match the whole joint name: `"torso_.*"` matches all six torso joints, `".*"` matches every joint, and `"torso"` matches none.
 
 <div class="media-grid" style="--cols:2">
 
@@ -40,6 +45,16 @@ Before you release a torso brake:
 </div>
 
 </div>
+
+::: danger WARNING
+The robot software does not check SDK brake commands. It runs `robot.brake_release()` and `robot.brake_engage()` without checking the servo state or the Control Manager state, and a released joint can fall under gravity.
+
+The call returns `True` once the command is sent. It also returns `True` for a name that matches no joint. `True` does not mean that a brake was released.
+
+- Turn off the servos of those joints and support the links before you call `robot.brake_release()`.
+- Check the joint names against `robot.get_robot_info().joint_infos` before you call it.
+- Call `robot.brake_engage()` for the same joints before you turn the servos on again.
+:::
 
 ---
 ## Joints Without a Brake
@@ -76,3 +91,5 @@ When you operate the leader arm, fingers or hands can be caught between its join
 :::
 
 <img :src="$withBase('/images/safety_and_precautions/operations_safety/leader_arm.png')" alt="Three leader arm joints where fingers can be caught, marked with red boxes" class="white-bg" style="width:100%">
+
+Verified against: rby1 core dev 670f086 and v0.11.0 `core/robots/rby1a/robot_hardware.cpp`, `core/robots/rby1m/robot_hardware.cpp`, `core/service/service.cpp`, `rby1-web/rby1-frontend/src/components/ControlComponents/Break.vue`, rby1-sdk v0.10.2 `src/robot.cpp`, `python/robot.cpp`, `include/rby1-sdk/model.h`.
