@@ -337,3 +337,379 @@
     Labels are English as printed on the panel; no faces or serial labels. Marker 1 sits left of the L-ARM BYPASS block
     (block about x 2515-2635, y 240-315), marker 2 right of the R-ARM BYPASS block (about x 2885-2990). Same composite as
     the electrical-backpack-panel entry (hw-electrical-motor-battery.yml), which crops only the line drawing.
+- id: brakes-dual-latch-engaged
+  deck: RBY1_Hardware.pptx
+  deck_sha256: "d4321bab35cf45856b63be816ec45f932cec8552236da2460622d0521eb3cba9"
+  slide: 11
+  media: image16.png
+  kind: lineart
+  out: manual/public/images/hardware/brakes/01-brake-engaged.png
+  width: 600
+  markers:
+    - {n: 1, x: 165, y: 170}   # solenoid (left)
+    - {n: 2, x: 150, y: 440}   # pawl (left, on its pivot)
+    - {n: 3, x: 278, y: 432}   # ratchet (brake ring), light-grey notched ring between the plate arms
+    - {n: 4, x: 440, y: 650}   # brake button (release lever)
+  alt: Front view of a dual-latch brake with the brake on, with markers on a solenoid, a pawl, the ratchet and the brake button.
+  tier: U
+  notes: CAD render labelled "Brake On (Power Off)" on the slide; English slide labels (Solenoid, Pawl, Ratchet, Brake button) replaced by markers 1-4, explained in the page list. Part positions taken from the slide's connector lines on the companion view image14 (the Ratchet connector ends on the notched brake ring under the 4-arm plate, so marker 3 sits on that ring, not on the plate).
+
+- id: brakes-dual-latch-released
+  deck: RBY1_Hardware.pptx
+  deck_sha256: "d4321bab35cf45856b63be816ec45f932cec8552236da2460622d0521eb3cba9"
+  slide: 11
+  media: image13.png
+  kind: lineart
+  out: manual/public/images/hardware/brakes/02-brake-released.png
+  width: 508
+  alt: Front view of the same dual-latch brake with the brake off and the pawls moved out of the ratchet.
+  tier: U
+  notes: CAD render labelled "Brake Off (Power On)" on the slide. No text in the image.
+
+- id: brakes-button-torso-1
+  deck: RBY1_Quick_Start_Guide.pptx
+  deck_sha256: "e769301f0da88539768482db4028db99a302a61dfa3378e6785fcd53929dd729"
+  slide: 28
+  media: image54.jpeg
+  kind: photo
+  out: manual/public/images/hardware/brakes/03-button-torso-1.webp
+  width: 440
+  crop: [800, 200, 3774, 3300]
+  markers:
+    - {n: 1, x: 2054, y: 2603}   # left of the button slot at (2354, 2603), the slide's highlight
+  alt: Lower torso joint seen from floor level, with marker 1 next to the brake release button.
+  tier: U
+  notes: Slide label "torso 1" (read as torso_1, OWNER-CHECK Q11) replaced by marker 1. Cropped to the joint; no faces, badges or serial labels.
+
+- id: brakes-button-torso-2
+  deck: RBY1_Quick_Start_Guide.pptx
+  deck_sha256: "e769301f0da88539768482db4028db99a302a61dfa3378e6785fcd53929dd729"
+  slide: 28
+  media: image56.jpeg
+  kind: photo
+  out: manual/public/images/hardware/brakes/04-button-torso-2.webp
+  width: 440
+  crop: [1650, 400, 4650, 4400]
+  markers:
+    - {n: 2, x: 3090, y: 2576}   # right of the button slot at (2764, 2576)
+  alt: Front of the torso, with marker 2 next to the brake release button at the bottom of the joint housing.
+  tier: U
+  notes: Slide label "torso 2" (read as torso_2, OWNER-CHECK Q11) replaced by marker 2. Crop removes a whiteboard with handwriting on the left and neighbouring robots.
+
+- id: brakes-button-shoulder
+  deck: RBY1_Quick_Start_Guide.pptx
+  deck_sha256: "e769301f0da88539768482db4028db99a302a61dfa3378e6785fcd53929dd729"
+  slide: 27
+  media: image53.jpeg
+  kind: photo
+  out: manual/public/images/hardware/brakes/05-button-shoulder.webp
+  width: 440
+  crop: [1700, 1500, 4400, 4100]
+  markers:
+    - {n: 3, x: 3504, y: 1860}   # just above the button slot on top of the shoulder at (3504, 2070)
+  alt: Shoulder of one arm, with marker 3 next to the brake release button on top of the shoulder.
+  tier: U
+  notes: Slide 29 labels this button "arm 1" (read as right_arm_1 / left_arm_1, OWNER-CHECK Q11). Cropped above the upper arm, so the Velcro strap with the caution label (which sits near the arm 2 button) is not shown; also removes the lab background, another robot and shelves.
+
+- id: brakes-button-elbow
+  deck: RBY1_Quick_Start_Guide.pptx
+  deck_sha256: "e769301f0da88539768482db4028db99a302a61dfa3378e6785fcd53929dd729"
+  slide: 29
+  media: image60.png
+  kind: photo
+  out: manual/public/images/hardware/brakes/06-button-elbow.webp
+  width: 440
+  markers:
+    - {n: 4, x: 1080, y: 1419}   # left of the button slot at (1301, 1419)
+  alt: Elbow of one arm, with marker 4 next to the slot of the brake release button on its side.
+  tier: U
+  notes: Slide label "arm 3" (read as right_arm_3 / left_arm_3, OWNER-CHECK Q11) replaced by marker 4. Out-of-focus shelves in the background only.
+
+- id: brakes-button-head
+  deck: RBY1_Quick_Start_Guide.pptx
+  deck_sha256: "e769301f0da88539768482db4028db99a302a61dfa3378e6785fcd53929dd729"
+  slide: 28
+  media: image55.jpeg
+  kind: photo
+  out: manual/public/images/hardware/brakes/07-button-head.webp
+  width: 440
+  crop: [1855, 2016, 4838, 5806]
+  blur:
+    - [3140, 3470, 3390, 3790]   # QC sticker and board label inside the cover opening
+  markers:
+    - {n: 5, x: 2750, y: 3955}   # below-left of the cover opening around (3101, 3694)
+  alt: Head of a v1.2 robot, with marker 5 next to the opening in the side cover that gives access to the brake release button.
+  tier: U
+  notes: Slide label "head 1" (read as head_1, OWNER-CHECK Q11) replaced by marker 5. Crop removes a laptop screen and a jacket on a chair; the QC sticker inside the opening is blurred.
+
+- id: electrical-backpack-panel
+  deck: RBY1_Hardware.pptx
+  deck_sha256: "d4321bab35cf45856b63be816ec45f932cec8552236da2460622d0521eb3cba9"
+  slide: 27
+  media: image55.png
+  kind: lineart
+  out: manual/public/images/hardware/electrical_part/01-backpack-panel.webp
+  width: 1600
+  crop: [0, 0, 2350, 1721]
+  alt: Backpack panel drawing with the left and right arm bypass terminals, the external power terminals, the user PC ports, the leader arm port, the power and hotspot buttons, the antennas and the E-Stop button.
+  tier: U
+  notes: >-
+    Same source as the existing 6.5 MB images/hardware/electronical_part/backpack.png, which the page no longer
+    references (WP12 can delete it). Cropped to the line drawing; the three product photos on the right are left out.
+    All labels are English as printed on the panel; no faces or serial labels.
+
+- id: mechanical-part-arm-joint-axes
+  deck: RBY1_교육자료_251231.pptx
+  deck_sha256: "d812100087f3c0ec1b460368888d3a37e466a0cc5ff473e5b5a842bb5a413fe4"
+  slide: 20
+  media: image39.png
+  kind: lineart
+  out: manual/public/images/hardware/mechanical_part/01-arm-joint-axes.png
+  width: 1200
+  crop: [290, 0, 1650, 1430]
+  alt: Side and front line drawings of Model A with the joint origins and rotation directions of right_arm_0 to right_arm_6 marked.
+  tier: U
+  notes: Slide "Arm Kinematic Structure in URDF". Crop removes the "URDF" title and the empty right part. Labels are real SDK joint and link names (English); axes checked against model_v1.2.urdf. The DH-parameter slide 21 is deliberately not used.
+
+- id: motor-driver-actuator-parts
+  deck: RBY1_Hardware.pptx
+  deck_sha256: "d4321bab35cf45856b63be816ec45f932cec8552236da2460622d0521eb3cba9"
+  slide: 10
+  media: image12.png
+  kind: lineart
+  out: manual/public/images/hardware/motor_driver/01-actuator-parts.webp
+  width: 1048
+  markers:
+    - {n: 1, x: 184, y: 128}
+    - {n: 2, x: 326, y: 250}
+    - {n: 3, x: 493, y: 171}
+    - {n: 4, x: 583, y: 250}
+    - {n: 5, x: 659, y: 180}
+    - {n: 6, x: 711, y: 262}
+    - {n: 7, x: 757, y: 214}
+    - {n: 8, x: 775, y: 281}
+    - {n: 9, x: 825, y: 178}
+    - {n: 10, x: 860, y: 269}
+    - {n: 11, x: 903, y: 221}
+    - {n: 12, x: 968, y: 310}
+  alt: Exploded view of an RB-Y1 joint actuator with its twelve parts numbered from the harmonic gear on the left to the driver board on the right.
+  tier: U
+  notes: >-
+    Same picture as the existing images/hardware/motor_driver/actuator_system.png (no text in the pixels). The slide's
+    text-box labels are replaced by markers 1-12 at the end points of the slide's leader lines (taken from the slide XML
+    and scaled to the 1048 x 386 source): 1 harmonic gear, 2 housing, 3 BLDC motor stator, 4 rotor magnet, 5 motor cover,
+    6 brake, 7 single-turn absolute encoder, 8 solenoids (2), 9 encoder board, 10 controller frame, 11 gear for the
+    multi-turn encoder, 12 driver board. The numbered list on the page explains them.
+
+- id: overview-model-a
+  deck: RBY1_Hardware.pptx
+  deck_sha256: "d4321bab35cf45856b63be816ec45f932cec8552236da2460622d0521eb3cba9"
+  slide: 5
+  media: image9.png
+  kind: photo
+  out: manual/public/images/hardware/overview/01-model-a.webp
+  width: 800
+  crop: [900, 160, 2910, 3974]
+  alt: RB-Y1 Model A with the two-wheel differential mobile base.
+  tier: U
+  notes: Rendering on a transparent background (flattened onto white). Left image on slide 5, labelled A (Differential Type). No text, faces or serial labels.
+
+- id: overview-model-m
+  deck: RBY1_Hardware.pptx
+  deck_sha256: "d4321bab35cf45856b63be816ec45f932cec8552236da2460622d0521eb3cba9"
+  slide: 5
+  media: image5.png
+  kind: photo
+  out: manual/public/images/hardware/overview/02-model-m.webp
+  width: 800
+  crop: [850, 110, 3090, 3990]
+  alt: RB-Y1 Model M with the box-shaped mecanum mobile base.
+  tier: U
+  notes: Rendering on a transparent background (flattened onto white). Right image on slide 5, labelled M (Mecanum Type); the same media is also on slides 4, 6 and 19.
+
+- id: overview-model-ub
+  deck: RBY1_교육자료_251231.pptx
+  deck_sha256: "d812100087f3c0ec1b460368888d3a37e466a0cc5ff473e5b5a842bb5a413fe4"
+  slide: 9
+  media: image18.png
+  kind: photo
+  out: manual/public/images/hardware/overview/03-model-ub.webp
+  alt: RB-Y1 Model UB, the upper body without a mobile base, in a simulator view.
+  tier: U
+  notes: Small simulator rendering (347 x 592, not upscaled); the 2026-07 hardware deck has no Model UB image. Grey background and thin axis lines are part of the source. Leftmost image on slide 9 (labelled UB). The page caption says "simulator view"; a studio render of Model UB should be requested from the hardware owner to replace it.
+
+- id: overview-main-components
+  deck: RBY1_Hardware.pptx
+  deck_sha256: "d4321bab35cf45856b63be816ec45f932cec8552236da2460622d0521eb3cba9"
+  slide: 4
+  media: image5.png
+  kind: photo
+  out: manual/public/images/hardware/overview/04-main-components.webp
+  width: 520
+  crop: [800, 60, 3100, 3960]
+  markers:
+    - {n: 1, x: 1900, y: 150}
+    - {n: 2, x: 2300, y: 1850}
+    - {n: 3, x: 2350, y: 450}
+    - {n: 4, x: 1880, y: 2000}
+    - {n: 5, x: 1500, y: 3250}
+  alt: Model M with numbered markers on the head, an arm, the backpack, the torso and the mobile base.
+  tier: U
+  notes: Slide 4 "Main Component and Structure" (side view of Model M on a transparent background, flattened onto white). The slide labels (Head, Right Arm, Left Arm, Torso, Body, Backpack, Mobile Base) are replaced by markers 1 head (above it), 2 arm, 3 backpack, 4 torso, 5 mobile base, explained in a numbered list on the page. "Body" on the slide is a frame around everything above the mobile base, so it gets no marker. Same media as overview-model-m (slides 4, 5, 6 and 19). Shows the v1.0/v1.1 head; the page says so. No text, faces or serial labels.
+
+- id: tool-flange-wrist-v1-2
+  deck: RBY1_Hardware.pptx
+  deck_sha256: "d4321bab35cf45856b63be816ec45f932cec8552236da2460622d0521eb3cba9"
+  slide: 16
+  media: image30.png
+  kind: photo
+  out: manual/public/images/hardware/tool-flange/01-wrist-v1-2.webp
+  width: 1000
+  crop: [0, 180, 1000, 640]
+  markers:
+    - {n: 1, x: 605, y: 405}
+    - {n: 2, x: 450, y: 470}
+    - {n: 3, x: 740, y: 500}
+    - {n: 4, x: 645, y: 255}
+  alt: Wrist of a v1.2 arm with markers on the Direct Teaching Button, the tool flange with the integrated F/T sensor, the gripper and the gripper cable.
+  tier: U
+  notes: >-
+    Slide 16 shows this photo rotated 90 degrees and labelled "1.2"; the source is used unrotated.
+    The slide callouts (Direct Teaching Button, Gripper connector) are replaced by markers 1-4; marker 1 sits right of
+    the button, whose position was derived from the slide's arrow end point (source ~561,404). The English "CAUTION Collision" sticker stays.
+    Transparent background (RGBA); no faces or serial labels.
+
+- id: tool-flange-wrist-v1-3
+  deck: RBY1_Hardware.pptx
+  deck_sha256: "d4321bab35cf45856b63be816ec45f932cec8552236da2460622d0521eb3cba9"
+  slide: 16
+  media: image29.png
+  kind: photo
+  out: manual/public/images/hardware/tool-flange/02-wrist-v1-3.webp
+  width: 1000
+  crop: [0, 230, 1000, 620]
+  markers:
+    - {n: 1, x: 590, y: 405}
+    - {n: 2, x: 735, y: 480}
+  alt: Wrist of a Model M v1.3 arm with markers on the Direct Teaching Button and the integrated end effector.
+  tier: U
+  notes: >-
+    Slide 16 shows this photo rotated 90 degrees and labelled "1.3"; the source is used unrotated.
+    Marker 1 sits left of the button; the button matches the end point of the slide's Direct Teaching Button arrow (source ~643,423).
+    The crop removes unrelated robot parts at the bottom of the source (y > 620). No faces or serial labels.
+
+- id: tool-flange-mounting-drawing
+  deck: RBY1_Hardware.pptx
+  deck_sha256: "d4321bab35cf45856b63be816ec45f932cec8552236da2460622d0521eb3cba9"
+  slide: 28
+  media: image59.png
+  kind: lineart
+  out: manual/public/images/hardware/tool-flange/03-mounting-drawing.webp
+  width: 1092
+  crop: [0, 0, 1092, 651]
+  alt: Drawing of the tool flange showing Connector A and Connector B, the mounting face with the hole pattern, and the Teaching Button.
+  tier: U
+  notes: >-
+    English-only mechanical drawing (slide 28, labelled "1.2 Version" on the slide). The crop keeps the three views and
+    drops the pin tables on the right (x > 1095), which the page gives as Markdown tables. Replaces the old
+    images/hardware/electronical_part/connection-info.png, which the page no longer uses. Validity for v1.0/v1.1 is OWNER-CHECK(Q24).
+
+- id: gripper-dimensions
+  deck: RBY1_Hardware.pptx
+  deck_sha256: "d4321bab35cf45856b63be816ec45f932cec8552236da2460622d0521eb3cba9"
+  slide: 30
+  media: image60.png
+  kind: lineart
+  out: manual/public/images/options/gripper/01-dimensions.png
+  width: 1025
+  crop: [0, 0, 1025, 915]
+  alt: "Dimension drawing of the gripper: top, front, side and bottom views (one bottom view without fingers), and section A-A of the finger mounting holes."
+  tier: U
+  notes: Crop drops the right panel (open/closed views; the 100 x 60.5 mm work range is in the page text) and the title block, which holds employee names; also drops the yellow slide line at the bottom. Replaces the old rby_gripper_info.png on the page. Test build 26 KB.
+
+- id: gripper-short-bar
+  deck: RBY1_Quick_Start_Guide.pptx
+  deck_sha256: "e769301f0da88539768482db4028db99a302a61dfa3378e6785fcd53929dd729"
+  slide: 7
+  media: image19.png
+  kind: photo
+  out: manual/public/images/options/gripper/02-short-bar.webp
+  width: 400
+  alt: Two gripper short bars, green 8-pin terminal plugs, each with two white jumper wires.
+  tier: U
+  notes: Integrator copy for gripper.md (the same media is selected by the unboxing key on another branch; dedupe when both are merged). No text, faces or serial labels.
+
+- id: gripper-short-bars-mounted
+  deck: RBY1_Hardware.pptx
+  deck_sha256: "d4321bab35cf45856b63be816ec45f932cec8552236da2460622d0521eb3cba9"
+  slide: 27
+  media: image55.png
+  kind: photo
+  out: manual/public/images/options/gripper/03-short-bars-mounted.webp
+  width: 825
+  crop: [2354, 130, 3179, 679]
+  markers:
+    - {n: 1, x: 3020, y: 275}   # right of the R-ARM BYPASS block
+    - {n: 2, x: 2490, y: 275}   # left of the L-ARM BYPASS block
+  alt: Backpack panel with one short bar plugged into the R-ARM BYPASS terminal block, marked 1, and one into the L-ARM BYPASS terminal block, marked 2.
+  tier: U
+  notes: Integrator copy for gripper.md with the page's numbering (1 = R-ARM, 2 = L-ARM); the unboxing key on another branch numbers the same crop the other way round. Panel labels are English as printed.
+
+- id: hardware-versions-wrist-v1-2
+  deck: RBY1_Hardware.pptx
+  deck_sha256: "d4321bab35cf45856b63be816ec45f932cec8552236da2460622d0521eb3cba9"
+  slide: 6
+  media: image5.png
+  kind: photo
+  out: manual/public/images/sdk/hardware-versions/01-wrist-v1-2.webp
+  crop: [2120, 1600, 2540, 2440]
+  alt: Left wrist of a robot before v1.3, with the yaw, pitch, yaw joints ending in the tool flange, without a gripper.
+  tier: U
+  notes: Same crop box as the v1.3 entry so the pair lines up. Crop starts at the end of the forearm so the wrist fills the 420 px high media-grid cell; the tool flange is complete. The arm shown is the robot's left arm. The render has the v1.0/v1.1 head, so the page caption says v1.0 - v1.2 (same wrist joints).
+
+- id: hardware-versions-wrist-v1-3
+  deck: RBY1_Hardware.pptx
+  deck_sha256: "d4321bab35cf45856b63be816ec45f932cec8552236da2460622d0521eb3cba9"
+  slide: 6
+  media: image10.png
+  kind: photo
+  out: manual/public/images/sdk/hardware-versions/02-wrist-v1-3.webp
+  crop: [2120, 1600, 2540, 2440]
+  alt: Left wrist of a Model M v1.3 robot with the yaw, pitch, roll joints and the gripper integrated in the wrist.
+  tier: U
+  notes: Slide 6 "1.3 wrist joint". Same crop box as the v1.2 entry; the gripper fingertips end at about y=2430, the dark shape at the bottom edge is the mobile base.
+
+- id: hardware-versions-wrist-length
+  deck: RBY1_교육자료_251231.pptx
+  deck_sha256: "d812100087f3c0ec1b460368888d3a37e466a0cc5ff473e5b5a842bb5a413fe4"
+  slide: 12
+  media: image22.png
+  kind: lineart
+  out: manual/public/images/sdk/hardware-versions/03-wrist-length.webp
+  crop: [40, 0, 970, 560]
+  alt: Line drawings of the arm end with dimensions from the wrist pitch axis, 108.7 mm bare, 195.4 mm with gripper, 227.8 mm with separate F/T sensor and gripper, 201.1 mm with integrated F/T sensor and gripper.
+  tier: U
+  notes: White CAD lines on black; English labels only. Crop drops the full-robot drawing on the right. The 108.7 mm value matches the tool_right offset of model_v1.0.urdf.
+
+- id: hardware-versions-head-v1-0
+  deck: RBY1_교육자료_251231.pptx
+  deck_sha256: "d812100087f3c0ec1b460368888d3a37e466a0cc5ff473e5b5a842bb5a413fe4"
+  slide: 13
+  media: image26.png
+  kind: photo
+  out: manual/public/images/sdk/hardware-versions/04-head-v1-0.webp
+  crop: [181, 139, 1156, 693]
+  alt: Top of the body of a v1.0 robot with the small Dynamixel pan-tilt head.
+  tier: U
+  notes: CAD screenshot. The crop (the slide's own crop) removes the CAD view cube with Korean labels, the toolbar and the axis triad.
+
+- id: hardware-versions-head-v1-2
+  deck: RBY1_교육자료_251231.pptx
+  deck_sha256: "d812100087f3c0ec1b460368888d3a37e466a0cc5ff473e5b5a842bb5a413fe4"
+  slide: 13
+  media: image25.png
+  kind: photo
+  out: manual/public/images/sdk/hardware-versions/05-head-v1-2.webp
+  alt: Top of the body of a v1.2 robot with the reducer-driven head and a stereo camera on its bracket.
+  tier: U
+  notes: CAD rendering, no text. The camera on the bracket is the optional one (owner question Q14 for its model).

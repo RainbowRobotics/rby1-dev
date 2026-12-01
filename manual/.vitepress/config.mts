@@ -102,8 +102,10 @@ const manual: Item[] = [
     page('Overview', 'hardware/index'),
     page('Overview & Specifications', 'hardware/overview'),
     page('Mechanical Part', 'hardware/mechanical_part'),
+    page('Brakes', 'hardware/brakes'),
     page('Motor Driver', 'hardware/motor_driver'),
     page('Electrical Part', 'hardware/electrical_part'),
+    page('Tool Flange & F/T Sensor', 'hardware/tool-flange'),
     page('Battery', 'hardware/battery'),
   ]),
   group('Options', [

@@ -8,9 +8,13 @@ Specifications and components of RB-Y1 (Model A, Model M and Model UB) and its o
 
 - [**Mechanical Part**](mechanical_part.md)<br>Actuators, gears and torque ratings.
 
+- [**Brakes**](brakes.md)<br>Joint brakes and how to release them by button, Web UI or SDK.
+
 - [**Motor Driver**](motor_driver.md)<br>Actuator sizes and ratings per joint.
 
 - [**Electrical Part**](electrical_part.md)<br>Power system, robot PC (RPC), user PC (UPC), E-Stop and CAN.
+
+- [**Tool Flange & F/T Sensor**](tool-flange.md)<br>Tool flange connectors, tool power output, Direct Teaching Button and wrist F/T sensor.
 
 - [**Battery**](battery.md)<br>Battery and charger.
 
