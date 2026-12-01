@@ -147,14 +147,23 @@ Back up the rules file before you change it.
    sudo nano /etc/udev/rules.d/99-u2d2.rules
    ```
 
-3. **The file looks like this**. Keep the serial numbers and the link names that are already in your file. Older UPC images use `rby1_master_arm` instead of `rby1_leader_arm`.
+3. **The file looks like this**. This is the file in the factory UPC image (the image with SDK 0.10.0). Each line already has `MODE` and `RUN`. But the serial numbers are placeholders (`your_serial_number`), so neither link is created until you put in the real serial numbers. The file also names the leader arm link `rby1_master_arm`. If your file already has real serial numbers, keep them.
 
    ```bash
-   SUBSYSTEM=="tty", ATTRS{serial}=="your_serial_number", SYMLINK+="rby1_gripper"
-   SUBSYSTEM=="tty", ATTRS{serial}=="your_serial_number", SYMLINK+="rby1_leader_arm"
+   SUBSYSTEM=="tty", ATTRS{serial}=="your_serial_number", SYMLINK+="rby1_gripper", MODE="0666", RUN+="/bin/chmod 666 /sys/bus/usb-serial/devices/%k/latency_timer"
+   SUBSYSTEM=="tty", ATTRS{serial}=="your_serial_number", SYMLINK+="rby1_master_arm", MODE="0666", RUN+="/bin/chmod 666 /sys/bus/usb-serial/devices/%k/latency_timer"
    ```
 
-4. **Add `MODE` and `RUN` to each line** to allow access without `sudo`:
+   To find the serial number of a U2D2 adapter, check one device at a time:
+
+   ```bash
+   udevadm info -a /dev/ttyUSB0 | grep '{serial}'
+   udevadm info -a /dev/ttyUSB1 | grep '{serial}'
+   ```
+
+   The first `ATTRS{serial}` line of each command is the serial number of that adapter. Usually, `/dev/ttyUSB0` is the gripper.
+
+4. **Set the serial numbers, and check that each line has `MODE` and `RUN`** to allow access without `sudo`. The factory image already has them. Add them if they are missing. Replace `your_serial_number` with the serial number of each adapter. You can keep the link name `rby1_master_arm` or change it to `rby1_leader_arm`. The SDK finds either name, but it prints a warning when it uses `rby1_master_arm`.
 
    ```bash
    SUBSYSTEM=="tty", ATTRS{serial}=="your_serial_number", SYMLINK+="rby1_gripper", MODE="0666", RUN+="/bin/chmod 666 /sys/bus/usb-serial/devices/%k/latency_timer"
@@ -184,4 +193,4 @@ Back up the rules file before you change it.
    sudo udevadm trigger
    ```
 
-Verified against: rby1-sdk v0.10.2 `protos/rb/api/whole_body_command.proto`, `python/robot_command_builder.cpp`, `python/robot.cpp` (`send_command`, `create_command_stream`, `start_state_update`), `include/rby1-sdk/upc/device.h`, `examples/python/31_multi_controls.py`, `37_mobile_test.py`, `35_leader_arm_teleop_with_monitor.py`; robot core `core/control/control_manager.cpp` (`SetControl`, priority clamp and joint mask check), `core/control/control_manager.h` (`kDummyControlPriority`).
+Verified against: rby1-sdk v0.10.2 `protos/rb/api/whole_body_command.proto`, `python/robot_command_builder.cpp`, `python/robot.cpp` (`send_command`, `create_command_stream`, `start_state_update`), `include/rby1-sdk/upc/device.h`, `examples/python/31_multi_controls.py`, `37_mobile_test.py`, `35_leader_arm_teleop_with_monitor.py`; rby1-sdk v0.10.2 `src/upc/device.cpp` (`ResolveLeaderArmDeviceName`); robot core `core/control/control_manager.cpp` (`SetControl`, priority clamp and joint mask check), `core/control/control_manager.h` (`kDummyControlPriority`).
