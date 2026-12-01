@@ -1,6 +1,10 @@
 # Battery
 
-RB-Y1 runs on a lithium-ion battery pack. The battery pack depends on the robot model (see [Battery Pack Specifications](#battery-pack-specifications)).
+RB-Y1 runs on a lithium-ion battery pack in the mobile base. This page covers the charger, charging, typical charging and running times, and the battery pack of each model.
+
+::: info Applies to
+Model A and Model M. This manual does not describe the Model UB power supply.
+:::
 
 ::: warning CAUTION
 - Disconnect the charger before you drive the mobile base (see [Disconnect the Charger Before Driving the Mobile Base](../precautions/power_and_battery.md#disconnect-the-charger-before-driving-the-mobile-base)).
@@ -63,14 +67,29 @@ The charger drawing is shown below.
 ## Charge the Battery
 
 1. Stop the mobile base. Do not drive it while the charger is connected.
-2. Connect the charger plug to the charging port on the mobile base (see [Connect the Charger](../getting-started/unboxing.md#connect-the-charger)), and connect the charger to AC power. The robot can stay powered on while it charges.
+2. Connect the charger plug to the charging port on the mobile base (see [Connect the Charger](../getting-started/unboxing.md#connect-the-charger)), and connect the charger to AC power.
 3. Check the battery level on the Web UI **Dashboard**, or read `battery_state.level_percent` (and `voltage`, `current`) from the robot state in the SDK.
 4. Disconnect the charger before you drive the mobile base again.
 
+The robot can stay powered on and can be used while it charges.
+
 The charger first charges with a constant current and then holds the voltage (see [Charging Curve](#charging-curve)).
 
+### Charging and Running Times
+
+These are typical values. The real times depend on the battery age, the temperature and what the robot does.
+
+| Value | Typical |
+| --- | --- |
+| Full charge, Model A | About 2.5 h |
+| Full charge, Model M | About 5 h |
+| Standby on a full charge (powered on, not moving) | Up to about 9 h |
+| Operation on a full charge (during demo motion) | Up to about 4 h |
+
+<!-- OWNER-CHECK(Q6): confirm the charge times (A 2.5 h, M 5 h), the standby and operation times with their test conditions, and for which model(s) the 9 h / 4 h figures hold -->
+
 ::: info Not listed in this manual
-This manual does not list the battery operating and storage temperatures, the charging time, or how the charger shows a full charge. Contact the support team (<a href="mailto:rby.support@rainbow-robotics.com" target="_blank" rel="noopener noreferrer">rby.support@rainbow-robotics.com</a>) for these values.
+This manual does not list the battery operating and storage temperatures, or how the charger shows a full charge. Contact the support team (<a href="mailto:rby.support@rainbow-robotics.com" target="_blank" rel="noopener noreferrer">rby.support@rainbow-robotics.com</a>) for these values.
 :::
 
 ## Battery Pack Specifications
@@ -93,6 +112,8 @@ The battery pack depends on the robot model. The capacity in Wh is based on the 
 | `Capacity` | 25Ah, 1,250Wh |
 | `Cycle Life` | Approx. 5,000 cycles based on the LV series (may vary depending on usage conditions) |
 
+<!-- OWNER-CHECK(Q6): Model A capacity 1,250 Wh (2026-07 deck) or 1,270 Wh (2025-12 deck) -->
+
 ---
 ### Model M Battery
 
@@ -108,3 +129,5 @@ The battery pack depends on the robot model. The capacity in Wh is based on the 
 | `Voltage` | Marked 50V / Nominal 51.7V |
 | `Capacity` | 50Ah, 2,500Wh |
 | `Cycle Life` | Approx. 5,000 cycles based on the LV series (may vary depending on usage conditions) |
+
+Verified against: rby1-sdk v0.10.2 `protos/rb/api/robot_state.proto` (`BatteryState` voltage, current, level_percent); rby1 core 670f086 `core/robots/rby1a/robot_hardware.cpp` (battery voltage and current from the PDU, level from `battery_config`). Charging and running times from the RB-Y1 hardware training deck (2026-07), slide 8.

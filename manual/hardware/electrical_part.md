@@ -1,14 +1,21 @@
 # Electrical Part
 
+How RB-Y1 distributes power, how the E-Stop cuts it, and how the robot PC talks to the joints over CAN and LAN. You do not need to open the robot for normal use; this page explains what is inside.
+
+::: info Applies to
+Model A and Model M, hardware v1.0 to v1.3. The CAN channel layout also applies to Model UB. This manual does not describe the Model UB power system.
+To check the model and version of your robot, see [Hardware Versions](../sdk/models/hardware-versions.md).
+:::
+
 ## Power System
 
-<img :src="$withBase('/images/hardware/electronical_part/power-system1.png')" alt="Power flow: battery or external power source in the mobile base, up to the body and down both arms" class="center white-bg" style="width:200px">
+<img :src="$withBase('/images/hardware/electronical_part/power-system1.png')" alt="Power flows from the battery in the mobile base up through the torso to the body and down both arms." class="center white-bg" style="width:200px">
 
 ### Input Source
 
-- The system operates using either a **battery** or an **external power source (SMPS)**.
-- If you use an **SMPS** (Switched-Mode Power Supply) instead of the battery, put a **back-EMF** protection device between the SMPS and the robot. Motors that slow down feed energy back into the supply, and the voltage spikes can damage the SMPS or the robot.
-- This manual does not specify the protection device or the SMPS rating. Contact the support team before you connect an SMPS.
+- RB-Y1 runs on its battery (see [Battery](battery.md)). The battery connects to the PDU through an XT60 inlet.
+- Do not power the robot from another DC supply (for example an SMPS) instead of the battery unless the support team has approved it for your robot. <!-- OWNER-CHECK(Q7): is SMPS input still supported, and with which back-EMF protection device and supply rating -->
+- A motor that slows down feeds energy back into the supply. Without a **back-EMF** protection device, the voltage spikes can damage the supply or the robot.
 
 ### Power Distribution
 
@@ -16,9 +23,42 @@
 - From there, power goes to each part of the body.
 - The internal routing also protects the cables.
 
+### Supply Voltages
+
+The PDU (Power Distribution Unit) converts the battery voltage with five DC-DC converters and switches the outputs below.
+
+```mermaid
+graph LR
+    BAT["Battery"] --> PDU["PDU<br/>5 DC-DC converters"]
+    PDU -->|"12 V"| RPC["Robot PC (RPC)"]
+    PDU -->|"19 V"| UPC["User PC (UPC)"]
+    PDU -->|"5v, 12v, 24v rails"| EXT["Backpack EXT POWER outputs"]
+    PDU -->|"12v rail"| LEAD["Leader arm (option)"]
+    PDU -->|"48v rail"| SCB["SCB (some robots)"]
+    SCB --> TB["Terminal board<br/>4 fuses, 15 A each"]
+    PDU -.->|"48v rail, robots without SCB"| TB
+    TB --> RA["Right arm"]
+    TB --> LA["Left arm"]
+    TB --> TO["Torso"]
+    TB --> WH["Wheels"]
+```
+
+| Output | Feeds | Turned on and off by |
+| --- | --- | --- |
+| 12 V | Robot PC (RPC) | The RPC power button on the backpack |
+| 19 V | User PC (UPC) | The UPC power button on the backpack |
+| `5v`, `12v`, `24v` power rails | The EXT POWER outputs on the backpack (see [Backpack](#backpack)). The `12v` rail also feeds the [leader arm](../options/leader_arm.md) through the **U-PC M/ARM** port. | The Web UI **Powers** card, or `power_on()` / `power_off()` in the SDK |
+| `48v` power rail | The joints, through the SCB (if fitted) and the terminal board | The Web UI **Powers** card or the SDK; the E-Stop cuts it in hardware |
+
+<!-- OWNER-CHECK(Q8): confirm that the backpack EXT POWER 5 V / 12 V / 24 V outputs are switched by the 5v / 12v / 24v power rails -->
+
+The RPC and UPC supplies are not power rails. The Web UI and the SDK cannot turn them off, and the E-Stop does not cut them.
+By default a Major Fault turns off every power rail, including the EXT POWER outputs and the leader arm supply (parameter `major_fault_power_off_target`).
+Turning a power rail on or off while the Control Manager is enabled causes a Major Fault (see [Disable the Control Manager Before Changing the Power State](../precautions/power_and_battery.md#disable-the-control-manager-before-changing-the-power-state)).
+
 ### Shutdown Methods
 
-How the E-Stop works depends on whether the robot has a Safety Control Board (SCB). The SCB is installed only in KC-certified v1.2 robots. For the SCB version, see [Shutdown Methods (SCB Installed)](#shutdown-methods-scb-installed).
+How the E-Stop works depends on whether the robot has a Safety Control Board (SCB). For robots with an SCB, see [Shutdown Methods (SCB Installed)](#shutdown-methods-scb-installed).
 
 #### Robots without SCB
 
@@ -27,39 +67,37 @@ How the E-Stop works depends on whether the robot has a Safety Control Board (SC
    - Keep it within reach while the robot operates.
 
 - **Remote E-Stop** (wireless remote controller)
-   - Works like the E-Stop button.
+   - Works like the E-Stop button. Use button 1. <!-- OWNER-CHECK(Q23): confirm which Remote E-Stop button cuts the 48 V power and how it is marked -->
 
-::: warning Important
+::: info Note
 Both the E-Stop button (EMO) and the Remote E-Stop cut off the 48 V power from the PDU to the terminal board, which feeds the joints. This is a hardware-level shutdown.
 The robot PC (RPC) keeps running, so the Web UI and the SDK stay connected and report the E-Stop as pressed.
+The **ESTOP** button in the Web UI is not one of these. It is a software stop that needs the network connection (see [The Web UI Stop Buttons Are Not an E-Stop](../precautions/control_and_system.md#the-web-ui-stop-buttons-are-not-an-e-stop)).
 :::
 
-::: warning Joints without brakes
+::: warning CAUTION
 When the 48 V power is cut, the brakes engage on the torso and arm joints that have brakes.
 `right_arm_6`, `left_arm_6` and the wheels have no brakes. On v1.0 and v1.1, `head_0` and `head_1` also have no brakes.
 These joints can move under load after an E-Stop: the wrists and the head can turn, and the mobile base can roll on a slope.
 See [E-Stop Basics](../getting-started/estop-basics.md#what-happens-when-the-estop-is-pressed).
 :::
 
-::: warning Caution
+::: info NOTICE
 You can also disconnect the input power behind the front cover (see [Disconnect the Battery for Long-Term Storage](../precautions/power_and_battery.md#disconnect-the-battery-for-long-term-storage)).
 Use this for packing or long-term storage.
 It cuts all power at once. Shut down in the normal order first (see [Shutdown Order](../precautions/power_and_battery.md#shutdown-order)).
 :::
 
-<img :src="$withBase('/images/hardware/electronical_part/power_system2.png')" alt="Power wiring without SCB: 48-55 V DC source, XT60-M inlet, power cable in the leg, PDU with FET switch, terminal board, then the arm, torso and wheel joints" class="center rounded-img" style="width:600px">
-
 ### Power System (SCB Installed)
 
-::: warning Important
-SCB (Safety Control Board) is installed only in KC-certified version 1.2 robots.
-:::
+Some RB-Y1 robots have a Safety Control Board (SCB) between the PDU and the terminal board. <!-- OWNER-CHECK(Q7): which robot versions and regions ship with an SCB, and how a customer can tell -->
+The SCB handles the safety-related power control, including the E-Stop button.
 
 The robot power system is structured as follows:
 
 - **Battery → PDU → SCB → Terminal Board → Each Module**
 
-The SCB is responsible for safety-related power control, including emergency stop handling.
+The robot software detects the SCB by itself. When an SCB is present, the robot software reads the E-Stop state from the SCB and engages the brakes when the E-Stop is pressed.
 
 <img :src="$withBase('/images/hardware/electronical_part/power_system3.png')" alt="Power path with SCB: main battery, PDU, SCB, terminal board, then the joints; the EMO connects to the SCB and the remote receiver to the PDU" class="center rounded-img" style="width:600px">
 
@@ -78,21 +116,38 @@ The SCB is responsible for safety-related power control, including emergency sto
 - **Remote E-Stop** (wireless remote controller)
    - A wireless emergency stop that works like the E-Stop button.
    - Use it when you are away from the robot.
-   - When button 1 on the Remote E-Stop is pressed:
+   - When button 1 on the Remote E-Stop is pressed: <!-- OWNER-CHECK(Q23): same as the Remote E-Stop button above -->
       - The receiver receives and validates the signal.
       - The PDU cuts the 48 V power supplied to the SCB.
       - As a result, the joints behind the SCB and the terminal board lose their 48 V power. The robot PC (RPC) keeps running.
 
 <img :src="$withBase('/images/hardware/electronical_part/remote_control_shutdown.png')" alt="Remote E-Stop shutdown with SCB: the PDU cuts the 48 V supply to the SCB" class="center rounded-img" style="width:600px">
 
+### E-Stop State and the Remote Receiver
+
+- The receiver of the Remote E-Stop is inside the backpack and connects to the PDU (the PDU connector is labelled REMOCON).
+- The robot reports one E-Stop state: the **EMO** card on the Web UI **Dashboard**, and `emo_states` in the SDK robot state. It does not tell which E-Stop was pressed.
+- Without an SCB, the state comes from the PDU.
+- With an SCB, the state comes from the SCB. A Remote E-Stop press may then not show on the **EMO** card. It can show only as the `48v` power rail turning off. <!-- OWNER-CHECK(Q7): does the SCB report a Remote E-Stop press in its E-Stop state, and does the PDU report it on robots without an SCB -->
+- After any work inside the backpack, test the E-Stop button and the Remote E-Stop before you use the robot. Turn the 48 V power on, press each E-Stop in turn, and check that the 48 V power goes off. Then release it and recover (see [Recovering after an E-Stop](../getting-started/estop-basics.md#recovering-after-an-estop)).
+
 ---
 ### Backpack
 
 The backpack holds the robot's control unit and its external connections.
 
-- **External power**: 24 V, 12 V and 5 V outputs, 8 A each. Bypass ports connect the tool flange to the control unit.
-- **User PC (UPC) ports**: 2 USB, 2 Ethernet and 1 HDMI. The two Ethernet ports have different speeds: the UPC port supports **10 Gbps** and the other port **1 Gbps**.
-- **Controls**: the antennas, the power buttons and the E-Stop button (EMO).
+<img :src="$withBase('/images/hardware/electrical_part/01-backpack-panel.webp')" alt="Backpack panel drawing with the left and right arm bypass terminals, the external power terminals, the user PC ports, the leader arm port, the power and hotspot buttons, the antennas and the E-Stop button." class="center white-bg" style="width:800px">
+
+- **Terminal blocks** on top of the panel:
+  - **L-ARM BYPASS**: the bypass lines `BP0` to `BP5` of the left tool flange, and `UPC DP` / `UPC DN`.
+  - **R-ARM BYPASS**: the same for the right tool flange.
+  - **EXT POWER**: `+5V`, `+12V` and `+24V` outputs, each with a `GND` terminal.
+- **User PC (UPC) ports**: 1 HDMI port, 2 USB 3.2 ports and 2 Ethernet ports (one 1 Gbit/s, one 10 Gbit/s), all connected to the UPC. <!-- OWNER-CHECK(Q8): which Ethernet jack is 10 GbE and which 1 GbE, which NIC is the internal RPC link, which port the GMSL kit removes, and what the UPC DP / UPC DN terminals carry -->
+- **U-PC M/ARM** port: the MOCO cable port for the leader arm (see [Leader Arm](../options/leader_arm.md)).
+- **Buttons**: **R-PC ON/OFF** (robot PC power), **U-PC ON/OFF** (user PC power) and **R-PC HOTSPOT** (turns on the RPC hotspot Wi-Fi).
+- **E-Stop button (EMO)** on the side, and two **antennas**.
+
+For the tool flange end of the bypass lines, see [Tool Flange Connection](#tool-flange-connection).
 
 #### External Power Specifications
 
@@ -102,7 +157,7 @@ The backpack holds the robot's control unit and its external connections.
 | 12V     |	8A               |
 | 5V      |	8A               |
 
-<img :src="$withBase('/images/hardware/electronical_part/backpack.png')" alt="Backpack with external power outputs, UPC ports, antennas, power buttons and E-Stop button" class="center white-bg" style="width:600px">
+<!-- OWNER-CHECK(Q8): is 8 A the limit of each EXT POWER output or of all three together -->
 
 The robot's body is designed to distribute power and communication to each critical module for smooth operation.
 
@@ -126,18 +181,23 @@ The robot's body is designed to distribute power and communication to each criti
 <img :src="$withBase('/images/hardware/electronical_part/rpc-upc.png')" alt="User PC (Jetson AGX Orin) and robot PC (UP Xtreme i12)" class="center white-bg" style="width:600px">
 
 #### Robot PC (RPC)
-The RPC (UP Xtreme i12) gets its power from a DC-DC converter in the PDU. Its power switch is on the top of the robot. A 4-channel M.2 CAN module in the RPC connects it to the joints (see [Communication System Overview [CAN]](#communication-system-overview-can)).
+The RPC (UP Xtreme i12) gets 12 V from a DC-DC converter in the PDU. Its power button (**R-PC ON/OFF**) is on the backpack panel. A 4-channel M.2 CAN module in the RPC connects it to the joints (see [Communication System Overview [CAN]](#communication-system-overview-can)).
 
 #### User PC (UPC)
-The UPC (Jetson AGX Orin) can be replaced with another PC if necessary. It also gets its power from a DC-DC converter in the PDU. Its power switch is on the top of the body. The UPC controls the gripper; connect the communication module that matches your gripper (see [Gripper](../options/gripper.md)).
+The UPC (Jetson AGX Orin) can be replaced with another PC if necessary. It gets 19 V from a DC-DC converter in the PDU. Its power button (**U-PC ON/OFF**) is on the backpack panel. The UPC controls the gripper; connect the communication module that matches your gripper (see [Gripper](../options/gripper.md)).
 
 ---
 ### PDU (Power Distribution Unit)
 
-The PDU has around 20 connectors, and incorrect wiring can lead to operational issues. Special caution is necessary when handling the PDU, particularly around its DC-DC converters, as they can become very hot during operation.
+The PDU sits inside the backpack. It switches the power rails, holds the five DC-DC converters that supply the RPC, the UPC and the power rails, and reports the battery voltage and current, the power rail states and the E-Stop state to the robot software over CAN (`can3`).
 
-::: warning Important
-Be cautious not to touch the DC-DC converters while the power is on, as they can become hot.
+The PDU has about 20 connectors. Incorrect wiring can make the robot malfunction. Do not disconnect or rewire PDU connectors; PDU work is done by Rainbow Robotics service.
+
+::: warning CAUTION
+The DC-DC converters on the PDU get hot during operation and can burn your skin.
+
+- Do not touch the DC-DC converters while the power is on.
+- After power off, let them cool down before you work near the PDU.
 :::
 
 <img :src="$withBase('/images/hardware/electronical_part/pdu.png')" alt="Power Distribution Unit (PDU) board" class="center rounded-img" style="width:400px">
@@ -145,16 +205,23 @@ Be cautious not to touch the DC-DC converters while the power is on, as they can
 ---
 ### Terminal Board and Fuse Information
 
-The Terminal Board inside the robot contains four fuses:
+The terminal board passes the 48 V power and the CAN lines on to the four joint groups. Each group has its own fuse, so the board holds four fuses:
 
-- Fuse types: 5x20mm
-- Ratings: 15A fuses
+- Fuse type: 5 × 20 mm
+- Rating: 15 A, the same for all four fuses
 
-Replace a fuse only with one of the same type and rating.
+The legend printed on the board shows which fuse protects which group:
 
-<img :src="$withBase('/images/hardware/electronical_part/terminal-fuse.png')" alt="Fuses on the terminal board" class="center white-bg" style="width:400px">
+| Board label | Joint group |
+| --- | --- |
+| R-ARM | Right arm |
+| L-ARM | Left arm |
+| LEG | Torso (`torso_0` to `torso_5`) |
+| WHEEL | Wheels |
 
-<img :src="$withBase('/images/hardware/electronical_part/terminal_board.png')" alt="Terminal board" class="center white-bg" style="width:400px">
+Fuse replacement is a service task. If the joints of one group get no power while the other groups work, contact the support team.
+
+<img :src="$withBase('/images/hardware/electronical_part/terminal-fuse.png')" alt="The four 15 A fuses on the terminal board and the legend that assigns them to the right arm, left arm, torso and wheels." class="center white-bg" style="width:400px">
 
 ---
 ### Cable Connection Board
@@ -166,9 +233,8 @@ This board manages the power and signal connections between the robot's modules.
 ---
 ### Tool Flange Connection
 
-The tool flange has two connectors. Connector A is for users: it provides a 6-line bypass to the UPC. Connector B connects to the tool flange board, which the RPC controls. The tool flange also features an I/O interface, supporting direct connections to the robot’s force/torque (F/T) sensor or gripper. Additionally, the Direct Teaching Button allows users to manually guide the robot’s movements.
-
-<img :src="$withBase('/images/hardware/electronical_part/connection-info.png')" alt="Tool flange connectors A and B" class="center white-bg" style="width:600px">
+On v1.0 – v1.2 each tool flange has two connectors. Connector A carries the six bypass lines to the backpack terminal block and the 12/24 V tool output; Connector B carries the arm CAN bus, which is reserved for the robot: do not connect your devices to its CAN pins.
+For the pinout, the tool mounting interface, the tool output voltage, the Direct Teaching Button and the wrist F/T sensor, see [Tool Flange & Wrist F/T Sensor](tool-flange.md).
 
 ---
 ### Communication System Overview [CAN]
@@ -189,6 +255,7 @@ The RPC has **4 CAN channels**:
 On v1.0 and v1.1 robots, the head uses Dynamixel actuators on a serial bus, not CAN. Model UB always uses Dynamixel actuators for the head, in every version.
 The original hardware version table lists no F/T sensors for Model M v1.3. The robot core still reads both F/T sensor nodes on every version.
 The [CAN Checker](../rpc_management_tools/can_checker.md) tool uses the same channel names.
+Older documents and comments in the robot software number the same channels CH1 to CH4 (CH1 = `can0`, CH2 = `can1`, CH3 = `can2`, CH4 = `can3`). The Linux interface names on the RPC are `can0` to `can3`.
 
 Data:
 
@@ -199,7 +266,18 @@ Command flow:
 - Your program on the UPC sends commands to the RPC over **Ethernet**.
 - The RPC processes the commands and drives the joints over CAN.
 
-<img :src="$withBase('/images/hardware/electronical_part/can.png')" alt="CAN wiring: M.2 CAN module in the RPC, four CAN channels through the PDU and terminal board to the right arm, left arm, torso and wheels" class="center rounded-img" style="width:600px">
+```mermaid
+graph LR
+    UPC["User PC (UPC)"] -->|"Ethernet"| RPC["Robot PC (RPC)<br/>M.2 CAN module, 4 channels"]
+    RPC --> PDU["PDU"]
+    PDU --> TB["Terminal board"]
+    TB -->|"can0"| RA["Right arm joints<br/>right tool flange, right F/T sensor"]
+    TB -->|"can1"| LA["Left arm joints<br/>left tool flange, left F/T sensor"]
+    TB -->|"can2"| TO["Torso joints"]
+    TB -->|"can3"| WH["Wheels<br/>head joints (v1.2 and later)"]
+```
+
+The four CAN channels run from the RPC through the PDU and the terminal board to the joint groups. The PDU and the SCB are nodes on `can3`.
 
 ---
 ### Communication System Overview [LAN & BYPASS]
@@ -223,4 +301,15 @@ Command flow:
 #### Peripheral Devices:
 - The user can connect additional devices, such as USB-to-serial converters, for extended functionality.
 
-Verified against: rby1 core 670f086 `README.md`, `core/robots/rby1a/robot_hardware.cpp`, `core/robots/rby1m/robot_hardware.cpp`, `core/robots/rby1ub/robot_hardware.cpp`, rby1-sdk v0.10.2 (no LiDAR handling).
+#### Cable Types
+
+| Link | Cable |
+| --- | --- |
+| UPC to RPC | LAN, 8-pin, UTP CAT6A |
+| RPC to mobile base | LAN, 4-pin, UTP CAT5e, through a 4-pin bypass cable and board in the torso |
+| Backpack to each tool flange (bypass) | 3-pair UTP cable (6 lines), through a 6-pin bypass cable and board in each arm |
+| RPC to joints | CAN, 4 channels, through the PDU and the terminal board (see [Communication System Overview [CAN]](#communication-system-overview-can)) |
+
+<!-- OWNER-CHECK(Q24): confirm which cable (8-pin CAT6A, 4-pin CAT5e, 3-pair UTP) serves which link -->
+
+Verified against: rby1 core 670f086 (same in v0.11.0) `README.md`, `core/robots/rby1a/robot_hardware.h` (CH1-CH4 comment), `core/robots/rby1a/robot_hardware.cpp` (CAN devices, power rails `5v`/`12v`/`24v`/`48v`, one EMO, SCB detection, SCB EMO replaces the PDU EMO, `48v` state from the SCB output voltage, brakes), `core/robots/rby1a/robot_app.cpp` and `core/robots/rby1a/parameters.h` (Major Fault powers off `48v` plus `major_fault_power_off_target`, default `.*`), `core/control/control_manager.cpp` (power rail change while enabled is a Major Fault), `core/robots/rby1m/robot_hardware.cpp`, `core/robots/rby1ub/robot_hardware.cpp`, `core/hardware/driver/pdu.cpp`, `core/hardware/driver/scb.cpp`, `rby1-web/rby1-frontend/src/components/DashboardComponents/RpcStatusCards.vue`; rby1-sdk v0.10.2 `protos/rb/api/robot_state.proto`, `examples/python/20_leader_arm_state_check.py` (leader arm on `12v`), no LiDAR handling. Hardware facts that code cannot show (RPC 12 V and UPC 19 V supplies, five DC-DC converters, four 15 A fuses and their groups, backpack panel, cable types, REMOCON connector) come from the RB-Y1 hardware training deck (2026-07), slides 18-22 and 25-27 (leader arm on PDU 12 V, slide 18; Remote E-Stop button 1, slide 20), and the quick start guide, slide 16 (HDMI, two USB 3.2 and two Ethernet ports, all on the UPC).
