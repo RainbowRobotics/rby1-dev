@@ -5,7 +5,7 @@
 # manual/public/images|videos/...; CI only checks that the outputs exist. See README "문서 자산 추가".
 #
 # Coordinates (crop, blur, markers) are pixels of the source media as shown in contact.html from
-# doc/scripts/extract_deck_media.py. Steps are applied as crop -> blur -> markers -> resize.
+# doc/scripts/extract_deck_media.py. Steps are applied as rotate -> crop -> blur -> markers -> resize (rotate: 90|180|270, clockwise; coordinates are then in the rotated image).
 #
 # Example entry (copy it below the list and remove the leading "# "):
 #
@@ -28,4 +28,312 @@
 #
 # A clip also takes trim: [start, end] in seconds (20 s at most) and gets a poster
 # <name>.poster.webp next to it.
-[]
+- id: estop-button-location
+  deck: RBY1_Quick_Start_Guide.pptx
+  deck_sha256: "e769301f0da88539768482db4028db99a302a61dfa3378e6785fcd53929dd729"
+  slide: 14
+  media: image34.png
+  kind: photo
+  out: manual/public/images/getting-started/estop-basics/01-estop-button-location.webp
+  width: 1200
+  crop: [0, 150, 2264, 1780]
+  blur: [[600, 320, 810, 535]]
+  alt: The red E-Stop button with its yellow EMERGENCY STOP ring on the right side of the backpack, below the status display.
+  tier: U
+  notes: The OLED is blurred (it shows a lab Wi-Fi name, a lab IP address and an old SDK version). The crop drops a label at the bottom edge.
+- id: hotspot-backpack-panel
+  deck: RBY1_Quick_Start_Guide.pptx
+  deck_sha256: "e769301f0da88539768482db4028db99a302a61dfa3378e6785fcd53929dd729"
+  slide: 16
+  media: image32.jpeg
+  kind: photo
+  out: manual/public/images/getting-started/hotspot-and-webui/01-backpack-panel.webp
+  width: 1000
+  rotate: 90
+  crop: [650, 1100, 2145, 2033]
+  markers:
+    - {n: 1, x: 1584, y: 1497}   # R-PC ON/OFF
+    - {n: 2, x: 1590, y: 1716}   # R-PC HOTSPOT
+    - {n: 3, x: 1994, y: 1493}   # U-PC ON/OFF
+    - {n: 4, x: 782, y: 1247}  # HDMI
+    - {n: 5, x: 987, y: 1247}  # USB 3.2 x2
+    - {n: 6, x: 1244, y: 1265}  # Ethernet (inside the U-PC frame)
+    - {n: 7, x: 1613, y: 1265}   # Ethernet
+  alt: Top panel of the backpack with the R-PC ON/OFF, R-PC HOTSPOT and U-PC ON/OFF buttons and the HDMI, USB and Ethernet ports of the UPC, marked 1 to 7.
+  tier: U
+  notes: English panel labels only. The photo is stored sideways, so it is rotated 90 degrees clockwise; crop and markers use the rotated pixels. Crop drops the bypass and EXT POWER terminals on the left. Markers 1-7 match the table in the page. The small unlabelled black button inside the U-PC frame (about 1894,1265 after rotation) and the U-PC M/ARM port (about 2004,1730) are not marked on purpose; the page text tells users not to use unlisted controls.
+- id: hotspot-rpc-button-on
+  deck: RBY1_Quick_Start_Guide.pptx
+  deck_sha256: "e769301f0da88539768482db4028db99a302a61dfa3378e6785fcd53929dd729"
+  slide: 17
+  media: image37.jpeg
+  kind: photo
+  out: manual/public/images/getting-started/hotspot-and-webui/02-rpc-button-on.webp
+  width: 800
+  crop: [0, 1000, 3024, 4032]
+  alt: The R-PC ON/OFF button pressed in and level with its ring, which means the RPC is on.
+  tier: U
+  notes: Slide 17 caption "ON (Pressed)". Reviewer - confirm image37 is the pressed one (slide order ON, OFF).
+- id: hotspot-rpc-button-off
+  deck: RBY1_Quick_Start_Guide.pptx
+  deck_sha256: "e769301f0da88539768482db4028db99a302a61dfa3378e6785fcd53929dd729"
+  slide: 17
+  media: image38.jpeg
+  kind: photo
+  out: manual/public/images/getting-started/hotspot-and-webui/03-rpc-button-off.webp
+  width: 800
+  crop: [0, 1000, 3024, 4032]
+  alt: The R-PC ON/OFF button released and standing above its ring, which means the RPC is off.
+  tier: U
+  notes: Slide 17 caption "OFF (Released)".
+- id: hotspot-ready-pose
+  deck: RBY1_Quick_Start_Guide.pptx
+  deck_sha256: "e769301f0da88539768482db4028db99a302a61dfa3378e6785fcd53929dd729"
+  slide: 25
+  media: image50.jpeg
+  kind: photo
+  out: manual/public/images/getting-started/hotspot-and-webui/04-ready-pose.webp
+  width: 800
+  crop: [227, 300, 6048, 7900]
+  alt: The robot in the Ready pose, with the torso lowered and both elbows bent.
+  tier: U
+  notes: Middle photo of slide 25 (slide order left to right image47 Zero, image50 Ready, image51 Packing; image51 shows the deeper Packing squat with forearms folded up, matching the PACKING preset). Coordinates in the 6048x8064 portrait frame of the manifest. Crop keeps the head (slide srcRect cuts it) and the base. No people or labels in the frame; a second robot in the background is partly visible top right.
+- id: status-indicators-display-location
+  deck: RBY1_Quick_Start_Guide.pptx
+  deck_sha256: "e769301f0da88539768482db4028db99a302a61dfa3378e6785fcd53929dd729"
+  slide: 18
+  media: image39.png
+  kind: photo
+  out: manual/public/images/getting-started/status-indicators/01-backpack-display-location.webp
+  width: 1000
+  crop: [300, 850, 3024, 3560]
+  blur: [[1575, 1510, 1690, 1715]]
+  markers:
+    - {n: 1, x: 1040, y: 1667}
+    - {n: 2, x: 1390, y: 3193}
+  alt: Side of the backpack with the status display marked 1 above the E-Stop button marked 2.
+  tier: U
+  notes: Crop removes the lab window and shelves at the top and left. Blur covers the lab Wi-Fi name and IP address shown vertically on the display (y 1510-1715, below the weekday line that ends at about y 1505; checked on the source PNG). Markers 1 (display) and 2 (E-Stop button) are explained in the page text. The source PNG is 52 MB; output is a small WebP.
+- id: status-indicators-display-areas
+  deck: RBY1_Quick_Start_Guide.pptx
+  deck_sha256: "e769301f0da88539768482db4028db99a302a61dfa3378e6785fcd53929dd729"
+  slide: 18
+  media: image40.jpeg
+  kind: photo
+  out: manual/public/images/getting-started/status-indicators/02-display-areas.webp
+  width: 900
+  crop: [330, 600, 1230, 1460]
+  blur: [[960, 830, 1130, 1160]]
+  markers:
+    - {n: 1, x: 635, y: 815}
+    - {n: 2, x: 750, y: 815}
+    - {n: 3, x: 885, y: 675}
+    - {n: 4, x: 1040, y: 675}
+    - {n: 5, x: 720, y: 1050}
+    - {n: 6, x: 930, y: 1000}
+    - {n: 7, x: 1090, y: 1340}
+  alt: Close-up of the status display with its areas numbered 1 to 7; the network name and IP address are blurred.
+  tier: U
+  notes: Markers 1-7 match the area table of the page (1 Control Manager dot, 2 network icon, 3 battery, 4 time, 5 power rails, 6 network name and IP, 7 versions). Blur covers the lab Wi-Fi name and IP. The photo shows old versions (RPC 0.10.6, SDK 0.9.1); the page does not rely on them and says under the image that the photo shows older software with all rails off. Slide callouts are English only; no Korean in the media.
+- id: unboxing-backpack-panel-cover
+  deck: RBY1_Quick_Start_Guide.pptx
+  deck_sha256: "e769301f0da88539768482db4028db99a302a61dfa3378e6785fcd53929dd729"
+  slide: 7
+  media: image16.png
+  kind: photo
+  out: manual/public/images/getting-started/unboxing/01-backpack-panel-cover.webp
+  width: 600
+  alt: Item 1, the backpack panel cover, a flat black plate with four countersunk holes.
+  tier: U
+  notes: PNG fallback of hdphoto4.wdp; slide caption "Backpack Panel Cover" (item 1) moved to the page text.
+- id: unboxing-backpack-cable-housing
+  deck: RBY1_Quick_Start_Guide.pptx
+  deck_sha256: "e769301f0da88539768482db4028db99a302a61dfa3378e6785fcd53929dd729"
+  slide: 7
+  media: image15.png
+  kind: photo
+  out: manual/public/images/getting-started/unboxing/02-backpack-cable-housing.webp
+  width: 600
+  alt: Item 2, the backpack cable housing, a black folded sheet-metal channel.
+  tier: U
+  notes: PNG fallback of hdphoto3.wdp (item 2).
+- id: unboxing-backpack-cable-housing-cover
+  deck: RBY1_Quick_Start_Guide.pptx
+  deck_sha256: "e769301f0da88539768482db4028db99a302a61dfa3378e6785fcd53929dd729"
+  slide: 7
+  media: image17.png
+  kind: photo
+  out: manual/public/images/getting-started/unboxing/03-backpack-cable-housing-cover.webp
+  width: 450
+  alt: Item 3, the backpack cable housing cover, a black plate with three cable slots on one side.
+  tier: U
+  notes: PNG fallback of hdphoto5.wdp (item 3).
+- id: unboxing-charger
+  deck: RBY1_Quick_Start_Guide.pptx
+  deck_sha256: "e769301f0da88539768482db4028db99a302a61dfa3378e6785fcd53929dd729"
+  slide: 7
+  media: image14.png
+  kind: photo
+  out: manual/public/images/getting-started/unboxing/04-charger.webp
+  width: 600
+  blur: [[755, 615, 905, 790]]
+  alt: Item 4, the HEP-600C-48 charger with its DC output cable and round DC connector.
+  tier: U
+  notes: PNG fallback of hdphoto2.wdp (item 4). Blur box = S/N barcode label on the charger.
+- id: unboxing-ac-power-cable
+  deck: RBY1_Quick_Start_Guide.pptx
+  deck_sha256: "e769301f0da88539768482db4028db99a302a61dfa3378e6785fcd53929dd729"
+  slide: 7
+  media: image13.png
+  kind: photo
+  out: manual/public/images/getting-started/unboxing/05-ac-power-cable.webp
+  width: 450
+  alt: Item 5, the black AC power cable for the charger, coiled.
+  tier: U
+  notes: PNG fallback of hdphoto1.wdp (item 5, "Charger Cable"). The plug shown is a Europe-type (CEE 7) plug; the plug type per region is an owner question (Q10 marker on the page).
+- id: unboxing-remote-estop
+  deck: RBY1_Quick_Start_Guide.pptx
+  deck_sha256: "e769301f0da88539768482db4028db99a302a61dfa3378e6785fcd53929dd729"
+  slide: 7
+  media: image18.png
+  kind: photo
+  out: manual/public/images/getting-started/unboxing/06-remote-estop.webp
+  width: 400
+  alt: Item 6, the Remote E-Stop, a grey wireless remote with three numbered buttons.
+  tier: U
+  notes: PNG fallback of hdphoto6.wdp (item 6, "Remote EMO"); transparent background.
+- id: unboxing-gripper-short-bar
+  deck: RBY1_Quick_Start_Guide.pptx
+  deck_sha256: "e769301f0da88539768482db4028db99a302a61dfa3378e6785fcd53929dd729"
+  slide: 7
+  media: image19.png
+  kind: photo
+  out: manual/public/images/getting-started/unboxing/07-gripper-short-bar.webp
+  width: 400
+  alt: Item 7, the two gripper short bars, green 8-pin terminal plugs with two white jumper wires each.
+  tier: U
+  notes: PNG fallback of hdphoto7.wdp (item 7); also shown on slide 12.
+- id: unboxing-packing-pose
+  deck: RBY1_Quick_Start_Guide.pptx
+  deck_sha256: "e769301f0da88539768482db4028db99a302a61dfa3378e6785fcd53929dd729"
+  slide: 8
+  media: image20.jpeg
+  kind: photo
+  out: manual/public/images/getting-started/unboxing/08-packing-pose.webp
+  width: 768
+  crop: [0, 94, 768, 936]
+  alt: RB-Y1 in the packing pose, with the torso folded down over the mobile base and both arms bent at the elbows.
+  tier: U
+  notes: Same crop as the slide (srcRect t 9.1 %, b 8.6 %). No people in frame. The robot model and hardware version are not stated in the deck (Q10), so the alt names no model.
+- id: unboxing-front-cover-bolts
+  deck: RBY1_Quick_Start_Guide.pptx
+  deck_sha256: "e769301f0da88539768482db4028db99a302a61dfa3378e6785fcd53929dd729"
+  slide: 9
+  media: image21.jpeg
+  kind: photo
+  out: manual/public/images/getting-started/unboxing/09-front-cover-bolts.webp
+  width: 900
+  markers:
+    - {n: 1, x: 840, y: 862}
+    - {n: 2, x: 1440, y: 862}
+  alt: Front of the robot body with the two M4 front-cover bolts below the head marked 1 and 2.
+  tier: U
+  notes: The slide's zoomed inset (image22 with red circles) replaced by markers 1-2 placed just below-outside the bolts at (892,790) and (1388,790), so the bolt heads stay visible.
+- id: unboxing-front-cover-lift
+  deck: RBY1_Quick_Start_Guide.pptx
+  deck_sha256: "e769301f0da88539768482db4028db99a302a61dfa3378e6785fcd53929dd729"
+  slide: 9
+  media: image23.jpeg
+  kind: photo
+  out: manual/public/images/getting-started/unboxing/10-front-cover-lift.webp
+  width: 640
+  crop: [126, 203, 768, 1000]
+  alt: The front cover tilted slightly away from the body, held by a hand at its lower edge, after the two bolts are removed.
+  tier: U
+  notes: Slide srcRect (l 16.4 %, t 19.8 %, b 22 %) ends at y 799 and cuts the hand off; the bottom is extended to 1000 so the fingers at the cover's lower edge (about x 570-768, y 800-1000) show where to grip. Only fingers are visible, no face.
+- id: unboxing-power-connectors-apart
+  deck: RBY1_Quick_Start_Guide.pptx
+  deck_sha256: "e769301f0da88539768482db4028db99a302a61dfa3378e6785fcd53929dd729"
+  slide: 10
+  media: image24.jpeg
+  kind: photo
+  out: manual/public/images/getting-started/unboxing/11-power-connectors-apart.webp
+  width: 1000
+  crop: [500, 500, 2800, 2474]
+  markers:
+    - {n: 1, x: 1410, y: 1420}
+    - {n: 2, x: 1905, y: 1500}
+  alt: Open body with the main power cable pulled out and its two yellow connector halves, marked 1 and 2, not yet connected.
+  tier: U
+  notes: Markers next to the upper connector half (about 1540,1410) and the lower one (about 1760,1520). The photo does not show which half is male and which is female, so the page does not name them. The slide's vendor product photo of XT60H-M/F (image25) is not used.
+- id: unboxing-power-connectors-mated
+  deck: RBY1_Quick_Start_Guide.pptx
+  deck_sha256: "e769301f0da88539768482db4028db99a302a61dfa3378e6785fcd53929dd729"
+  slide: 10
+  media: image26.jpeg
+  kind: photo
+  out: manual/public/images/getting-started/unboxing/12-power-connectors-mated.webp
+  width: 700
+  alt: The two yellow main power connectors pushed fully together behind the front cover.
+  tier: U
+  notes: Only a hand is visible; cable labels are English.
+- id: unboxing-charger-dc-key
+  deck: RBY1_Quick_Start_Guide.pptx
+  deck_sha256: "e769301f0da88539768482db4028db99a302a61dfa3378e6785fcd53929dd729"
+  slide: 11
+  media: image27.jpeg
+  kind: photo
+  out: manual/public/images/getting-started/unboxing/13-charger-dc-key.webp
+  width: 700
+  crop: [251, 916, 2551, 3350]
+  markers:
+    - {n: 1, x: 1326, y: 1218}
+    - {n: 2, x: 1991, y: 2727}
+  alt: Charger DC plug next to the charging port on the mobile base, with the plug latch marked 1 and the matching catch on the socket marked 2.
+  tier: U
+  notes: JPEG has EXIF orientation 6; coordinates are in the upright 3024x4032 frame (build_assets applies exif_transpose first, manifest lists 3024x4032). Crop = slide srcRect (l 22.7 %, t 15.7 %, r 16.9 %, b 8.3 %) applied to the raw 4032x3024 pixels and then turned with the picture's 90 degree slide rotation, which gives about [251, 916, 2551, 3350] in the upright frame (keeps the whole plug body, excludes the hand at the top-left corner). Marker 1 sits beside the plug latch, marker 2 beside the socket catch (the slide marks both with highlight boxes at about (1126,1436) and (1921,2554)).
+- id: unboxing-charger-dc-inserted
+  deck: RBY1_Quick_Start_Guide.pptx
+  deck_sha256: "e769301f0da88539768482db4028db99a302a61dfa3378e6785fcd53929dd729"
+  slide: 11
+  media: image28.jpeg
+  kind: photo
+  out: manual/public/images/getting-started/unboxing/14-charger-dc-inserted.webp
+  width: 600
+  alt: Charger DC plug fully inserted in the charging port on the mobile base, with the red port cap hanging beside it.
+  tier: U
+  notes: Replaces the page's old 1.4 MB getting-started/charger2.jpg (same view, 4032x3024 JPEG with metadata). No faces or labels. Once built, charger2.jpg and its two lines in manual/scripts/asset_baseline.json are orphaned (integrator).
+- id: unboxing-charger-ac-plug
+  deck: RBY1_Quick_Start_Guide.pptx
+  deck_sha256: "e769301f0da88539768482db4028db99a302a61dfa3378e6785fcd53929dd729"
+  slide: 11
+  media: image30.jpeg
+  kind: photo
+  out: manual/public/images/getting-started/unboxing/15-charger-ac-plug.webp
+  width: 540
+  crop: [125, 92, 662, 772]
+  blur: [[345, 150, 420, 215]]
+  alt: AC power cable plugged into the AC inlet at the end of the charger.
+  tier: U
+  notes: Crop = slide srcRect. Blur box = S/N barcode on the charger label.
+- id: unboxing-short-bars-mounted
+  deck: RBY1_Hardware.pptx
+  deck_sha256: "d4321bab35cf45856b63be816ec45f932cec8552236da2460622d0521eb3cba9"
+  slide: 27
+  media: image55.png
+  kind: photo
+  out: manual/public/images/getting-started/unboxing/16-short-bars-mounted.webp
+  width: 825
+  crop: [2354, 130, 3179, 679]
+  markers:
+    - {n: 1, x: 2490, y: 275}
+    - {n: 2, x: 3020, y: 275}
+  alt: Top panel of the backpack seen from behind the robot, with a gripper short bar plugged into the L-ARM BYPASS block, marked 1, and one into the R-ARM BYPASS block, marked 2.
+  tier: U
+  notes: >-
+    Upright photo (top-middle panel of the Backpack composite on Hardware slide 27; the crop stays inside its black frame,
+    photo area x 2353-3179, y 129-679). It replaces QSG slide 12 image32, which is stored sideways and only turned by the
+    slide (rot 5400000, no EXIF orientation); the selection schema has no rotate option. Both short bars are fitted.
+    Labels are English as printed on the panel; no faces or serial labels. Marker 1 sits left of the L-ARM BYPASS block
+    (block about x 2515-2635, y 240-315), marker 2 right of the R-ARM BYPASS block (about x 2885-2990). Same composite as
+    the electrical-backpack-panel entry (hw-electrical-motor-battery.yml), which crops only the line drawing.

@@ -26,6 +26,8 @@ and make the first motion.
 
 - [**Network and Ports**](network-and-ports.md)<br>Robot addresses, the hotspot and the ports the software uses.
 
+- [**Status Display and LED**](status-indicators.md)<br>What the backpack display, the torso LED and the Web UI system bar show.
+
 - [**Supported Platforms**](supported-platforms.md)<br>Python versions, operating systems and CPUs for the SDK, ROS 2 and the simulator.
 
 - [**Connection Troubleshooting**](connection-troubleshooting.md)<br>Hotspot, Web UI and SDK connection problems, faults and logs.

@@ -81,6 +81,7 @@ const quickStart: Item[] = [
   ]),
   group('Reference', [
     page('Network and Ports', 'getting-started/network-and-ports'),
+    page('Status Display and LED', 'getting-started/status-indicators'),
     page('Supported Platforms', 'getting-started/supported-platforms'),
     page('Connection Troubleshooting', 'getting-started/connection-troubleshooting'),
     page('Hello, RB-Y1', 'getting-started/hello_rby1'),
