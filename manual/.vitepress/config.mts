@@ -132,6 +132,7 @@ const software: Item[] = [
     page('Robot Main Program', 'software/robot_main_program'),
     page('Web UI', 'software/web-ui'),
     page('User PC (UPC)', 'software/upc'),
+    page('SDK Basics', 'software/sdk-basics'),
     page('Units and Frames', 'software/units-and-frames'),
     group('Robot Models', [
       page('Overview', 'sdk/models/index'),
@@ -143,7 +144,9 @@ const software: Item[] = [
     group('Controllers', [
       page('Overview', 'sdk/controllers/index'),
       page('Command and Control Architecture', 'sdk/controllers/generated/command_and_control_architecture'),
-      page('Control Hold Time and Minimum Time', 'sdk/controllers/generated/control_hold_time_and_minimum_time'),
+      page('Choosing a Controller', 'sdk/controllers/choosing-a-controller'),
+      page('Execution Modes', 'sdk/controllers/execution-modes'),
+      page('Motion Timing and Filtering', 'sdk/controllers/generated/control_hold_time_and_minimum_time'),
       page('Parameter Reference', 'sdk/controllers/generated/parameter'),
     ], true),
     page('Examples', 'examples/ex'),

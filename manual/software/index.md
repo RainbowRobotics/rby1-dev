@@ -12,11 +12,13 @@ How the robot software works and how to control the robot with the SDK. For clas
 
 - [**User PC (UPC)**](upc.md)<br>What runs on the UPC and how to reach it.
 
+- [**SDK Basics**](sdk-basics.md)<br>Connect, power, servos, state and the first motion command.
+
 - [**Units and Frames**](units-and-frames.md)<br>Units, joint order, base frame and link names.
 
 - [**Robot Models**](../sdk/models/index.md)<br>Model A, M and UB: joints, indexes and hardware versions.
 
-- [**Controllers**](../sdk/controllers/index.md)<br>Command architecture, hold time and parameters.
+- [**Controllers**](../sdk/controllers/index.md)<br>Choosing a controller, execution modes, motion timing and parameters.
 
 - [**Teleoperation & Data Collection**](../options/teleoperation.md)<br>Leader arm examples and LeRobot datasets.
 

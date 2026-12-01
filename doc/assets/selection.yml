@@ -713,3 +713,28 @@
   alt: Top of the body of a v1.2 robot with the reducer-driven head and a stereo camera on its bracket.
   tier: U
   notes: CAD rendering, no text. The camera on the bracket is the optional one (owner question Q14 for its model).
+- id: sdk-basics-robot-display-power-on
+  deck: RBY1_SDK.pptx
+  deck_sha256: "f0ca0d8d8c735ad63c139a385b22698814cc76ad92273750bea3b9ba0e958f13"
+  slide: 15
+  media: image27.jpeg
+  kind: photo
+  out: manual/public/images/software/sdk-basics/01-robot-display-power-on.webp
+  width: 600
+  crop: [1301, 855, 2384, 1911]
+  blur:
+    - [2040, 1120, 2260, 1510]   # Wi-Fi SSID and lab IP address (vertical text on the right)
+    - [1440, 1660, 2160, 1770]   # "RPC:0.10.6/SDK:0.9.1" version line (older than the documented versions)
+  alt: The backpack display with a green dot after each power rail (5v, 12v, 24v, 48v); the network name and the version line are blurred.
+  tier: U
+  notes: Source 4032x3024. Cropped to the display; SSID/IP and the old version line blurred. No Korean text, no faces or serial labels.
+- id: sdk-basics-simulator-display-power-on
+  deck: RBY1_SDK.pptx
+  deck_sha256: "f0ca0d8d8c735ad63c139a385b22698814cc76ad92273750bea3b9ba0e958f13"
+  slide: 15
+  media: image25.png
+  kind: screenshot
+  out: manual/public/images/software/sdk-basics/02-simulator-display-power-on.webp
+  alt: The simulator status window with a green dot after its only power rail, main.
+  tier: U
+  notes: Source 127x166 (simulator status window); used as is, no crop, no upscaling (the page shows it at native size, max 190 px). Also on slide 17.
