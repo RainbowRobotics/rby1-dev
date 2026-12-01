@@ -41,6 +41,33 @@ python -c "import rby1_sdk; print(rby1_sdk.__version__)"
 The last command prints the installed SDK version. This site documents rby1-sdk 0.10.2.
 `numpy` 2.x is installed with the SDK.
 
+## Install from source
+
+Build the Python SDK from source when there is no wheel for your platform (see [Requirements](#requirements)),
+or when you want to change the SDK. The commands below are for Linux.
+
+You need Python 3.10 or later, `git`, a C++ compiler (for example `sudo apt install build-essential` on Ubuntu)
+and internet access. `pip` installs CMake, Conan and Ninja for the build by itself.
+Conan builds a C++ dependency (for example gRPC) from source when it has no prebuilt package for your platform,
+so the first build can take a long time.
+
+```bash
+git clone --recurse-submodules --branch v0.10.2 https://github.com/RainbowRobotics/rby1-sdk.git
+cd rby1-sdk
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -U pip
+pip install .
+python -c "import rby1_sdk; print(rby1_sdk.__version__)"
+```
+
+- Clone with `--recurse-submodules`: the build needs the libraries in `third-party` (DynamixelSDK, OSQP and osqp-eigen).
+- Clone the tag that matches the version you want (`v0.10.2` here), not the default branch.
+- With [Poetry](https://python-poetry.org/), run `poetry install` in the `rby1-sdk` folder instead of `pip install .`.
+- On Linux aarch64 (for example the UPC), the build uses the compiler `/usr/bin/aarch64-linux-gnu-gcc` unless you set `CC`.
+- For the C++ SDK (CMake and Conan), see the [C++ build guide](../sdk/cpp/build-and-link.md).
+  If the build fails, see [Build Issues](../sdk/troubleshooting/build_issue.md).
+
 ## Connect and read the state
 
 You need the address of the robot PC (RPC). It depends on how your PC reaches the robot:
@@ -105,3 +132,10 @@ The SDK examples `03_robot_state.py` and `04_robot_state_stream.py` also print t
 - [Examples](../examples/ex.md): all Python and C++ examples.
 - [ROS 2](../ros2/index.md) and [Simulation](../simulators/index.md).
 - [Connection Troubleshooting](connection-troubleshooting.md) if `connect()` fails.
+
+---
+
+Verified against (Install from source): rby1-sdk v0.10.2 `README.md` (installation from source), `pyproject.toml`
+(build requirements, Python version), `build.py` (Conan build, aarch64 compiler), `.gitmodules` and `CMakeLists.txt` (`third-party`),
+`conanfile.py` (C++ dependencies); skbuild-conan 1.6.0 (the build backend, not pinned) `conan_helper.py` (`conan install --build=missing`).
+Source deck: RB-Y1 SDK deck (2026-07), slides 7-9.
