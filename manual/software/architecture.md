@@ -15,7 +15,7 @@ This architecture is composed as follows:
 - **Independent robot internal controllers (robot PC, RPC)**: Ensures stable performance and safety. It operates alongside the application control PC (user PC, UPC) to offer scalability.
   See [Robot Main Program](robot_main_program.md) for the program on the RPC and [User PC (UPC)](upc.md) for the UPC.
 
-- **Non-realtime communication channels**: Designed for high-level commands and robot settings, such as power management. These channels use **Google gRPC** (port 50051), allowing commands to be built using a builder pattern and executed at up to **100Hz**. Two types of communication patterns are available:
+- **Non-realtime communication channels**: Designed for high-level commands and robot settings, such as power management. These channels use **Google gRPC** (port 50051), allowing commands to be built using a builder pattern. Send new commands at about **100 Hz** (every 10 ms), as the SDK examples `25_wiggle_motion` and `35_leader_arm_teleop_with_monitor` do. This is a recommended update rate, not a limit: the robot does not enforce it. Whatever the update rate, the robot's control loop computes the active command every 2 ms (500 Hz). Two types of communication patterns are available:
 
     1. **Once**: Suitable for executing a single command at a time, such as setting a target position or velocity. This method is used for one-time commands that do not require continuous updates.
 
@@ -34,7 +34,7 @@ This architecture is composed as follows:
     The full list, and which part of the robot accepts which controller, is in [Command and Control Architecture](../sdk/controllers/generated/command_and_control_architecture.md#controllers).
     The builders are defined in [`robot_command_builder.h`](https://github.com/RainbowRobotics/rby1-sdk/blob/v0.10.2/include/rby1-sdk/robot_command_builder.h).
 
-- **Realtime command channels**: Focused on low-level, time-sensitive commands with responses at 500Hz (2 ms) using UDP. Users can implement their own position or torque controllers for real-time operations.
+- **Realtime command channels**: Focused on low-level, time-sensitive commands with responses at 500 Hz (2 ms) using UDP. Users can implement their own position or torque controllers for real-time operations.
   See [`real_time_control.max_timeout_count`](../sdk/controllers/generated/parameter.md#real_time_controlmax_timeout_count) for what happens when packets are late.
 
 - **A robot model library**: Provides access to the robot's kinematic and dynamic parameters, allowing users to build customized simulation environments.
@@ -93,4 +93,6 @@ SDK example `03_robot_state.py`.
 
 Verified against: rby1-sdk v0.10.2 `include/rby1-sdk/model.h` (joint order of A, M, UB), `include/rby1-sdk/robot_state.h`,
 `models/` (URDF and MuJoCo files per version), `examples/python/03_robot_state.py`; robot core `core/main.cpp` (gRPC port 50051),
-`core/control/impl/rt.h` (real-time control).
+`core/control/impl/rt.h` (real-time control); command rate and control loop: rby1 core 670f086 `core/control/control_manager.cpp`,
+`core/robots/rby1a/robot_app.cpp`, `core/service/service.cpp`, rby1-sdk v0.10.2 `include/rby1-sdk/model.h`, `examples/python/25_wiggle_motion.py`,
+`examples/python/35_leader_arm_teleop_with_monitor.py`.
